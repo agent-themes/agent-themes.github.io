@@ -15,7 +15,7 @@
   const THEME_COPY = {
     all: { kicker: 'AGENT THEMES  /  COLLECTION', title: '桌面主题与智能伙伴', subtitle: '浏览两个专区，点击封面查看大图、安装说明与版本来源。' },
     antigravity: { kicker: 'AGENT THEMES  /  01', title: 'Antigravity', subtitle: '7 款桌面主题与 1 套壁纸素材' },
-    'codex-chatgpt': { kicker: 'AGENT THEMES  /  02', title: 'Codex & ChatGPT', subtitle: '5 个主题入口与 4 个智能伙伴 · 黑曜棱镜为 Antigravity 的 Codex 风格主题' },
+    'codex-chatgpt': { kicker: 'AGENT THEMES  /  02', title: 'Codex & ChatGPT', subtitle: '5 个主题入口与 3 个智能伙伴 · 黑曜棱镜为 Antigravity 的 Codex 风格主题' },
   };
 
   // Strictly separated categories & features per ecosystem
@@ -159,7 +159,7 @@
   }
 
   function createCard(item) {
-    const isSvg = item.id !== "baidu-pet" && /\.svg(\?|$)/i.test(item.preview);
+    const isSvg = /\.svg(\?|$)/i.test(item.preview);
     const article = document.createElement('article');
     article.className = 'card';
 
@@ -189,7 +189,7 @@
         <p>${escapeHtml(item.appearance)}</p>
         <div class="actions">
           <a class="btn btn-primary" href="preview.html?id=${encodeURIComponent(item.id)}">在线预览</a>
-          <a class="btn btn-ghost" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">${item.archiveRelease ? '原仓库' : '百度网盘'}</a>
+          <a class="btn btn-ghost" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">原仓库</a>
           ${backupBtn}
         </div>
       </div>

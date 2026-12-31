@@ -2,7 +2,7 @@
 
 [在线预览](https://agent-themes.github.io/) · [私有备份 Releases](https://github.com/agent-themes/themes/releases)（需仓库权限）
 
-黑曜棱镜在两个专区共用一份备份，适用于 Antigravity。网盘条目暂仅收录链接。
+黑曜棱镜在两个专区共用一份备份，适用于 Antigravity。
 
 ## [Antigravity](https://agent-themes.github.io/#antigravity)
 
@@ -28,7 +28,6 @@
 | 桌面主题 | [Obsidian Prism · 黑曜棱镜](https://agent-themes.github.io/preview.html?id=prism-codex) | 适用于 Antigravity | [下载](https://github.com/agent-themes/themes/releases/tag/archive-obsidian-prism) |
 | 智能伙伴 | [小蕾米 · Remielle](https://agent-themes.github.io/preview.html?id=remielle) | Codex 原生 v2 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-remielle) |
 | 智能伙伴 | [Codex GPT 龙娘桌宠](https://agent-themes.github.io/preview.html?id=dragon-pet) | Windows x64 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-dragon-pet) |
-| 智能伙伴 | [智能伙伴 · 百度网盘分享](https://agent-themes.github.io/preview.html?id=baidu-pet) | 平台待核实 | 待核实 |
 | 智能伙伴 | [GPT DragonGirl](https://agent-themes.github.io/preview.html?id=dragon-girl) | Windows · macOS · Linux | [下载](https://github.com/agent-themes/themes/releases/tag/archive-dragon-girl) |
 
 公开站仅提供预览与链接。安装包和源码快照保存在私有仓库。

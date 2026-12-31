@@ -160,7 +160,7 @@
           ${shortRev ? `<span>·</span><span>核对提交：<a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener" style="color:var(--accent-1);text-decoration:none;"><code>${escapeHtml(shortRev)}</code></a></span>` : ''}
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">${item.archiveRelease ? '作者仓库' : '打开百度网盘'}</a>
+          <a class="btn btn-primary" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">作者仓库</a>
           ${backupBtn}
           ${releasesBtn}
           <a class="btn btn-ghost" href="${escapeHtml(item.evidence)}" target="_blank" rel="noopener">来源说明</a>

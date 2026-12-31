@@ -1050,53 +1050,6 @@
     "cover": "assets/covers/dragon-pet.webp"
   },
   {
-    "name": "智能伙伴 · 百度网盘分享",
-    "id": "baidu-pet",
-    "group": "codex-chatgpt",
-    "path": "codex/baidu-pet",
-    "author": "待核实",
-    "repository": "https://pan.baidu.com/s/1Ax8c9XDJX28P5XblOt6yRQ?pwd=ytxn",
-    "revision": "",
-    "clients": [
-      "Codex"
-    ],
-    "platform": "平台待核实",
-    "platformShort": "平台待核实",
-    "appearance": "分享文件尚未核实，暂时只提供网盘入口。",
-    "companion": "分享文件尚未核实，暂时只提供网盘入口。",
-    "installation": "提取码 ytxn。文件内容、版本与安装方法待核实。",
-    "rights": "请以作者许可为准。",
-    "launch": "未确认",
-    "overlay": "未确认",
-    "video": "未确认",
-    "preview": "assets/cloud.svg",
-    "caption": "智能伙伴 · 百度网盘分享",
-    "evidence": "https://pan.baidu.com/s/1Ax8c9XDJX28P5XblOt6yRQ?pwd=ytxn",
-    "gallery": [
-      {
-        "src": "assets/cloud.svg",
-        "caption": "智能伙伴 · 百度网盘分享"
-      }
-    ],
-    "tags": [
-      {
-        "label": "待备份"
-      }
-    ],
-    "badge": "待备份",
-    "features": {
-      "smartCompanion": true,
-      "desktopOverlay": false,
-      "macos": false
-    },
-    "releasesUrl": "",
-    "archiveRelease": "",
-    "category": "companion",
-    "categoryLabel": "智能伙伴",
-    "kind": "companion",
-    "cover": "assets/cloud.svg"
-  },
-  {
     "name": "GPT DragonGirl",
     "id": "dragon-girl",
     "group": "codex-chatgpt",
