@@ -1,21 +1,10 @@
 (function () {
-  const FALLBACK_SVG =
-    'data:image/svg+xml;utf8,' +
-    encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">' +
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e1b4b"/>' +
-        '</linearGradient></defs>' +
-        '<rect width="800" height="450" fill="url(#g)"/>' +
-        '<text x="400" y="215" fill="#94a3b8" font-family="sans-serif" font-size="22" text-anchor="middle">原仓库预览图暂不可达</text>' +
-        '<text x="400" y="250" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">可进入详情页查看私有仓库备份 Release</text>' +
-        '</svg>'
-    );
-
+  'use strict';
+  const { loadCatalog, escapeHtml, bindFallback, fallback } = window.themeCatalog;
   const THEME_COPY = {
     all: { kicker: 'AGENT THEMES  /  COLLECTION', title: '桌面主题与智能伙伴', subtitle: '浏览两个专区，点击封面查看大图、安装说明与版本来源。' },
-    antigravity: { kicker: 'AGENT THEMES  /  01', title: 'Antigravity', subtitle: '7 款桌面主题与 1 套壁纸素材' },
-    'codex-chatgpt': { kicker: 'AGENT THEMES  /  02', title: 'Codex & ChatGPT', subtitle: '4 个主题入口与 3 个智能伙伴' },
+    antigravity: { kicker: 'AGENT THEMES  /  01', title: 'Antigravity' },
+    'codex-chatgpt': { kicker: 'AGENT THEMES  /  02', title: 'Codex & ChatGPT' },
   };
 
   // Strictly separated categories & features per ecosystem
@@ -86,25 +75,19 @@
     groupTabs: document.querySelectorAll('.tab-btn[data-group]'),
   };
 
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
   function applyThemeVisuals() {
     document.body.dataset.theme = state.group;
     const copy = THEME_COPY[state.group] || THEME_COPY.all;
     els.heroKicker.textContent = copy.kicker;
     els.heroTitle.textContent = copy.title;
-    els.heroSubtitle.innerHTML = copy.subtitle;
+    els.heroSubtitle.textContent = copy.subtitle || document.getElementById('desc-' + state.group).textContent;
+    document.getElementById('theme-sections').setAttribute('aria-labelledby', 'tab-' + state.group);
 
     els.groupTabs.forEach((btn) => {
       const active = btn.dataset.group === state.group;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', String(active));
+      btn.tabIndex = active ? 0 : -1;
     });
   }
 
@@ -133,26 +116,23 @@
       <div class="step2-row">
         <span class="step-tag">${stepLabel}</span>
         <span class="step2-row-label">属性分类</span>
-        <div class="filter-pills">${catButtons}</div>
+        <div class="filter-pills" role="group" aria-label="分类">${catButtons}</div>
       </div>
       <div class="step2-row">
         <span class="step2-row-label">专属特性</span>
-        <div class="filter-pills">${featureButtons}</div>
+        <div class="filter-pills" role="group" aria-label="特性">${featureButtons}</div>
       </div>
     `;
 
-    els.step2.querySelectorAll('[data-cat]').forEach((btn) => {
+    els.step2.querySelectorAll('button').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
       btn.addEventListener('click', () => {
-        state.category = btn.dataset.cat;
-        renderStep2();
-        renderCards();
-      });
-    });
-
-    els.step2.querySelectorAll('[data-feat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.feature = btn.dataset.feat;
-        renderStep2();
+        if (btn.dataset.cat) state.category = btn.dataset.cat;
+        else state.feature = btn.dataset.feat;
+        btn.parentNode.querySelectorAll('button').forEach((other) => {
+          other.classList.toggle('active', other === btn);
+          other.setAttribute('aria-pressed', String(other === btn));
+        });
         renderCards();
       });
     });
@@ -168,39 +148,41 @@
       return `<span class="${cls}">${escapeHtml(t.label)}</span>`;
     }).join('');
 
+    const version = item.release;
     const backupBtn = item.archiveRelease
-      ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener" title="私有仓库防删库全量备份（需成员登录）">备份</a>`
+      ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener" title="需要私有仓库访问权限">${version ? '私有 Release' : '私有备份'}</a>`
+      : '';
+    const download = version?.packageUrl
+      ? `<a class="btn btn-backup" href="${escapeHtml(version.packageUrl)}" target="_blank" rel="noopener" title="需要私有仓库访问权限" aria-label="私有下载 ${escapeHtml(item.name)} ${escapeHtml(version.version)}">私有下载</a>`
+      : backupBtn;
+    const upstream = item.repository
+      ? `<a class="btn btn-ghost" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">原仓库</a>`
       : '';
 
     article.innerHTML = `
       <a class="cover-wrap" href="preview.html?id=${encodeURIComponent(item.id)}" aria-label="预览 ${escapeHtml(item.name)}">
-        <img class="cover" decoding="async" src="${escapeHtml(item.cover || item.preview)}" alt="${escapeHtml(item.caption || item.name)}" loading="lazy" />
+        <img class="cover" decoding="async" src="${escapeHtml(item.cover || fallback)}" alt="${escapeHtml(item.caption || item.name)}" loading="lazy" />
         <span class="cover-badge cat-${escapeHtml(item.category || 'theme')}">${escapeHtml(item.categoryLabel || item.badge)}</span>
         ${isSvg ? '<span class="cover-badge svg">动态 SVG</span>' : ''}
       </a>
       <div class="card-body">
-        <div class="tags">${tagsHtml}</div>
+        <div class="tags">${version ? `<a class="tag emerald release-tag" href="${escapeHtml(version.url)}" target="_blank" rel="noopener" title="查看私有 Release">定制版 ${escapeHtml(version.version)} ↗</a>` : ''}${tagsHtml}</div>
         <h3>${escapeHtml(item.name)}</h3>
         <div class="card-meta-line">
           <span class="author">@${escapeHtml(item.author)}</span>
           <span>·</span>
-          <span>${escapeHtml(item.platformShort || item.clients.join(' / '))}</span>
+          <span>${escapeHtml(item.platformShort || (item.clients || []).join(' / '))}</span>
         </div>
         <p>${escapeHtml(item.appearance)}</p>
         <div class="actions">
           <a class="btn btn-primary" href="preview.html?id=${encodeURIComponent(item.id)}">在线预览</a>
-          <a class="btn btn-ghost" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">原仓库</a>
-          ${backupBtn}
+          ${upstream}
+          ${download}
         </div>
       </div>
     `;
 
-    const img = article.querySelector('img.cover');
-    img.addEventListener('error', () => {
-      if (img.src === FALLBACK_SVG) return;
-      img.src = img.getAttribute('src') === item.cover && item.cover !== item.preview ? item.preview : FALLBACK_SVG;
-    });
-
+    bindFallback(article.querySelector('img.cover'), item.preview);
     return article;
   }
 
@@ -214,6 +196,9 @@
       const hay = [
         item.name,
         item.author,
+        item.release?.version,
+        item.release ? '定制版' : '',
+        item.packageName,
         item.categoryLabel,
         item.platform,
         item.appearance,
@@ -233,11 +218,8 @@
     const showAg = (state.group === 'all' || state.group === 'antigravity') && agItems.length > 0;
     const showCx = (state.group === 'all' || state.group === 'codex-chatgpt') && cxItems.length > 0;
 
-    els.gridAg.innerHTML = '';
-    agItems.forEach((item) => els.gridAg.appendChild(createCard(item)));
-
-    els.gridCx.innerHTML = '';
-    cxItems.forEach((item) => els.gridCx.appendChild(createCard(item)));
+    els.gridAg.replaceChildren(...(showAg ? agItems.map(createCard) : []));
+    els.gridCx.replaceChildren(...(showCx ? cxItems.map(createCard) : []));
 
     els.secAg.classList.toggle('hidden', !showAg);
     els.secCx.classList.toggle('hidden', !showCx);
@@ -247,6 +229,8 @@
     els.secCountCx.textContent = `${cxItems.length} 个入口`;
 
     els.empty.classList.toggle('visible', !showAg && !showCx);
+    const visibleCount = (showAg ? agItems.length : 0) + (showCx ? cxItems.length : 0);
+    document.getElementById('result-count').textContent = `共找到 ${visibleCount} 个项目`;
   }
 
   function switchPartition(group, updateHash = true) {
@@ -277,8 +261,17 @@
     state.feature = 'all';
   }
 
-  els.groupTabs.forEach((btn) => {
+  els.groupTabs.forEach((btn, index, tabs) => {
     btn.addEventListener('click', () => switchPartition(btn.dataset.group));
+    btn.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const keys = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      const next = tabs[(keys[event.key] + tabs.length) % tabs.length];
+      switchPartition(next.dataset.group);
+      next.focus();
+    });
   });
 
   els.search.addEventListener('input', () => {
@@ -291,6 +284,7 @@
     state.feature = 'all';
     state.query = '';
     els.search.value = '';
+    els.search.focus();
     renderStep2();
     renderCards();
   });
@@ -302,15 +296,21 @@
     renderCards();
   });
 
-  fetch('data/catalog.json')
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
+  loadCatalog()
     .then((data) => {
       state.items = data;
+      state.query = els.search.value;
       const totalAg = data.filter((x) => x.group === 'antigravity').length;
       const totalCx = data.filter((x) => x.group === 'codex-chatgpt').length;
+      document.getElementById('stat-archives').textContent = data.filter((item) => item.archiveRelease).length;
+      for (const [group, config] of Object.entries(PARTITION_FILTERS)) {
+        const units = { theme: '款', companion: '位', asset: '套' };
+        const counts = config.categories.slice(1).map((cat) => {
+          const count = data.filter((item) => item.group === group && item.category === cat.key).length;
+          return count ? `${count} ${units[cat.key] || '个'}${cat.label}` : '';
+        });
+        document.getElementById('desc-' + group).textContent = counts.filter(Boolean).join(' · ');
+      }
       els.statTotal.textContent = data.length;
       els.statAg.textContent = totalAg;
       els.statCx.textContent = totalCx;
@@ -327,4 +327,3 @@
       els.empty.innerHTML = `<div style="font-size:26px;">⚠️</div><div>目录加载失败：${escapeHtml(err.message)}</div>`;
     });
 })();
-

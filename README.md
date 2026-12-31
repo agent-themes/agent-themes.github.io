@@ -18,11 +18,19 @@
 
 ## [Codex & ChatGPT](https://agent-themes.github.io/#codex-chatgpt)
 
-| 分类 | 名称 | 平台 | 备份 |
+白龙与 Pearl 的 **Windows 定制版 1.1.0** 已加入可选日夜壁纸与实色阅读卡片。点击图片查看工作区、Dot 和窄屏预览，或在浏览器本地校验下载文件。
+
+| [白龙 · 银翼雪岭](https://agent-themes.github.io/preview.html?id=white-dragon) | [Pearl · 星河琴键](https://agent-themes.github.io/preview.html?id=pearl-eclipse) |
+| --- | --- |
+| [![银翼雪岭，定制版 1.1.0 匿名演示](https://agent-themes.github.io/assets/desktop/white-dragon/1.1.0/dot-light.webp)](https://agent-themes.github.io/preview.html?id=white-dragon) | [![星河琴键，定制版 1.1.0 匿名演示](https://agent-themes.github.io/assets/desktop/pearl-eclipse/1.1.0/dot-dark.webp)](https://agent-themes.github.io/preview.html?id=pearl-eclipse) |
+
+图中为虚构对话与可选壁纸。默认使用原作图像。两款定制包均需对应的原版 ZIP，可通过包内 `04-Get-Original.cmd` 从作者处下载并校验。预览公开，定制包和归档下载需私有仓库权限。
+
+| 分类 | 名称 | 平台 | 版本与备份 |
 |---|---|---|---|
 | 桌面主题 | [晴空之室 · Sunroom](https://agent-themes.github.io/preview.html?id=sunroom) | Windows · Mac 测试版 | [露米 10 · Windows 与 Mac](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi10) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-sunroom) |
-| 桌面主题 | [白龙 · WhiteDragon](https://agent-themes.github.io/preview.html?id=white-dragon) | Windows x64 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-white-dragon) |
-| 桌面主题 | [ChatGPT Pearl · Eclipse](https://agent-themes.github.io/preview.html?id=pearl-eclipse) | Windows 11 x64 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-pearl-eclipse) |
+| 桌面主题 | [白龙 · WhiteDragon](https://agent-themes.github.io/preview.html?id=white-dragon) | Windows x64 | [定制版 1.1.0](https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.1.0) · [1.0.0](https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.0.0) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-white-dragon) |
+| 桌面主题 | [ChatGPT Pearl · Eclipse](https://agent-themes.github.io/preview.html?id=pearl-eclipse) | Windows 11 x64 | [定制版 1.1.0](https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.1.0) · [1.0.0](https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.0.0) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-pearl-eclipse) |
 | 桌面主题 | [CODE X — BAILI / NOX7](https://agent-themes.github.io/preview.html?id=nox7) | macOS 14+ · Apple Silicon | [下载](https://github.com/agent-themes/themes/releases/tag/archive-nox7) |
 | 智能伙伴 | [小蕾米 · Remielle](https://agent-themes.github.io/preview.html?id=remielle) | Codex 原生 v2 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-remielle) |
 | 智能伙伴 | [Codex GPT 龙娘桌宠](https://agent-themes.github.io/preview.html?id=dragon-pet) | Windows x64 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-dragon-pet) |

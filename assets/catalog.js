@@ -1,0 +1,105 @@
+(function () {
+  'use strict';
+
+  const releaseRoot = 'https://github.com/agent-themes/themes/releases/';
+  const fallback =
+    'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">' +
+      '<rect width="800" height="450" fill="#101828"/>' +
+      '<text x="400" y="231" fill="#bac6d8" text-anchor="middle" font-family="sans-serif" font-size="23">预览图暂时无法加载</text></svg>'
+    );
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(value, image = false) {
+    if (typeof value !== 'string' || !value) return '';
+    try {
+      const url = new URL(value, document.baseURI);
+      if (url.username || url.password) return '';
+      if (image && url.origin === location.origin && url.pathname.startsWith(new URL('assets/', document.baseURI).pathname)) {
+        return value;
+      }
+      if (url.protocol !== 'https:') return '';
+      const hosts = image ? ['raw.githubusercontent.com', 'agent-themes.github.io'] : ['github.com', 'antigravity.google'];
+      return hosts.includes(url.host) ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function releaseTag(value) {
+    if (typeof value !== 'string' || !value.startsWith(releaseRoot + 'tag/')) return '';
+    const tag = value.slice((releaseRoot + 'tag/').length);
+    return /^[\w-][\w.+-]*$/.test(tag) ? tag : '';
+  }
+
+  // Only offer a direct download for the named asset in the displayed private Release.
+  function customRelease(item) {
+    const tag = releaseTag(item.archiveRelease);
+    const version = String(item.releaseVersion || '').trim();
+    if (!tag || !version) return null;
+    const name = item.packageName;
+    const digest = String(item.sha256 || '').toLowerCase();
+    const base = releaseRoot + 'download/' + tag + '/';
+    const download = safeUrl(item.packageUrl);
+    let asset = '';
+    if (download.startsWith(base) && !/[?#]/.test(download)) {
+      try {
+        asset = decodeURIComponent(download.slice(base.length));
+      } catch {
+        // A malformed encoded filename must not prevent other cards from loading.
+      }
+    }
+    const verifiedMetadata = typeof name === 'string' && !/[\\/\x00-\x1f]/.test(name) &&
+      /\.zip$/i.test(name) && /^[a-f0-9]{64}$/.test(digest) && asset === name;
+    const priorTag = releaseTag(item.previousRelease);
+    const priorVersion = priorTag.startsWith(item.id + '-desktop-v')
+      ? priorTag.slice((item.id + '-desktop-v').length) : '';
+    const previous = priorTag !== tag && /^\d+\.\d+\.\d+$/.test(priorVersion)
+      ? { url: item.previousRelease, version: priorVersion } : null;
+    return {
+      previous,
+      version: /^v?\d/i.test(version) ? 'v' + version.replace(/^v/i, '') : version,
+      url: item.archiveRelease,
+      original: releaseTag(item.originalArchiveRelease) && item.originalArchiveRelease !== item.archiveRelease
+        ? item.originalArchiveRelease : '',
+      packageUrl: verifiedMetadata ? download : '',
+      digest, name,
+    };
+  }
+
+  function bindFallback(img, alternate) {
+    img.addEventListener('error', () => {
+      if (img.getAttribute('src') === fallback) return;
+      img.src = alternate && img.getAttribute('src') !== alternate ? alternate : fallback;
+    });
+  }
+
+  async function loadCatalog() {
+    const response = await fetch('data/catalog.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const items = await response.json();
+    if (!Array.isArray(items) || !items.length) throw new Error('图鉴数据为空');
+    return items.map((entry) => {
+      const item = { ...entry };
+      item.repository = safeUrl(item.repository);
+      item.releasesUrl = safeUrl(item.releasesUrl);
+      item.evidence = safeUrl(item.evidence);
+      if (!releaseTag(item.archiveRelease)) item.archiveRelease = '';
+      item.release = customRelease(item);
+      item.preview = safeUrl(item.preview, true);
+      item.cover = safeUrl(item.cover, true) || item.preview;
+      item.gallery = (Array.isArray(item.gallery) ? item.gallery : [])
+        .map((g) => ({
+          src: safeUrl(g.src, true), thumb: safeUrl(g.thumb, true), caption: g.caption || item.name
+        }))
+        .filter((g) => g.src);
+      return item;
+    });
+  }
+
+  window.themeCatalog = { loadCatalog, escapeHtml, bindFallback, fallback };
+})();

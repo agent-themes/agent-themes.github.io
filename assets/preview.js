@@ -1,226 +1,265 @@
 (function () {
-  const FALLBACK_SVG =
-    'data:image/svg+xml;utf8,' +
-    encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">' +
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e1b4b"/>' +
-        '</linearGradient></defs>' +
-        '<rect width="800" height="450" fill="url(#g)"/>' +
-        '<text x="400" y="215" fill="#94a3b8" font-family="sans-serif" font-size="22" text-anchor="middle">原仓库预览图暂不可达</text>' +
-        '<text x="400" y="250" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">可使用上方「私有全量备份」按钮访问备份 Release</text>' +
-        '</svg>'
-    );
-
-  const params = new URLSearchParams(window.location.search);
-  const requestedId = params.get('id');
+  'use strict';
+  const { loadCatalog, escapeHtml, bindFallback, fallback } = window.themeCatalog;
+  const requestedId = new URLSearchParams(location.search).get('id');
   const id = requestedId === 'prism-codex' ? 'obsidian-prism' : requestedId;
-
   const root = document.getElementById('preview-content');
-  const crumbGroup = document.getElementById('crumb-group');
-  const crumbCategory = document.getElementById('crumb-category');
-  const backBtn = document.getElementById('back-to-gallery');
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const lbCap = document.getElementById('lightbox-caption');
-  const lbClose = document.getElementById('lightbox-close');
+  const lbPrev = document.getElementById('lightbox-prev');
+  const lbNext = document.getElementById('lightbox-next');
 
-  let gallery = [];
-  let activeIndex = 0;
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+  function externalLink(url, title, style = 'btn-ghost') {
+    if (!url) return '';
+    return `<a class="btn ${style}" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`;
   }
 
-  function bindFallback(img) {
-    img.addEventListener('error', () => {
-      if (img.src === FALLBACK_SVG) return;
-      const cover = img.dataset.cover;
-      img.src = cover && img.getAttribute('src') !== cover ? cover : FALLBACK_SVG;
+  function renderRelease(release, note) {
+    if (!release) return note ? `<p class="note-banner">${escapeHtml(note)}</p>` : '';
+    const { version, packageUrl, url, original, name, digest } = release;
+    return `
+      <section class="release-panel" aria-labelledby="release-title">
+        <div class="release-intro">
+          <h2 id="release-title">定制版 ${escapeHtml(version)}</h2>
+          ${note ? `<p>${escapeHtml(note)}</p>` : ''}
+        </div>
+        <div class="release-links">
+          <div class="actions">
+            ${externalLink(packageUrl, '下载定制版', 'btn-primary')}
+            ${externalLink(url, '查看 Release', 'btn-backup')}
+            ${release.previous ? externalLink(release.previous.url, '历史版本 ' + release.previous.version) : ''}
+            ${externalLink(original, '原版归档')}
+          </div>
+          <p>下载与归档需要私有仓库权限。未登录或无权限时，GitHub 可能显示 404。</p>
+        </div>
+        ${packageUrl ? `
+          <details class="verify">
+            <summary>校验下载文件 <span>${escapeHtml(name)}</span></summary>
+            <p>请核对压缩包的 SHA-256 值。选择文件后，浏览器会在本机计算，文件不会上传。</p>
+            <code id="package-digest">${digest}</code>
+            <label id="verify-pick" hidden>选择已下载的压缩包
+              <input type="file" id="verify-file" accept=".zip" />
+            </label>
+            <p id="verify-result" role="status"></p>
+          </details>` : ''}
+      </section>
+    `;
+  }
+
+  function bindVerification(release) {
+    const picker = document.getElementById('verify-file');
+    if (!picker) return;
+    const result = document.getElementById('verify-result');
+    if (!window.crypto?.subtle) {
+      result.textContent = '当前浏览器无法本地校验，请使用系统工具比对上方摘要。';
+      return;
+    }
+    document.getElementById('verify-pick').hidden = false;
+    picker.addEventListener('change', async () => {
+      const file = picker.files[0];
+      result.textContent = '';
+      delete result.dataset.match;
+      if (!file) return;
+      // SubtleCrypto.digest needs one contiguous buffer. Keep memory bounded on phones.
+      if (file.size > 128 * 1024 * 1024) {
+        result.textContent = '文件超过 128 MiB，请使用系统工具比对上方摘要。';
+        return;
+      }
+      picker.disabled = true;
+      result.textContent = '正在本机校验…';
+      try {
+        const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+        const actual = Array.from(new Uint8Array(hash), (n) => n.toString(16).padStart(2, '0')).join('');
+        const matches = actual === release.digest;
+        result.dataset.match = String(matches);
+        result.textContent = matches ? '校验通过，文件与此版本的摘要一致。' : '校验不通过。请检查版本并重新下载，暂勿安装。';
+      } catch {
+        result.textContent = '无法读取文件，请重新选择文件或用系统工具核对。';
+      } finally {
+        picker.disabled = false;
+      }
     });
   }
 
-  function updateStage(index) {
-    if (!gallery.length) return;
-    activeIndex = (index + gallery.length) % gallery.length;
-    const item = gallery[activeIndex];
-    const stageImg = document.getElementById('stage-img');
-    const stageCaption = document.getElementById('stage-caption');
-    const stageIndex = document.getElementById('stage-index');
-    const rawLink = document.getElementById('stage-raw-link');
+  function bindGallery(gallery, cover) {
+    const stage = document.getElementById('stage-img');
+    const caption = document.getElementById('stage-caption');
+    const counter = document.getElementById('stage-index');
+    const raw = document.getElementById('stage-raw-link');
+    const thumbs = Array.from(document.querySelectorAll('.thumb-btn'));
+    const open = document.getElementById('open-lightbox-btn');
+    let current = 0;
 
-    stageImg.src = item.src;
-    stageImg.alt = item.caption || '';
-    stageCaption.textContent = item.caption || '';
-    stageIndex.textContent = `${activeIndex + 1} / ${gallery.length}`;
-    rawLink.href = item.src;
+    function syncLightbox() {
+      lbImg.src = stage.src;
+      lbImg.alt = stage.alt;
+      lbCap.textContent = `${counter.textContent} · ${caption.textContent}`;
+    }
 
-    document.querySelectorAll('.thumb-btn').forEach((btn, idx) => {
-      btn.classList.toggle('active', idx === activeIndex);
+    function update(index, focusThumb = false) {
+      current = (index + gallery.length) % gallery.length;
+      const item = gallery[current];
+      stage.src = item.src;
+      stage.alt = caption.textContent = item.caption;
+      counter.textContent = `${current + 1} / ${gallery.length}`;
+      raw.href = item.src;
+      raw.hidden = item.src === fallback;
+      raw.textContent = '打开原图 ↗';
+      thumbs.forEach((btn, i) => {
+        btn.classList.toggle('active', i === current);
+        btn.setAttribute('aria-pressed', String(i === current));
+        btn.tabIndex = i === current ? 0 : -1;
+      });
+      const thumb = thumbs[current];
+      const strip = thumb.parentElement;
+      if (thumb.offsetLeft < strip.scrollLeft || thumb.offsetLeft + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+        strip.scrollLeft = thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2;
+      }
+      if (focusThumb) thumb.focus({ preventScroll: true });
+      if (lightbox.open) syncLightbox();
+    }
+
+    function show() {
+      if (lightbox.open) return;
+      syncLightbox();
+      lightbox.showModal();
+    }
+
+    bindFallback(stage, cover);
+    stage.addEventListener('error', () => {
+      raw.hidden = stage.getAttribute('src') === fallback;
+      raw.href = stage.src;
+      raw.textContent = '打开封面 ↗';
+      stage.alt = caption.textContent = raw.hidden ? '预览图暂时无法加载' : '预览图暂时无法加载，当前显示封面';
+      if (lightbox.open) syncLightbox();
     });
-
-    if (lightbox.classList.contains('open')) {
-      lbImg.src = item.src;
-      lbImg.alt = item.caption || '';
-      lbCap.textContent = item.caption || '';
+    stage.addEventListener('click', show);
+    open.addEventListener('click', show);
+    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lbPrev.hidden = lbNext.hidden = gallery.length < 2;
+    for (const [action, delta] of [['prev', -1], ['next', 1]]) {
+      for (const prefix of ['stage', 'lightbox']) {
+        document.getElementById(prefix + '-' + action).addEventListener('click', () => update(current + delta));
+      }
     }
+    thumbs.forEach((btn, i) => {
+      bindFallback(btn.querySelector('img'), gallery[i].src || cover);
+      btn.addEventListener('click', () => update(i));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (gallery.length < 2 || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+      if (!lightbox.open && event.target !== document.body && !event.target.closest('.stage-card')) return;
+      const focusThumb = event.target.matches('.thumb-btn');
+      if (event.key === 'ArrowLeft') update(current - 1, focusThumb);
+      else if (event.key === 'ArrowRight') update(current + 1, focusThumb);
+      else if (focusThumb && event.key === 'Home') update(0, true);
+      else if (focusThumb && event.key === 'End') update(gallery.length - 1, true);
+      else return;
+      event.preventDefault();
+    });
+    update(0);
   }
-
-  function openLightbox() {
-    if (!gallery.length) return;
-    const item = gallery[activeIndex];
-    lbImg.src = item.src;
-    lbImg.alt = item.caption || '';
-    lbCap.textContent = item.caption || '';
-    lightbox.classList.add('open');
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-  }
-
-  lbClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeLightbox();
-    } else if (e.key === 'ArrowLeft' && gallery.length > 1) {
-      updateStage(activeIndex - 1);
-    } else if (e.key === 'ArrowRight' && gallery.length > 1) {
-      updateStage(activeIndex + 1);
-    }
-  });
 
   function renderTheme(item, peers) {
     const isCx = item.group === 'codex-chatgpt';
     document.body.dataset.theme = item.group;
-
-    const groupLabel = isCx ? '◈ Codex & ChatGPT 专区' : '✦ Antigravity 专区';
-    document.title = `${item.name} · agent-themes`;
-    crumbGroup.textContent = groupLabel;
-    crumbGroup.style.borderColor = isCx ? 'rgba(110, 231, 183, 0.5)' : 'rgba(125, 211, 252, 0.5)';
-    backBtn.href = `./#${item.group}`;
-
+    document.title = item.name + ' · agent-themes';
+    document.getElementById('crumb-group').textContent = isCx ? '◈ Codex & ChatGPT 专区' : '✦ Antigravity 专区';
+    document.getElementById('back-to-gallery').href = './#' + item.group;
     if (item.categoryLabel) {
-      crumbCategory.textContent = item.categoryLabel;
-      crumbCategory.style.display = 'inline-flex';
+      const category = document.getElementById('crumb-category');
+      category.textContent = item.categoryLabel;
+      category.style.display = 'inline-flex';
     }
-
-    gallery = (item.gallery && item.gallery.length)
-      ? item.gallery
-      : [{ src: item.preview, caption: item.caption || item.name }];
-    activeIndex = 0;
-
-    const tagsHtml = (item.tags || []).map((t) => {
-      const cls = t.tone ? `tag ${escapeHtml(t.tone)}` : 'tag';
-      return `<span class="${cls}">${escapeHtml(t.label)}</span>`;
-    }).join('');
-
-    const thumbsHtml = gallery.map((g, idx) => `
-      <button class="thumb-btn ${idx === 0 ? 'active' : ''}" type="button" data-idx="${idx}" aria-label="查看第 ${idx + 1} 张图">
-        <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.caption || '')}" loading="lazy" />
+    const gallery = item.gallery.length ? item.gallery
+      : [{ src: item.preview || item.cover || fallback, caption: item.caption || item.name }];
+    const index = peers.findIndex((p) => p.id === item.id);
+    const prevPeer = peers[(index - 1 + peers.length) % peers.length];
+    const nextPeer = peers[(index + 1) % peers.length];
+    const revision = item.repository && /^[a-f\d]{7,40}$/i.test(item.revision || '') ? item.revision : '';
+    const tags = (item.tags || []).map((tag) =>
+      `<span class="tag ${escapeHtml(tag.tone)}">${escapeHtml(tag.label)}</span>`
+    ).join('');
+    const thumbs = gallery.map((g, idx) => `
+      <button class="thumb-btn" type="button" data-idx="${idx}" aria-label="第 ${idx + 1} 张，${escapeHtml(g.caption)}">
+        <img src="${escapeHtml(g.thumb || g.src)}" alt="" decoding="async" loading="lazy" />
       </button>
     `).join('');
 
-    const noteHtml = item.note
-      ? `<div class="note-banner">📌 ${escapeHtml(item.note)}</div>`
-      : '';
-
-    const peerIdx = peers.findIndex((p) => p.id === item.id);
-    const prevPeer = peers[(peerIdx - 1 + peers.length) % peers.length];
-    const nextPeer = peers[(peerIdx + 1) % peers.length];
-
-    const releasesBtn = item.releasesUrl
-      ? `<a class="btn btn-ghost" href="${escapeHtml(item.releasesUrl)}" target="_blank" rel="noopener">⬇️ 原仓库 Releases</a>`
-      : '';
-
-    const backupBtn = item.archiveRelease
-      ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener">私有备份</a>`
-      : '';
-
-    const shortRev = (item.revision || '').slice(0, 7);
-    const commitUrl = item.revision ? `${item.repository}/commit/${item.revision}` : item.repository;
-
     root.innerHTML = `
       <header class="preview-header">
-        <div class="tags">${tagsHtml}</div>
+        <div class="tags">${tags}</div>
         <h1>${escapeHtml(item.name)}</h1>
         <div class="preview-subline">
-          <span>分类：<strong>${escapeHtml(item.categoryLabel || item.badge)}</strong></span>
-          <span>·</span>
-          <span>作者：<a href="${escapeHtml(item.repository)}" target="_blank" rel="noopener" style="color:var(--accent-1);text-decoration:none;">@${escapeHtml(item.author)}</a></span>
-          <span>·</span>
-          <span>客户端：${escapeHtml((item.clients || []).join(' / '))}</span>
-          ${shortRev ? `<span>·</span><span>核对提交：<a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener" style="color:var(--accent-1);text-decoration:none;"><code>${escapeHtml(shortRev)}</code></a></span>` : ''}
+          <span>${escapeHtml(item.platformShort || item.platform)}</span>
+          <span>原作者 @${escapeHtml(item.author)}</span>
+          <span>${escapeHtml((item.clients || []).join(' / '))}</span>
+          ${revision ? `<a href="${escapeHtml(item.repository)}/commit/${revision}" target="_blank" rel="noopener">原版提交 <code>${revision.slice(0, 7)}</code></a>` : ''}
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">作者仓库</a>
-          ${backupBtn}
-          ${releasesBtn}
-          <a class="btn btn-ghost" href="${escapeHtml(item.evidence)}" target="_blank" rel="noopener">来源说明</a>
-          <a class="btn btn-ghost" id="stage-raw-link" href="${escapeHtml(gallery[0].src)}" target="_blank" rel="noopener">↗ 打开原图</a>
+          ${externalLink(item.repository, '作者仓库', item.release ? 'btn-ghost' : 'btn-primary')}
+          ${!item.release ? externalLink(item.archiveRelease, '私有备份', 'btn-backup') : ''}
+          ${externalLink(item.releasesUrl, '原仓库 Releases')}
+          ${externalLink(item.evidence, '来源说明')}
         </div>
       </header>
+      ${renderRelease(item.release, item.note)}
 
-      ${noteHtml}
-
-      <section class="stage-card" aria-label="交互预览舞台">
+      <section class="stage-card" aria-label="预览图片">
         <div class="stage-viewport">
-          <img class="stage-img" id="stage-img" data-cover="${escapeHtml(item.cover)}" src="${escapeHtml(gallery[0].src)}" alt="${escapeHtml(gallery[0].caption || item.name)}" />
+          <img class="stage-img" id="stage-img" alt="" />
           <button class="stage-nav-btn prev ${gallery.length < 2 ? 'hidden' : ''}" id="stage-prev" type="button" aria-label="上一张">‹</button>
           <button class="stage-nav-btn next ${gallery.length < 2 ? 'hidden' : ''}" id="stage-next" type="button" aria-label="下一张">›</button>
         </div>
         <div class="stage-caption-bar">
-          <span id="stage-caption">${escapeHtml(gallery[0].caption || item.name)}</span>
-          <div style="display:flex;align-items:center;gap:12px;">
-            <span id="stage-index">1 / ${gallery.length}</span>
-            <button class="btn btn-ghost" id="open-lightbox-btn" type="button" style="padding:4px 11px;font-size:12px;">⛶ 全屏查看</button>
+          <span id="stage-caption" aria-live="polite" aria-atomic="true"></span>
+          <div class="stage-controls">
+            <span id="stage-index"></span>
+            <a class="btn btn-ghost" id="stage-raw-link" target="_blank" rel="noopener">打开原图 ↗</a>
+            <button class="btn btn-ghost" id="open-lightbox-btn" type="button" aria-haspopup="dialog">全屏查看</button>
           </div>
         </div>
-        <div class="thumb-strip ${gallery.length < 2 ? 'hidden' : ''}" id="thumb-strip">${thumbsHtml}</div>
+        <div class="thumb-strip ${gallery.length < 2 ? 'hidden' : ''}" id="thumb-strip">${thumbs}</div>
       </section>
 
       <section class="cap-grid" aria-label="动态与媒体能力">
         <div class="info-card">
-          <h3>${isCx ? '🐉 智能伙伴 / 桌宠' : '🐾 界面内伙伴'}</h3>
+          <h2>${isCx ? '🐉 智能伙伴 / 桌宠' : '🐾 界面内伙伴'}</h2>
           <p>${escapeHtml(item.companion)}</p>
         </div>
         <div class="info-card">
-          <h3>✨ 启动动画</h3>
+          <h2>✨ 启动动画</h2>
           <p>${escapeHtml(item.launch)}</p>
         </div>
         <div class="info-card">
-          <h3>🪟 独立浮层 / 注入</h3>
+          <h2>🪟 独立浮层 / 注入</h2>
           <p>${escapeHtml(item.overlay)}</p>
         </div>
         <div class="info-card">
-          <h3>🎬 视频与动态媒体</h3>
+          <h2>🎬 视频与动态媒体</h2>
           <p>${escapeHtml(item.video)}</p>
         </div>
       </section>
 
       <section class="detail-grid" aria-label="详细说明">
         <div class="info-card">
-          <h3>🎨 外观与交互</h3>
+          <h2>🎨 外观与交互</h2>
           <p>${escapeHtml(item.appearance)}</p>
         </div>
         <div class="info-card">
-          <h3>💻 适配平台与环境</h3>
+          <h2>💻 适配平台与环境</h2>
           <p>${escapeHtml(item.platform)}</p>
         </div>
         <div class="info-card">
-          <h3>🛠️ 安装前阅读</h3>
+          <h2>🛠️ 安装前阅读</h2>
           <p>${escapeHtml(item.installation)}</p>
         </div>
         <div class="info-card">
-          <h3>⚖️ 署名与使用范围</h3>
+          <h2>⚖️ 署名与使用范围</h2>
           <p>${escapeHtml(item.rights)}</p>
         </div>
       </section>
@@ -231,35 +270,21 @@
       </nav>
     `;
 
-    const stageImg = document.getElementById('stage-img');
-    bindFallback(stageImg);
-    stageImg.addEventListener('click', openLightbox);
-    document.getElementById('open-lightbox-btn').addEventListener('click', openLightbox);
-    document.getElementById('stage-prev').addEventListener('click', () => updateStage(activeIndex - 1));
-    document.getElementById('stage-next').addEventListener('click', () => updateStage(activeIndex + 1));
-    document.querySelectorAll('.thumb-btn').forEach((btn) => {
-      const tImg = btn.querySelector('img');
-      if (tImg) bindFallback(tImg);
-      btn.addEventListener('click', () => updateStage(Number(btn.dataset.idx)));
-    });
+    bindVerification(item.release);
+    bindGallery(gallery, item.cover);
   }
 
-  fetch('data/catalog.json')
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
-    })
+  loadCatalog()
     .then((data) => {
-      const item = data.find((x) => x.id === id) || data[0];
+      const item = id ? data.find((entry) => entry.id === id) : data[0];
       if (!item) throw new Error('未找到对应的主题条目');
-      const peers = data.filter((x) => x.group === item.group);
-      renderTheme(item, peers);
+      renderTheme(item, data.filter((entry) => entry.group === item.group));
     })
     .catch((err) => {
+      document.getElementById('crumb-group').textContent = '无法打开预览';
       root.innerHTML = `
-        <div class="empty-state visible">
-          <div style="font-size:28px;">⚠️</div>
-          <div>无法加载主题预览：${escapeHtml(err.message)}</div>
+        <div class="empty-state visible" role="alert">
+          <p>${escapeHtml(err.message)}</p>
           <a class="btn btn-primary" href="./">返回总览</a>
         </div>
       `;

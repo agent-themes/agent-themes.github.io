@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>agent-themes · 桌面主题与智能伙伴</title>
-  <meta name="description" content="agent-themes 统一在线预览总站：先选专区（Antigravity / Codex & ChatGPT），动态切换专属背景、分类与特性筛选；浏览高清截图与安装说明。" />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <meta name="description" content="浏览 Antigravity、Codex 与 ChatGPT 桌面主题、智能伙伴和壁纸，查看预览、版本与安装说明。" />
+  <link rel="stylesheet" href="assets/styles.css?v=1.1.0" />
 </head>
 <body data-theme="all">
   <div class="bg-stage" aria-hidden="true">
@@ -23,23 +23,23 @@
         <span class="stat-chip">共 <strong id="stat-total">16</strong> 个入口</span>
         <span class="stat-chip ag">Antigravity 专区 <strong id="stat-ag">9</strong> 款</span>
         <span class="stat-chip cx">Codex &amp; ChatGPT 专区 <strong id="stat-cx">7</strong> 款</span>
-        <span class="stat-chip">16 份私有备份</span>
+        <span class="stat-chip"><strong id="stat-archives">16</strong> 份私有归档</span>
       </div>
     </header>
 
-    <section class="toolbar" aria-label="两步分区与特性筛选工具栏">
+    <section class="toolbar" aria-label="专区与特性筛选">
       <!-- STEP 1: Partition selection -->
       <div class="toolbar-row">
         <div class="step-block">
           <span class="step-tag">STEP 1 · 选专区</span>
           <div class="partition-tabs" role="tablist" aria-label="客户端主题分区">
-            <button class="tab-btn active" type="button" data-group="all" role="tab" aria-selected="true">
+            <button class="tab-btn active" type="button" data-group="all" id="tab-all" role="tab" aria-controls="theme-sections" aria-selected="true">
               全部专区 <span class="tab-count" id="count-all">16</span>
             </button>
-            <button class="tab-btn ag-tab" type="button" data-group="antigravity" role="tab" aria-selected="false">
+            <button class="tab-btn ag-tab" type="button" data-group="antigravity" id="tab-antigravity" role="tab" aria-controls="theme-sections" aria-selected="false" tabindex="-1">
               ✦ Antigravity 专区 <span class="tab-count" id="count-ag">9</span>
             </button>
-            <button class="tab-btn cx-tab" type="button" data-group="codex-chatgpt" role="tab" aria-selected="false">
+            <button class="tab-btn cx-tab" type="button" data-group="codex-chatgpt" id="tab-codex-chatgpt" role="tab" aria-controls="theme-sections" aria-selected="false" tabindex="-1">
               ◈ Codex &amp; ChatGPT 专区 <span class="tab-count" id="count-cx">7</span>
             </button>
           </div>
@@ -48,11 +48,11 @@
         <div class="toolbar-right">
           <div class="search-box">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="search-input" class="search-input" type="search" placeholder="搜索名称、作者、平台…" aria-label="搜索主题" />
+            <input id="search-input" class="search-input" type="search" placeholder="搜索名称、作者、版本…" aria-label="搜索主题" />
           </div>
           <nav class="org-links" aria-label="组织链接">
             <a class="org-link" href="https://github.com/agent-themes" target="_blank" rel="noopener">GitHub 组织</a>
-            <a class="org-link" href="https://github.com/agent-themes/themes/releases" target="_blank" rel="noopener">私有备份 Releases</a>
+            <a class="org-link" href="https://github.com/agent-themes/themes/releases" target="_blank" rel="noopener">私有 Releases</a>
           </nav>
         </div>
       </div>
@@ -61,15 +61,14 @@
       <div class="step2-panel" id="step2-panel"></div>
     </section>
 
-    <div class="theme-sections">
+    <p class="sr-only" id="result-count" role="status"></p>
+    <div class="theme-sections" role="tabpanel" id="theme-sections" aria-labelledby="tab-all">
       <section id="section-antigravity" class="theme-section" aria-labelledby="heading-antigravity">
         <div class="section-header ag">
           <div class="section-title-group">
             <span class="section-kicker">✦ PARTITION 01 · GOOGLE ANTIGRAVITY</span>
             <h2 id="heading-antigravity">Antigravity 主题专区</h2>
-            <p class="section-desc">
-              8 款桌面主题 · 1 套壁纸素材
-            </p>
+            <p class="section-desc" id="desc-antigravity"></p>
           </div>
           <div class="section-meta">
             <span class="section-count-pill" id="section-count-ag">9 个入口</span>
@@ -85,9 +84,7 @@
           <div class="section-title-group">
             <span class="section-kicker">◈ PARTITION 02 · OPENAI CODEX &amp; CHATGPT</span>
             <h2 id="heading-codex-chatgpt">Codex &amp; ChatGPT 主题专区</h2>
-            <p class="section-desc">
-              4 个主题入口 · 3 个智能伙伴
-            </p>
+            <p class="section-desc" id="desc-codex-chatgpt"></p>
           </div>
           <div class="section-meta">
             <span class="section-count-pill" id="section-count-cx">7 个入口</span>
@@ -106,16 +103,16 @@
     <footer>
       <div>
         Maintained by <a href="https://github.com/agent-themes" target="_blank" rel="noopener"><strong>agent-themes</strong></a> ·
-        公开预览站：<a href="https://github.com/agent-themes/agent-themes.github.io" target="_blank" rel="noopener">agent-themes.github.io</a> ·
-        私有备份：<a href="https://github.com/agent-themes/themes/releases" target="_blank" rel="noopener">私有仓库 Releases</a>（需成员登录）
+        公开站点 <a href="https://github.com/agent-themes/agent-themes.github.io" target="_blank" rel="noopener">agent-themes.github.io</a> ·
+        <a href="https://github.com/agent-themes/themes/releases" target="_blank" rel="noopener">私有仓库 Releases</a>（需访问权限）
       </div>
       <div>
-        依据上游公开说明整理，未实机安装。公开预览站使用压缩封面和上游预览图，不公开分发第三方二进制安装包；安装前请查阅原项目版本要求与许可说明。
+        本站提供公开预览与来源说明。定制版下载和原版归档需要私有仓库访问权限。安装前请查看各版本的测试范围和素材许可。
       </div>
     </footer>
   </main>
 
-  <script src="assets/app.js"></script>
+  <script src="assets/catalog.js?v=1.1.0"></script>
+  <script src="assets/app.js?v=1.1.0"></script>
 </body>
 </html>
-
