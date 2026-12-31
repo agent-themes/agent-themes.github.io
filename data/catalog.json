@@ -40,11 +40,12 @@
       }
     ],
     "features": {
-      "companion": true,
+      "smartCompanion": true,
+      "videoWe": false,
       "launch": false,
-      "overlay": false,
-      "video": false,
-      "nativePlugin": false
+      "desktopOverlay": false,
+      "winStore": true,
+      "macos": true
     },
     "releasesUrl": "https://github.com/sunmy0619/codex-sunroom-theme/releases",
     "gallery": [
@@ -64,7 +65,10 @@
         "src": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/window.png",
         "caption": "窗景原图示例"
       }
-    ]
+    ],
+    "category": "companion",
+    "categoryLabel": "🐉 智能伙伴",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-sunroom"
   },
   {
     "name": "白龙 · WhiteDragon",
@@ -107,11 +111,12 @@
       }
     ],
     "features": {
-      "companion": true,
+      "smartCompanion": true,
+      "videoWe": true,
       "launch": false,
-      "overlay": false,
-      "video": true,
-      "nativePlugin": false
+      "desktopOverlay": false,
+      "winStore": true,
+      "macos": false
     },
     "releasesUrl": "https://github.com/xiaoyangshuya/WhiteDragon/releases",
     "gallery": [
@@ -131,7 +136,10 @@
         "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/HEAD/docs/day.png",
         "caption": "文档日间展示图"
       }
-    ]
+    ],
+    "category": "companion",
+    "categoryLabel": "🐉 智能伙伴",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-white-dragon"
   },
   {
     "name": "ChatGPT Pearl · Eclipse",
@@ -174,11 +182,12 @@
       }
     ],
     "features": {
-      "companion": false,
+      "smartCompanion": false,
+      "videoWe": false,
       "launch": false,
-      "overlay": false,
-      "video": false,
-      "nativePlugin": false
+      "desktopOverlay": false,
+      "winStore": true,
+      "macos": false
     },
     "releasesUrl": null,
     "gallery": [
@@ -194,7 +203,10 @@
         "src": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/HEAD/ChatGPT-Pearl/gallery/Eclipse-Skins-V2.png",
         "caption": "多亮度皮肤对比图"
       }
-    ]
+    ],
+    "category": "theme",
+    "categoryLabel": "💎 桌面主题",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-pearl-eclipse"
   },
   {
     "name": "CODE X — BAILI / NOX7",
@@ -236,11 +248,12 @@
       }
     ],
     "features": {
-      "companion": false,
+      "smartCompanion": false,
+      "videoWe": true,
       "launch": true,
-      "overlay": true,
-      "video": true,
-      "nativePlugin": false
+      "desktopOverlay": true,
+      "winStore": false,
+      "macos": true
     },
     "releasesUrl": "https://github.com/qianqian466846954-creator/NOX7-launcher/releases",
     "gallery": [
@@ -256,7 +269,10 @@
         "src": "https://raw.githubusercontent.com/qianqian466846954-creator/NOX7-launcher/HEAD/%E9%9F%B3%E7%94%BB/%E6%AD%A3%E7%89%87/%E5%8E%9F%E7%A8%BF/4K%E7%99%BD%E7%92%83.JPG",
         "caption": "4K 角色原稿静帧"
       }
-    ]
+    ],
+    "category": "launcher",
+    "categoryLabel": "🚀 独立启动器",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-nox7"
   },
   {
     "name": "Antigravity 哈基米主题 · Hakimi Theme",
@@ -298,11 +314,12 @@
       }
     ],
     "features": {
-      "companion": true,
+      "pet": true,
       "launch": false,
-      "overlay": true,
-      "video": true,
-      "nativePlugin": false
+      "dynamicMedia": true,
+      "nativePlugin": false,
+      "cdp": true,
+      "workflow": true
     },
     "releasesUrl": "https://github.com/hillarybeasley8876-dot/antigravity-hakimi-theme/releases",
     "gallery": [
@@ -330,7 +347,10 @@
         "src": "https://raw.githubusercontent.com/hillarybeasley8876-dot/antigravity-hakimi-theme/HEAD/docs/showcase/ide-widgets.webp",
         "caption": "IDE 组件与额度状态展示"
       }
-    ]
+    ],
+    "category": "theme",
+    "categoryLabel": "🎨 桌面主题",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-hakimi-theme"
   },
   {
     "name": "Antigravity 哈基米星轨开机动画增强版 · Star-Orbit Suite",
@@ -372,11 +392,12 @@
       }
     ],
     "features": {
-      "companion": false,
+      "pet": false,
       "launch": true,
-      "overlay": false,
-      "video": false,
-      "nativePlugin": false
+      "dynamicMedia": false,
+      "nativePlugin": false,
+      "cdp": false,
+      "workflow": false
     },
     "releasesUrl": "https://github.com/koubiiii/antigravity-skin-pack-/releases",
     "note": "原链接末尾缺少连字符，实际公开 GitHub 仓库为 koubiiii/antigravity-skin-pack-。",
@@ -389,7 +410,10 @@
         "src": "https://raw.githubusercontent.com/koubiiii/antigravity-skin-pack-/HEAD/assets/backdrop.webp",
         "caption": "星轨夜空背景素材"
       }
-    ]
+    ],
+    "category": "theme",
+    "categoryLabel": "🎨 桌面主题",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-hakimi-star-orbit"
   },
   {
     "name": "Obsidian Prism · 黑曜棱镜",
@@ -431,11 +455,12 @@
       }
     ],
     "features": {
-      "companion": true,
+      "pet": true,
       "launch": false,
-      "overlay": true,
-      "video": true,
-      "nativePlugin": false
+      "dynamicMedia": true,
+      "nativePlugin": false,
+      "cdp": true,
+      "workflow": true
     },
     "releasesUrl": "https://github.com/RMvdesi/obsidian-prism/releases",
     "gallery": [
@@ -471,7 +496,10 @@
         "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/companions.webp",
         "caption": "像素伙伴叠叠乐（Beta）"
       }
-    ]
+    ],
+    "category": "plugin",
+    "categoryLabel": "🧩 插件与增强引擎",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-obsidian-prism"
   },
   {
     "name": "Snowthaw Art Archive · Antigravity 主题皮肤与动态壁纸归档",
@@ -513,11 +541,12 @@
       }
     ],
     "features": {
-      "companion": false,
+      "pet": false,
       "launch": false,
-      "overlay": false,
-      "video": true,
-      "nativePlugin": false
+      "dynamicMedia": true,
+      "nativePlugin": false,
+      "cdp": false,
+      "workflow": false
     },
     "releasesUrl": "https://github.com/Snowthaw1027/Snowthaw-Art-Archive/releases/tag/v1.0-wallpapers-live2d",
     "note": "该仓库为综合视觉小说与动态壁纸资产归档库，本条目聚焦其中与 Antigravity 主题皮肤相关的分包（04_live2d_snowthaw02_and_themes.zip）。",
@@ -534,7 +563,10 @@
         "src": "https://raw.githubusercontent.com/Snowthaw1027/Snowthaw-Art-Archive/HEAD/00_%E5%85%A8%E8%A7%88%E5%9B%BE%E4%B8%8E%E7%B4%A2%E5%BC%95/03_%E6%80%BB%E8%A7%88_%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98_%E7%8C%AB%E5%92%8C%E8%80%81%E9%BC%A016%E4%BD%8DAI%E6%A8%A1%E5%9E%8B%E5%A8%98Q%E7%89%88.jpg",
         "caption": "猫和老鼠 × 16 位 AI 模型娘 Q 版总览"
       }
-    ]
+    ],
+    "category": "asset",
+    "categoryLabel": "📦 素材与壁纸归档",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-snowthaw-art-archive"
   },
   {
     "name": "Ad Astra // LONE TRAIL (孤星)",
@@ -576,11 +608,12 @@
       }
     ],
     "features": {
-      "companion": false,
+      "pet": false,
       "launch": true,
-      "overlay": true,
-      "video": false,
-      "nativePlugin": false
+      "dynamicMedia": false,
+      "nativePlugin": true,
+      "cdp": false,
+      "workflow": true
     },
     "releasesUrl": "https://github.com/Apollyonin/astra-theme-antigravity/releases",
     "note": "macOS 采用只读策略：不写入官方签名 .app，需构建 ad-hoc 离线签名副本或使用实验性运行时加载器试用。",
@@ -617,7 +650,10 @@
         "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-preset-cathode.png",
         "caption": "Cathode 孤星相位预设"
       }
-    ]
+    ],
+    "category": "theme",
+    "categoryLabel": "🎨 桌面主题",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-ad-astra"
   },
   {
     "name": "Gemini-chan Cosmic Playground",
@@ -659,11 +695,12 @@
       }
     ],
     "features": {
-      "companion": true,
+      "pet": true,
       "launch": false,
-      "overlay": false,
-      "video": true,
-      "nativePlugin": true
+      "dynamicMedia": true,
+      "nativePlugin": true,
+      "cdp": false,
+      "workflow": false
     },
     "releasesUrl": null,
     "gallery": [
@@ -683,7 +720,10 @@
         "src": "https://raw.githubusercontent.com/Kaffey83/gemini-chan-cosmic-playground/HEAD/assets/chat-neko-paradise.svg",
         "caption": "Neko Paradise 聊天动态 SVG 壁纸"
       }
-    ]
+    ],
+    "category": "plugin",
+    "categoryLabel": "🧩 插件与增强引擎",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-gemini-chan-cosmic-playground"
   },
   {
     "name": "星之内海·阿瓦隆 · Avalon Star Sea",
@@ -725,11 +765,12 @@
       }
     ],
     "features": {
-      "companion": false,
+      "pet": false,
       "launch": true,
-      "overlay": true,
-      "video": true,
-      "nativePlugin": true
+      "dynamicMedia": true,
+      "nativePlugin": true,
+      "cdp": false,
+      "workflow": false
     },
     "releasesUrl": "https://github.com/Phantasm-7th/avalon-star-sea/releases",
     "note": "《星之内海》CG 剪辑素材获 B 站 @晴天喵EX 授权用于非商业开源主题展示；仓库不分发完整 BGM 音频。",
@@ -742,7 +783,10 @@
         "src": "https://raw.githubusercontent.com/Phantasm-7th/avalon-star-sea/HEAD/themes/avalon-scene.svg",
         "caption": "原创 SMIL 动态星海 SVG 场景（网页内实时播放）"
       }
-    ]
+    ],
+    "category": "theme",
+    "categoryLabel": "🎨 桌面主题",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-avalon-star-sea"
   },
   {
     "name": "Antigravity UI",
@@ -784,11 +828,12 @@
       }
     ],
     "features": {
-      "companion": false,
+      "pet": false,
       "launch": false,
-      "overlay": true,
-      "video": false,
-      "nativePlugin": false
+      "dynamicMedia": false,
+      "nativePlugin": false,
+      "cdp": true,
+      "workflow": true
     },
     "releasesUrl": null,
     "gallery": [
@@ -820,6 +865,9 @@
         "src": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/07-sidebar-hero-and-icons.png",
         "caption": "侧边栏双 Hero 卡片与置顶停靠插件区"
       }
-    ]
+    ],
+    "category": "plugin",
+    "categoryLabel": "🧩 插件与增强引擎",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-antigravity-ui"
   }
 ]

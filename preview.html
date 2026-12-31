@@ -4,22 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>主题预览 · agent-themes</title>
-  <meta name="description" content="agent-themes 桌面主题交互预览页 — 多图 / 动态 SVG 展示、能力矩阵、安装说明与许可信息。" />
+  <meta name="description" content="agent-themes 桌面主题交互预览页 — 动态匹配专区背景、多图 / 动态 SVG 展示、私有备份入口与详细说明。" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
-<body>
-  <div class="stars" aria-hidden="true"></div>
+<body data-theme="all">
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-layer bg-all"></div>
+    <div class="bg-layer bg-ag"></div>
+    <div class="bg-layer bg-cx"></div>
+  </div>
 
   <main class="wrap" id="preview-root">
     <nav class="topbar" aria-label="顶部导航">
       <div class="breadcrumb">
-        <a class="btn btn-ghost" href="./">← 返回分区总览</a>
+        <a class="btn btn-ghost" id="back-to-gallery" href="./">← 返回分区总览</a>
         <span id="crumb-group" class="pill-badge" style="padding: 4px 12px; font-size: 11.5px;">加载中…</span>
+        <span id="crumb-category" class="pill-badge" style="padding: 4px 12px; font-size: 11.5px; display: none;"></span>
       </div>
       <div class="org-links">
-        <a class="org-link" href="./#section-antigravity">Antigravity 专区</a>
-        <a class="org-link" href="./#section-codex-chatgpt">Codex &amp; ChatGPT 专区</a>
-        <a class="org-link" href="https://github.com/agent-themes" target="_blank" rel="noopener">GitHub 组织</a>
+        <a class="org-link" href="./#antigravity">Antigravity 专区</a>
+        <a class="org-link" href="./#codex-chatgpt">Codex &amp; ChatGPT 专区</a>
+        <a class="org-link" href="https://github.com/agent-themes/themes/releases" target="_blank" rel="noopener">私有备份 Releases</a>
       </div>
     </nav>
 
@@ -30,10 +35,11 @@
     <footer>
       <div>
         <a href="./">← 返回 agent-themes 桌面主题分区总览</a> ·
-        <a href="https://github.com/agent-themes/agent-themes.github.io" target="_blank" rel="noopener">站点源码</a>
+        <a href="https://github.com/agent-themes/agent-themes.github.io" target="_blank" rel="noopener">站点源码</a> ·
+        <a href="https://github.com/agent-themes/themes/releases" target="_blank" rel="noopener">私有全量备份</a>
       </div>
       <div>
-        依据上游公开说明整理，未实机安装。图片直接引用原作者公开仓库，点击图片进入全屏灯箱预览。
+        依据上游公开说明整理，未实机安装。点击预览舞台可全屏灯箱查看；若原仓库删除，可凭成员账号访问私有备份 Release。
       </div>
     </footer>
   </main>
