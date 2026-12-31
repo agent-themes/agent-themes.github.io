@@ -2,8 +2,6 @@
 
 [在线预览](https://agent-themes.github.io/) · [私有备份 Releases](https://github.com/agent-themes/themes/releases)（需仓库权限）
 
-黑曜棱镜在两个专区共用一份备份，适用于 Antigravity。
-
 ## [Antigravity](https://agent-themes.github.io/#antigravity)
 
 | 分类 | 名称 | 平台 | 备份 |
@@ -25,7 +23,6 @@
 | 桌面主题 | [白龙 · WhiteDragon](https://agent-themes.github.io/preview.html?id=white-dragon) | Windows x64 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-white-dragon) |
 | 桌面主题 | [ChatGPT Pearl · Eclipse](https://agent-themes.github.io/preview.html?id=pearl-eclipse) | Windows 11 x64 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-pearl-eclipse) |
 | 桌面主题 | [CODE X — BAILI / NOX7](https://agent-themes.github.io/preview.html?id=nox7) | macOS 14+ · Apple Silicon | [下载](https://github.com/agent-themes/themes/releases/tag/archive-nox7) |
-| 桌面主题 | [Obsidian Prism · 黑曜棱镜](https://agent-themes.github.io/preview.html?id=prism-codex) | 适用于 Antigravity | [下载](https://github.com/agent-themes/themes/releases/tag/archive-obsidian-prism) |
 | 智能伙伴 | [小蕾米 · Remielle](https://agent-themes.github.io/preview.html?id=remielle) | Codex 原生 v2 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-remielle) |
 | 智能伙伴 | [Codex GPT 龙娘桌宠](https://agent-themes.github.io/preview.html?id=dragon-pet) | Windows x64 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-dragon-pet) |
 | 智能伙伴 | [GPT DragonGirl](https://agent-themes.github.io/preview.html?id=dragon-girl) | Windows · macOS · Linux | [下载](https://github.com/agent-themes/themes/releases/tag/archive-dragon-girl) |

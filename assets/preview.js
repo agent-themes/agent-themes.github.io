@@ -13,7 +13,8 @@
     );
 
   const params = new URLSearchParams(window.location.search);
-  const id = params.get('id');
+  const requestedId = params.get('id');
+  const id = requestedId === 'prism-codex' ? 'obsidian-prism' : requestedId;
 
   const root = document.getElementById('preview-content');
   const crumbGroup = document.getElementById('crumb-group');
