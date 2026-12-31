@@ -717,6 +717,30 @@
     "releasesUrl": "https://github.com/sunmy0619/codex-sunroom-theme/releases",
     "gallery": [
       {
+        "src": "assets/newtab-night.png",
+        "caption": "星夜 · 新标签页（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/newtab-day.png",
+        "caption": "白昼 · 新标签页（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/settings-night.png",
+        "caption": "星夜 · 快捷键与筛选（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/settings-day.png",
+        "caption": "白昼 · 工作树与路径（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/voice-night.png",
+        "caption": "星夜 · 附图听写与伙伴通知（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/voice-day.png",
+        "caption": "白昼 · 附图听写与伙伴通知（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
         "src": "assets/panels-night.png",
         "caption": "星夜 · 子智能体详情（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
       },
@@ -731,14 +755,6 @@
       {
         "src": "assets/dot-day.png",
         "caption": "白昼 · Dot 活动侧栏与输入区（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
-      },
-      {
-        "src": "assets/settings-night.png",
-        "caption": "星夜 · 工作区设置与伙伴预览（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
-      },
-      {
-        "src": "assets/settings-day.png",
-        "caption": "白昼 · 工作区设置与伙伴预览（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
       },
       {
         "src": "assets/lumi-night.png",
@@ -771,9 +787,9 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi8",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi10",
     "cover": "assets/covers/sunroom.webp",
-    "note": "露米 8 提供 Windows 版和 Apple 芯片 Mac 测试版。工作摘要与子智能体详情随明暗模式切换，Dot 顶栏与窗景衔接，桌面伙伴快捷输入条单独配色。首次进入字体页才读取本机字体，窗口失焦时暂停持续绘制。预览使用模拟内容。Mac 已通过离线检查，尚待真机验证。定制版下载需私有仓库权限，原版由上游发布。"
+    "note": "露米 10 重新设计了新标签页、设置和听写界面。右栏按宽度排列快捷入口。工作树用紧凑分段切换，搜索与筛选会随页面滚动吸顶。带图听写时保留窗景、波形和停止提示，桌面伙伴的活动通知也会跟随明暗切换。提供 Windows 版和 Apple 芯片 Mac 测试版。预览为模拟界面，Mac 尚待真机验证。下载定制版需要私有仓库权限，原版由上游发布。"
   },
   {
     "name": "白龙 · WhiteDragon",
