@@ -718,11 +718,19 @@
     "gallery": [
       {
         "src": "assets/dot-night.png",
-        "caption": "星夜 · Dot 工具栏与紧凑头像（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+        "caption": "星夜 · Dot 活动侧栏与输入区（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
       },
       {
         "src": "assets/dot-day.png",
-        "caption": "白昼 · Dot 工具栏与紧凑头像（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+        "caption": "白昼 · Dot 活动侧栏与输入区（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/settings-night.png",
+        "caption": "星夜 · 工作区设置与伙伴预览（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/settings-day.png",
+        "caption": "白昼 · 工作区设置与伙伴预览（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
       },
       {
         "src": "assets/lumi-night.png",
@@ -755,9 +763,9 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi3",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi6",
     "cover": "assets/covers/sunroom.webp",
-    "note": "Lumi 3 将 Dot 独立工具栏与窗景配色衔接，缩小悬浮头像，并按头像实际高度为滚动消息留出空间。露米可单独安装。提问卡片适配深浅配色，输入框小龙娘会暂时让位。Windows 定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。 定制包见私有备份，原作者发行包保持原样。"
+    "note": "Lumi 6 统一了 Dot 右栏、输入框与任务按钮的配色，并修复定时任务、资料空间、插件和设置页的深色横条。搜索框、分段选项、下拉菜单按钮和伙伴预览工具栏随明暗切换。 Windows 定制版保留四时窗景、上下文双显示和原生伙伴露米。预览为模拟界面。定制版下载需要私有仓库访问权限，原版仍由上游发布。"
   },
   {
     "name": "白龙 · WhiteDragon",
