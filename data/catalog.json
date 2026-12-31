@@ -1,0 +1,825 @@
+[
+  {
+    "name": "晴空之室 · Sunroom",
+    "author": "sunmy0619",
+    "repository": "https://github.com/sunmy0619/codex-sunroom-theme",
+    "revision": "2f66b93a37f07e521a5695da06b1aa605d246681",
+    "path": "codex/sunroom",
+    "clients": [
+      "Codex",
+      "ChatGPT"
+    ],
+    "kind": "theme",
+    "platform": "Windows 商店版 ChatGPT / Codex；Apple 芯片 Mac 测试版，Intel 仅离线测试",
+    "appearance": "晨曦、白昼、暮色、星夜随时间切换，可换图和调整透明度。云朵圆体、铃兰手札、龙角布丁及本机字体可选。",
+    "companion": "输入框小龙娘跟随光标、挥手、打盹，思考时亮环。另有上下文占用和可选项目收尾气泡。",
+    "launch": "未确认",
+    "overlay": "未确认",
+    "video": "宣传片可看，视频壁纸未确认",
+    "installation": "Windows 需 Python 3.11+ 含 pythonw。解压正式版，完全退出托盘客户端，按文档用 manage.py 先 check 再 install，从云朵快捷方式打开。Mac 按测试包内《先读我》操作，登录后聊天仍待验证。",
+    "rights": "代码与文档 MIT；ZipZipPipe 角色衍生美术 CC BY-NC-SA 4.0；Cloud Companion CN 补字 SIL OFL 1.1。",
+    "preview": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/docs/gallery/day.webp",
+    "caption": "白昼合成聊天示例",
+    "evidence": "https://github.com/sunmy0619/codex-sunroom-theme/blob/2f66b93a37f07e521a5695da06b1aa605d246681/art-license.txt",
+    "id": "sunroom",
+    "group": "codex-chatgpt",
+    "badge": "四时窗景 · 桌宠",
+    "platformShort": "Windows · Mac 测试版",
+    "tags": [
+      {
+        "label": "四时切换",
+        "tone": "gold"
+      },
+      {
+        "label": "跟随光标小龙娘",
+        "tone": "violet"
+      },
+      {
+        "label": "内置字体",
+        "tone": ""
+      }
+    ],
+    "features": {
+      "companion": true,
+      "launch": false,
+      "overlay": false,
+      "video": false,
+      "nativePlugin": false
+    },
+    "releasesUrl": "https://github.com/sunmy0619/codex-sunroom-theme/releases",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/docs/gallery/day.webp",
+        "caption": "白昼合成聊天示例"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/docs/gallery/night.webp",
+        "caption": "星夜合成聊天示例"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/docs/gallery/cover.webp",
+        "caption": "晴空之室封面总览"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/window.png",
+        "caption": "窗景原图示例"
+      }
+    ]
+  },
+  {
+    "name": "白龙 · WhiteDragon",
+    "author": "xiaoyangshuya",
+    "repository": "https://github.com/xiaoyangshuya/WhiteDragon",
+    "revision": "66cc5dec7710a3304683574214c1f14ce24dd5ef",
+    "path": "codex/white-dragon",
+    "clients": [
+      "Codex",
+      "ChatGPT"
+    ],
+    "kind": "theme",
+    "platform": "Windows x64 商店版 ChatGPT / Codex",
+    "appearance": "默认静态昼夜壁纸，可换图片、MP4、WebM 或部分 Wallpaper Engine 场景。原生场景需引擎运行。字体未确认。",
+    "companion": "龙娘可拖动、缩放、眨眼，随思考与回复变换表情。专注模式可隐藏桌宠和壁纸。用量面板会读取本机日志。",
+    "launch": "未确认",
+    "overlay": "未确认",
+    "video": "支持视频壁纸，演示片未确认",
+    "installation": "0.9.1-rc5 未签名预发布版需 Node.js 22+。将发行包完整解压到独立目录，退出托盘客户端，入口为 00-Start-All.cmd。Alt + Shift + B 打开设置，02-Restore.cmd 恢复。启动器可访问页面。",
+    "rights": "白龙 × Astra 协作。有权授权的代码和文档文字 MIT，图片、桌宠及品牌等除外。",
+    "preview": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/HEAD/assets/night.png",
+    "caption": "夜间壁纸原图",
+    "evidence": "https://github.com/xiaoyangshuya/WhiteDragon/blob/66cc5dec7710a3304683574214c1f14ce24dd5ef/SOURCES.md",
+    "id": "white-dragon",
+    "group": "codex-chatgpt",
+    "badge": "视频壁纸 · 桌宠",
+    "platformShort": "Windows x64",
+    "tags": [
+      {
+        "label": "视频 / WE 场景",
+        "tone": "violet"
+      },
+      {
+        "label": "可拖动龙娘",
+        "tone": ""
+      },
+      {
+        "label": "用量面板",
+        "tone": "gold"
+      }
+    ],
+    "features": {
+      "companion": true,
+      "launch": false,
+      "overlay": false,
+      "video": true,
+      "nativePlugin": false
+    },
+    "releasesUrl": "https://github.com/xiaoyangshuya/WhiteDragon/releases",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/HEAD/assets/night.png",
+        "caption": "夜间壁纸原图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/HEAD/assets/day.png",
+        "caption": "日间壁纸原图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/HEAD/docs/night.png",
+        "caption": "文档夜间展示图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/HEAD/docs/day.png",
+        "caption": "文档日间展示图"
+      }
+    ]
+  },
+  {
+    "name": "ChatGPT Pearl · Eclipse",
+    "author": "Eclipse-Astra",
+    "repository": "https://github.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse",
+    "revision": "e72b5e113dc1edbfb5211dc9f6b3404341153ca5",
+    "path": "codex/pearl-eclipse",
+    "clients": [
+      "Codex",
+      "ChatGPT"
+    ],
+    "kind": "theme",
+    "platform": "Windows 11 x64，系统盘默认位置的商店版 OpenAI.Codex，需含 app/ChatGPT.exe",
+    "appearance": "钢琴星河、紫白水晶边框。经典、月光、太阳三档亮度，另可调整阅读清晰度。备份后可替换 moon.png。字体未确认。",
+    "companion": "未确认",
+    "launch": "未确认",
+    "overlay": "未确认",
+    "video": "视频未确认，另有三张展示图及 HTML 交互示例",
+    "installation": "需 .NET Framework 4.x 的 64 位编译器及 Node.js。完整解压中文包，退出客户端，Setup.cmd 编译并创建 ChatGPT Pearl 快捷方式。独立用户目录可能需重新登录，调试管道可访问页面。原版入口可恢复。",
+    "rights": "未见项目级 LICENSE，未确认再分发许可。",
+    "preview": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/HEAD/ChatGPT-Pearl/gallery/Eclipse-Home-V2.png",
+    "caption": "月光首页旧版展示图",
+    "evidence": "https://github.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/blob/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/README.md",
+    "id": "pearl-eclipse",
+    "group": "codex-chatgpt",
+    "badge": "星河水晶主题",
+    "platformShort": "Windows 11 x64",
+    "tags": [
+      {
+        "label": "钢琴星河",
+        "tone": "violet"
+      },
+      {
+        "label": "紫白水晶边框",
+        "tone": ""
+      },
+      {
+        "label": "三档亮度",
+        "tone": "gold"
+      }
+    ],
+    "features": {
+      "companion": false,
+      "launch": false,
+      "overlay": false,
+      "video": false,
+      "nativePlugin": false
+    },
+    "releasesUrl": null,
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/HEAD/ChatGPT-Pearl/gallery/Eclipse-Home-V2.png",
+        "caption": "月光首页旧版展示图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/HEAD/ChatGPT-Pearl/gallery/Eclipse-Chat-V2.png",
+        "caption": "对话页面展示图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/HEAD/ChatGPT-Pearl/gallery/Eclipse-Skins-V2.png",
+        "caption": "多亮度皮肤对比图"
+      }
+    ]
+  },
+  {
+    "name": "CODE X — BAILI / NOX7",
+    "author": "qianqian466846954-creator",
+    "repository": "https://github.com/qianqian466846954-creator/NOX7-launcher",
+    "revision": "c7b8f6117116097fc1e357ebbd3733ceadfda1a6",
+    "path": "chatgpt/nox7",
+    "clients": [
+      "ChatGPT"
+    ],
+    "kind": "launcher",
+    "platform": "Apple Silicon · macOS 14+，监听官方 ChatGPT 冷启动。Codex 未确认",
+    "appearance": "莱茵生命风格，浅深壁纸可切换、暂停，人物与代码透明度可调。字体未确认。",
+    "companion": "未确认，待机人物不等同于交互桌宠",
+    "launch": "正片可跳过，点击 ENTER 后收缩交接",
+    "overlay": "独立桌面浮层，普通可拖动浮窗未确认",
+    "video": "intro.mp4、idle.mp4，另有 Swift 源码及可编辑 After Effects 正片、待机工程",
+    "installation": "v07 需核对发行包 SHA-256。两款 App 同名保留在同一固定目录，主程序可主动播放，仅监听助手可加入登录项。临时签名且未经 Apple 公证，保留系统安全保护。",
+    "rights": "非商业同人项目。Xirti 上游 MIT 不能覆盖整套作品，配音、声音与商标另有权利边界。",
+    "preview": "https://raw.githubusercontent.com/qianqian466846954-creator/NOX7-launcher/HEAD/%E5%90%AF%E5%8A%A8%E5%99%A8/%E5%B7%A5%E7%A8%8B/Media/hold.png",
+    "caption": "项目媒体静帧 hold.png，非运行截图",
+    "evidence": "https://github.com/qianqian466846954-creator/NOX7-launcher/blob/c7b8f6117116097fc1e357ebbd3733ceadfda1a6/THIRD_PARTY_NOTICES.md",
+    "id": "nox7",
+    "group": "codex-chatgpt",
+    "badge": "macOS 启动器",
+    "platformShort": "macOS 14+ · Apple Silicon",
+    "tags": [
+      {
+        "label": "冷启动动画",
+        "tone": "gold"
+      },
+      {
+        "label": "独立桌面浮层",
+        "tone": "violet"
+      },
+      {
+        "label": "AE 工程开源",
+        "tone": ""
+      }
+    ],
+    "features": {
+      "companion": false,
+      "launch": true,
+      "overlay": true,
+      "video": true,
+      "nativePlugin": false
+    },
+    "releasesUrl": "https://github.com/qianqian466846954-creator/NOX7-launcher/releases",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/qianqian466846954-creator/NOX7-launcher/HEAD/%E5%90%AF%E5%8A%A8%E5%99%A8/%E5%B7%A5%E7%A8%8B/Media/hold.png",
+        "caption": "项目媒体静帧 hold.png（非运行截图）"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/qianqian466846954-creator/NOX7-launcher/HEAD/%E9%9F%B3%E7%94%BB/%E6%AD%A3%E7%89%87/%E6%88%90%E7%89%87/CODEX_BAILI_v04_%E5%85%B3%E9%94%AE%E5%B8%A7.jpg",
+        "caption": "正片关键帧（CODEX_BAILI_v04）"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/qianqian466846954-creator/NOX7-launcher/HEAD/%E9%9F%B3%E7%94%BB/%E6%AD%A3%E7%89%87/%E5%8E%9F%E7%A8%BF/4K%E7%99%BD%E7%92%83.JPG",
+        "caption": "4K 角色原稿静帧"
+      }
+    ]
+  },
+  {
+    "name": "Antigravity 哈基米主题 · Hakimi Theme",
+    "author": "hillarybeasley8876-dot",
+    "repository": "https://github.com/hillarybeasley8876-dot/antigravity-hakimi-theme",
+    "revision": "668cb8e8c48393b6e1d4bb99145ad06b36e94477",
+    "path": "antigravity/hakimi-theme",
+    "clients": [
+      "Antigravity"
+    ],
+    "kind": "theme",
+    "platform": "Windows 10/11、macOS、Linux，需 Node.js 22+ 与 Google Antigravity 桌面端",
+    "appearance": "Crystal、Velvet、Aurora、Daylight 四套光学毛玻璃预设，四档亮度与模糊及深浅独立强调色，支持 4K 动态/2K 静态与本地壁纸，五语言界面。字体未确认。",
+    "companion": "106 动作重制哈基米桌宠，支持桌面悬浮、屏幕边缘考拉抱与输入框顶沿磁吸三形态；随思考/工具/审批/完成切换演出，含拍一拍查 Token 额度与 87 项彩蛋。",
+    "launch": "含递归 BSP 晶体断层开屏演绎模块（splash-choreography.js），实机表现未确认",
+    "overlay": "Windows 使用 Win32/WebView2 透明置顶窗，macOS 使用 AppKit/WKWebView 原生悬浮窗，Linux 为内嵌 GPU 合成悬浮层",
+    "video": "内置 4K 动态壁纸（bg.mp4）并支持本地 MP4/MOV 导入，仓库附动图演示",
+    "installation": "Releases 提供稳定版压缩包（v2.5.1 / v11.37.1，含 macOS 与 Windows，零 npm install）；也可克隆至 ~/.agent-theme。Windows 运行 start-windows.bat / install-windows-autostart.bat，macOS 运行 install-macos-autostart.command。运行时通过 CDP 注入，不修改客户端本体，可在面板或卸载脚本一键还原。",
+    "rights": "项目自述标注 MIT，未见根目录 LICENSE；桌宠 106 组雪碧图与 7 个音效源自 antigravity-gemini-pet、antigravity-pet、dsh-pet（MIT），详见 THIRD_PARTY_LICENSES.md。",
+    "preview": "https://raw.githubusercontent.com/hillarybeasley8876-dot/antigravity-hakimi-theme/HEAD/docs/showcase/hero-banner.webp",
+    "caption": "项目首页视觉总览图",
+    "evidence": "https://github.com/hillarybeasley8876-dot/antigravity-hakimi-theme/blob/668cb8e8c48393b6e1d4bb99145ad06b36e94477/THIRD_PARTY_LICENSES.md",
+    "id": "hakimi-theme",
+    "group": "antigravity",
+    "badge": "光学玻璃 · 桌宠",
+    "platformShort": "Win / macOS / Linux",
+    "tags": [
+      {
+        "label": "四套光学预设",
+        "tone": ""
+      },
+      {
+        "label": "106 动作桌宠",
+        "tone": "violet"
+      },
+      {
+        "label": "4K 动态壁纸",
+        "tone": "gold"
+      }
+    ],
+    "features": {
+      "companion": true,
+      "launch": false,
+      "overlay": true,
+      "video": true,
+      "nativePlugin": false
+    },
+    "releasesUrl": "https://github.com/hillarybeasley8876-dot/antigravity-hakimi-theme/releases",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/hillarybeasley8876-dot/antigravity-hakimi-theme/HEAD/docs/showcase/hero-banner.webp",
+        "caption": "项目首页视觉总览图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/hillarybeasley8876-dot/antigravity-hakimi-theme/HEAD/docs/showcase/themes-4-presets.webp",
+        "caption": "Crystal / Velvet / Aurora / Daylight 四套光学毛玻璃预设"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/hillarybeasley8876-dot/antigravity-hakimi-theme/HEAD/docs/showcase/pet-actions-demo.webp",
+        "caption": "106 动作重制哈基米桌宠动图演示"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/hillarybeasley8876-dot/antigravity-hakimi-theme/HEAD/docs/showcase/wallpapers-gallery.webp",
+        "caption": "4K 动态 / 2K 静态壁纸画廊"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/hillarybeasley8876-dot/antigravity-hakimi-theme/HEAD/docs/showcase/pet-modes-and-panel.webp",
+        "caption": "桌宠三形态与控制面板"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/hillarybeasley8876-dot/antigravity-hakimi-theme/HEAD/docs/showcase/ide-widgets.webp",
+        "caption": "IDE 组件与额度状态展示"
+      }
+    ]
+  },
+  {
+    "name": "Antigravity 哈基米星轨开机动画增强版 · Star-Orbit Suite",
+    "author": "koubiiii",
+    "repository": "https://github.com/koubiiii/antigravity-skin-pack-",
+    "revision": "6f086a49b293f110fae141bc81d9afc2106dc512",
+    "path": "antigravity/hakimi-star-orbit",
+    "clients": [
+      "Antigravity"
+    ],
+    "kind": "theme",
+    "platform": "Windows 10/11，Google Antigravity 2.0 Desktop（适配 2.39+ 工具顶栏），需 Python 3.10+",
+    "appearance": "暗黑丝绒星轨皮肤、铜版画天球星图、星轨挂坠、悬浮沙漏与提灯睡猫；可自定义替换 hero 立绘，右上角一键切换原版，内置聊天表情 120×120 缩放与文件路径右键增强。字体未确认。",
+    "companion": "右下角角色立绘与左下角睡猫装饰；交互式可拖动桌宠未确认",
+    "launch": "约 14.5 秒 60fps 九层星轨魔法阵超新星开机动画与 Neural HUD，粒子汇聚成角色立绘，点击或按 Esc 可随时跳过，支持浏览器独立预览",
+    "overlay": "未确认（皮肤与开机动画直接注入客户端页面）",
+    "video": "视频壁纸未确认；内置浏览器预览脚本（预览开机动画.bat）",
+    "installation": "零第三方依赖（替换 PNG 需 Pillow）。可先双击 预览开机动画.bat 体验；安装需关闭客户端后双击 install.bat（或拖入 app.asar），会自动备份 app.asar.hakimi-bak。支持 dry-run 与 uninstall.bat 逐字节还原；客户端更新后需重新运行 install.bat。",
+    "rights": "MIT License；基于 qq13113013831-web/antigravity-hakimi-theme（MIT）二次开发，开机动画 HUD 灵感参考 TangMuLiEath/dsh-neural-startup。",
+    "preview": "https://raw.githubusercontent.com/koubiiii/antigravity-skin-pack-/HEAD/docs/preview.png",
+    "caption": "星轨美化界面预览图",
+    "evidence": "https://github.com/koubiiii/antigravity-skin-pack-/blob/6f086a49b293f110fae141bc81d9afc2106dc512/LICENSE",
+    "id": "hakimi-star-orbit",
+    "group": "antigravity",
+    "badge": "开机动画 · 皮肤",
+    "platformShort": "Windows 10/11",
+    "tags": [
+      {
+        "label": "九层星轨开机",
+        "tone": "gold"
+      },
+      {
+        "label": "丝绒星轨皮肤",
+        "tone": "violet"
+      },
+      {
+        "label": "Python 零依赖",
+        "tone": "emerald"
+      }
+    ],
+    "features": {
+      "companion": false,
+      "launch": true,
+      "overlay": false,
+      "video": false,
+      "nativePlugin": false
+    },
+    "releasesUrl": "https://github.com/koubiiii/antigravity-skin-pack-/releases",
+    "note": "原链接末尾缺少连字符，实际公开 GitHub 仓库为 koubiiii/antigravity-skin-pack-。",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/koubiiii/antigravity-skin-pack-/HEAD/docs/preview.png",
+        "caption": "星轨美化界面预览图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/koubiiii/antigravity-skin-pack-/HEAD/assets/backdrop.webp",
+        "caption": "星轨夜空背景素材"
+      }
+    ]
+  },
+  {
+    "name": "Obsidian Prism · 黑曜棱镜",
+    "author": "RMvdesi",
+    "repository": "https://github.com/RMvdesi/obsidian-prism",
+    "revision": "45f34539355e2f850d33f351f69a1c1ad6a21f94",
+    "path": "antigravity/obsidian-prism",
+    "clients": [
+      "Antigravity"
+    ],
+    "kind": "theme",
+    "platform": "Windows x64、macOS Universal、Linux，兼容 Antigravity v2.33.0–v2.43.1",
+    "appearance": "Classic 四套深浅配色与 Borealis 陶瓷主题包（4×2 季陶深浅色），右侧 Prism Dock 画廊与 31 个按需通道（不用即 0 B），Codex 风格对话流、512K 额度瓶、思考翻译、2D/3D 选模器与 12 种界面语言。支持自定义 CSS 与字体。",
+    "companion": "像素伙伴（Beta），支持拖拽与最多五层叠叠乐、11 款昼夜场景摆件与打字落雪互动（Borealis 下自动暂停）",
+    "launch": "未确认",
+    "overlay": "右侧可调宽 Prism Dock 面板（Alt+Shift+P）与分屏侧舞台；独立桌面级浮层未确认",
+    "video": "支持本地图片、MP4/WebM 循环壁纸与 Steam 创意工坊动态场景壁纸（可选 DLC），未聚焦自动静默暂停",
+    "installation": "提供 Releases 图形安装包（Windows .exe / macOS .dmg）或免 .exe 纯 Node CLI（git clone + npm run install:plugin），部署至 ~/.gemini/config/plugins/obsidian-prism 并维护 --remote-debugging-port=0 启动参数。作者特别提醒由用户本人运行安装器，勿让宿主内 AI 代为安装或重启自身。",
+    "rights": "GNU GPL-3.0-only，附 NOTICE 第 7 条附加署名、非背书与同源开源要求；吸收的上游 MIT 组件归属保留于 THIRD_PARTY_NOTICES.md。",
+    "preview": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/hero-dark.webp",
+    "caption": "离线舞台渲染的深色主视图（虚构会话）",
+    "evidence": "https://github.com/RMvdesi/obsidian-prism/blob/45f34539355e2f850d33f351f69a1c1ad6a21f94/NOTICE",
+    "id": "obsidian-prism",
+    "group": "antigravity",
+    "badge": "全能套件 · GPL-3.0",
+    "platformShort": "Win / macOS / Linux",
+    "tags": [
+      {
+        "label": "Classic × Borealis",
+        "tone": ""
+      },
+      {
+        "label": "Prism Dock 画廊",
+        "tone": "violet"
+      },
+      {
+        "label": "512K 额度瓶",
+        "tone": "gold"
+      }
+    ],
+    "features": {
+      "companion": true,
+      "launch": false,
+      "overlay": true,
+      "video": true,
+      "nativePlugin": false
+    },
+    "releasesUrl": "https://github.com/RMvdesi/obsidian-prism/releases",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/hero-dark.webp",
+        "caption": "离线舞台渲染的深色主视图（虚构会话）"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/hero-light.webp",
+        "caption": "浅色主视图展示"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/prism-dock-gallery.webp",
+        "caption": "右侧 Prism Dock 与多主题封面画廊"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/palettes.webp",
+        "caption": "Classic 四套深浅内置配色"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/borealis-showcase.webp",
+        "caption": "Borealis 季陶主题包展示"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/codex-flow-diff.webp",
+        "caption": "Codex 风格对话流与行内 Diff"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/optics.webp",
+        "caption": "512K 上下文额度瓶与选模器"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/RMvdesi/obsidian-prism/HEAD/assets/screenshots/companions.webp",
+        "caption": "像素伙伴叠叠乐（Beta）"
+      }
+    ]
+  },
+  {
+    "name": "Snowthaw Art Archive · Antigravity 主题皮肤与动态壁纸归档",
+    "author": "Snowthaw1027",
+    "repository": "https://github.com/Snowthaw1027/Snowthaw-Art-Archive",
+    "revision": "7ff1bc771f2f6cace57619eb89ff171429c337bb",
+    "path": "antigravity/snowthaw-art-archive",
+    "clients": [
+      "Antigravity"
+    ],
+    "kind": "asset-pack",
+    "platform": "综合美术与工程归档（含 Antigravity 主题皮肤分包与 14 套 WebGL2 壁纸工程），具体客户端版本与操作系统要求未确认",
+    "appearance": "主仓收纳视觉小说立绘、BG/CG、猫鼠 16 位 AI 模型娘 Q 版、Gemini 拟人企划与 14 套 WebGL2 2.5D 动态壁纸源码；Antigravity 主题皮肤资源位于 Release 分包 04_live2d_snowthaw02_and_themes.zip（对应目录 04_动态壁纸与Live2D/Antigravity主题皮肤/）。字体未确认。",
+    "companion": "含《终焉魔女的幸福》Live2D Cubism 模型工程与 Q 版精灵素材；Antigravity 客户端内嵌桌宠脚本未确认",
+    "launch": "未确认",
+    "overlay": "未确认",
+    "video": "Release 分包内含 14 套可导入 Wallpaper Engine 的 WebGL2 2.5D 动态壁纸工程与预览录像",
+    "installation": "主仓仅含文本、代码与 12 张总览图；需从 Release v1.0-wallpapers-live2d 下载 04_live2d_snowthaw02_and_themes.zip（107.14 MB，附 SHA256SUMS.txt）并解压至仓库目录结构查看皮肤包内说明。一键安装脚本未确认。",
+    "rights": "未见项目级 LICENSE，未确认二次分发与商用许可范围。",
+    "preview": "https://raw.githubusercontent.com/Snowthaw1027/Snowthaw-Art-Archive/HEAD/00_%E5%85%A8%E8%A7%88%E5%9B%BE%E4%B8%8E%E7%B4%A2%E5%BC%95/10_%E6%80%BB%E8%A7%88_%E5%8A%A8%E6%80%81%E5%A3%81%E7%BA%B8%E6%88%90%E5%93%81%E5%90%88%E9%9B%86.jpg",
+    "caption": "仓库动态壁纸成品合集总览图（非 Antigravity 实机截图）",
+    "evidence": "https://github.com/Snowthaw1027/Snowthaw-Art-Archive/blob/7ff1bc771f2f6cace57619eb89ff171429c337bb/00_%E5%85%A8%E8%A7%88%E5%9B%BE%E4%B8%8E%E7%B4%A2%E5%BC%95/%E6%95%B4%E7%90%86%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%8E%92%E9%99%A4%E6%B8%85%E5%8D%95.md",
+    "id": "snowthaw-art-archive",
+    "group": "antigravity",
+    "badge": "素材与皮肤归档",
+    "platformShort": "综合归档包 · 4 Releases",
+    "tags": [
+      {
+        "label": "主题皮肤分包",
+        "tone": "gold"
+      },
+      {
+        "label": "14 套 WebGL2 壁纸",
+        "tone": "violet"
+      },
+      {
+        "label": "Live2D 工程",
+        "tone": ""
+      }
+    ],
+    "features": {
+      "companion": false,
+      "launch": false,
+      "overlay": false,
+      "video": true,
+      "nativePlugin": false
+    },
+    "releasesUrl": "https://github.com/Snowthaw1027/Snowthaw-Art-Archive/releases/tag/v1.0-wallpapers-live2d",
+    "note": "该仓库为综合视觉小说与动态壁纸资产归档库，本条目聚焦其中与 Antigravity 主题皮肤相关的分包（04_live2d_snowthaw02_and_themes.zip）。",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Snowthaw1027/Snowthaw-Art-Archive/HEAD/00_%E5%85%A8%E8%A7%88%E5%9B%BE%E4%B8%8E%E7%B4%A2%E5%BC%95/10_%E6%80%BB%E8%A7%88_%E5%8A%A8%E6%80%81%E5%A3%81%E7%BA%B8%E6%88%90%E5%93%81%E5%90%88%E9%9B%86.jpg",
+        "caption": "14 套 WebGL2 动态壁纸成品合集总览图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Snowthaw1027/Snowthaw-Art-Archive/HEAD/00_%E5%85%A8%E8%A7%88%E5%9B%BE%E4%B8%8E%E7%B4%A2%E5%BC%95/04_%E6%80%BB%E8%A7%88_%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98_Gemini%E4%B8%8EAI%E6%8B%9F%E4%BA%BA%E4%BC%81%E5%88%92.jpg",
+        "caption": "Gemini 与 AI 拟人企划立绘总览"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Snowthaw1027/Snowthaw-Art-Archive/HEAD/00_%E5%85%A8%E8%A7%88%E5%9B%BE%E4%B8%8E%E7%B4%A2%E5%BC%95/03_%E6%80%BB%E8%A7%88_%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98_%E7%8C%AB%E5%92%8C%E8%80%81%E9%BC%A016%E4%BD%8DAI%E6%A8%A1%E5%9E%8B%E5%A8%98Q%E7%89%88.jpg",
+        "caption": "猫和老鼠 × 16 位 AI 模型娘 Q 版总览"
+      }
+    ]
+  },
+  {
+    "name": "Ad Astra // LONE TRAIL (孤星)",
+    "author": "Apollyonin",
+    "repository": "https://github.com/Apollyonin/astra-theme-antigravity",
+    "revision": "f20024beb739c19f77b6446abb9cecf53a574db6",
+    "path": "antigravity/ad-astra",
+    "clients": [
+      "Antigravity"
+    ],
+    "kind": "theme",
+    "platform": "Windows、macOS（只读策略：需构建离线签名副本或用实验性运行时加载器）、Linux；Google Antigravity Desktop 2.40.x / 2.41.x",
+    "appearance": "《明日方舟：孤星》灵感 NASA-Punk 航天座舱与 Rhine OS 视觉，含 Lunar / Starfield / Rhine / Cathode / Monochrome / Stasis 6 套孤星相位、实时轨道画布与五层离线排版字体（Nasalization、Bruno Ace SC、Audiowide、Saira、Tektur、JetBrains Mono、Noto Serif SC 等）。",
+    "companion": "未确认（主打座舱仪表与 Flight Control Studio MCP 控制台，非桌宠向）",
+    "launch": "Rhine OS 三拍节奏启动画面（身份资料确认 → 系统读取 → 欢迎进入 Rhine OS），2.5D 折射玻璃矢量字标与 GPU 连续转场",
+    "overlay": "Flight Control Studio MCP App 控制台与全窗口 CSS/JS 座舱覆盖层",
+    "video": "视频壁纸未确认；实时 Canvas 轨道背景动效，Releases 与仓库附实机截图及宣传素材工程",
+    "installation": "Windows 支持 Studio 一键无损 ASAR v3 注入与备份还原（更新前校验哈希）。macOS 不写入已签名的官方 .app，需通过 macos_offline_build.py 构建 ad-hoc 签名副本（未在真机确认重签必启）或使用 runtime_loader 通过 --remote-debugging-port=0 不改包试用。",
+    "rights": "MIT License；独立非官方同人项目，与 Google 及《明日方舟》官方无隶属关系；音效归属见 FREESOUND-CREDITS.md。",
+    "preview": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-home-starfield.png",
+    "caption": "Antigravity v2.41.1 + Ad Astra v1.3.0 Starfield 实机首页截图",
+    "evidence": "https://github.com/Apollyonin/astra-theme-antigravity/blob/f20024beb739c19f77b6446abb9cecf53a574db6/LICENSE",
+    "id": "ad-astra",
+    "group": "antigravity",
+    "badge": "NASA-Punk 座舱",
+    "platformShort": "Win / macOS* / Linux",
+    "tags": [
+      {
+        "label": "6 套孤星相位",
+        "tone": "gold"
+      },
+      {
+        "label": "Rhine OS 启动",
+        "tone": ""
+      },
+      {
+        "label": "MCP Studio",
+        "tone": "violet"
+      }
+    ],
+    "features": {
+      "companion": false,
+      "launch": true,
+      "overlay": true,
+      "video": false,
+      "nativePlugin": false
+    },
+    "releasesUrl": "https://github.com/Apollyonin/astra-theme-antigravity/releases",
+    "note": "macOS 采用只读策略：不写入官方签名 .app，需构建 ad-hoc 离线签名副本或使用实验性运行时加载器试用。",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-home-starfield.png",
+        "caption": "Antigravity v2.41.1 + Ad Astra Starfield 实机首页截图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-home-lunar.png",
+        "caption": "Ad Astra Lunar 实机首页截图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-boot-beat1.png",
+        "caption": "Rhine OS 三拍启动 · 01 身份资料确认"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-boot-beat2.png",
+        "caption": "Rhine OS 三拍启动 · 02 系统读取"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-boot-beat3.png",
+        "caption": "Rhine OS 三拍启动 · 03 欢迎进入 Rhine OS"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-studio.png",
+        "caption": "Flight Control Studio 控制台界面"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-preset-rhine.png",
+        "caption": "Rhine 孤星相位预设"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Apollyonin/astra-theme-antigravity/HEAD/docs/assets/real-preset-cathode.png",
+        "caption": "Cathode 孤星相位预设"
+      }
+    ]
+  },
+  {
+    "name": "Gemini-chan Cosmic Playground",
+    "author": "Kaffey83",
+    "repository": "https://github.com/Kaffey83/gemini-chan-cosmic-playground",
+    "revision": "83955f7921dcb4efdba80b9456e8fcfa036567b4",
+    "path": "antigravity/gemini-chan-cosmic-playground",
+    "clients": [
+      "Antigravity"
+    ],
+    "kind": "theme",
+    "platform": "Windows、macOS、Linux，支持 Antigravity 原生自定义主题插件目录（~/.gemini/config/plugins）",
+    "appearance": "60fps 纯 CSS 动态 SVG 深色星光主题，零 JS，单壁纸 ≤ 512 KiB。内置两套深色预设：Cosmic Playground（约 100 只 Q 版基米奈满屏漂浮、双表情探头与追小鱼干）与 Starlight Slumber（主页趴地眨眼 + 聊天页清醒/犯困/熟睡三阶段立绘与星光气球）。字体未确认。",
+    "companion": "壁纸内原生动画 Q 版基米奈角色演出；独立可拖动交互桌宠未确认",
+    "launch": "未确认",
+    "overlay": "未确认（完全走 Antigravity 官方原生主题插件，无外部注入）",
+    "video": "无视频文件，全部动画为纯 CSS 驱动的 SVG 壁纸",
+    "installation": "零依赖原生插件安装：直接 git clone 至 Windows 的 %USERPROFILE%\\.gemini\\config\\plugins\\gemini-chan-theme 或 macOS/Linux 的 ~/.gemini/config/plugins/gemini-chan-theme，启用插件后在 Settings → Appearance → Preset 选择预设即可。",
+    "rights": "未见项目级 LICENSE，未确认再分发许可。",
+    "preview": "https://raw.githubusercontent.com/Kaffey83/gemini-chan-cosmic-playground/HEAD/assets/home-starlight-slumber.svg",
+    "caption": "Starlight Slumber 主页动态 SVG 壁纸原文件",
+    "evidence": "https://github.com/Kaffey83/gemini-chan-cosmic-playground/blob/83955f7921dcb4efdba80b9456e8fcfa036567b4/plugin.json",
+    "id": "gemini-chan-cosmic-playground",
+    "group": "antigravity",
+    "badge": "原生动态 SVG",
+    "platformShort": "Win / macOS / Linux",
+    "tags": [
+      {
+        "label": "纯 CSS 动态 SVG",
+        "tone": "emerald"
+      },
+      {
+        "label": "零 JS 原生插件",
+        "tone": ""
+      },
+      {
+        "label": "Q 版基米奈",
+        "tone": "violet"
+      }
+    ],
+    "features": {
+      "companion": true,
+      "launch": false,
+      "overlay": false,
+      "video": true,
+      "nativePlugin": true
+    },
+    "releasesUrl": null,
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Kaffey83/gemini-chan-cosmic-playground/HEAD/assets/home-starlight-slumber.svg",
+        "caption": "Starlight Slumber 主页动态 SVG（网页内可实时观看动画）"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Kaffey83/gemini-chan-cosmic-playground/HEAD/assets/home-neko-paradise.svg",
+        "caption": "Cosmic Playground / Neko Paradise 主页动态 SVG"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Kaffey83/gemini-chan-cosmic-playground/HEAD/assets/chat-cozy-atelier.svg",
+        "caption": "Cozy Atelier 聊天动态 SVG 壁纸"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Kaffey83/gemini-chan-cosmic-playground/HEAD/assets/chat-neko-paradise.svg",
+        "caption": "Neko Paradise 聊天动态 SVG 壁纸"
+      }
+    ]
+  },
+  {
+    "name": "星之内海·阿瓦隆 · Avalon Star Sea",
+    "author": "Phantasm-7th",
+    "repository": "https://github.com/Phantasm-7th/avalon-star-sea",
+    "revision": "8b3b988ae86fb56e9e11b283938a3c7bef0dff15",
+    "path": "antigravity/avalon-star-sea",
+    "clients": [
+      "Antigravity"
+    ],
+    "kind": "theme",
+    "platform": "原生主题支持 Windows 10/11、macOS、Linux（Antigravity App v2.42.0+，仅 dark 模式）；可选重皮注入器实测于 Windows 10/11 + App 2.43.1（需 Python 3.10+ 与 websockets）",
+    "appearance": "深邃紫蓝星夜、粉色花海与圣洁白塔；基础版为纯 SMIL 自包含原创 SVG 动态主题（零 JS/零外链）；完整版附星海重皮 CSS/JS 桥接、透明度与 BGM 控件（默认静音）。字体未确认。",
+    "companion": "未确认（含独立网页伴侣 avalon-cinema.html，非桌宠）",
+    "launch": "原生 SVG 内置 0–4.5s 石门推镜穿花瓣转场；完整版另含 18.05s 授权 CG 开场 WebM 与 30s 2D 星海循环",
+    "overlay": "可选实验性 Antigravity 重皮运行时与顶部/底部透明控件层",
+    "video": "随仓附授权剪辑的 avalon-intro.webm（18.05s）、avalon-loop.webm（30s）与 32.9s 脱敏客户端录屏展示 MP4；建议自备 OST《星の生まれる刻》，不分发独立音频",
+    "installation": "原生插件模式直接克隆/复制到 ~/.gemini/config/plugins/<dir> 并在 Settings → Appearance → Preset 启用；完整星海电影重皮模式按仓库说明安装 Python websockets 依赖并使用 start-antigravity.cmd / stop-antigravity.cmd 启停。",
+    "rights": "原创代码、配色与程序化 SVG 采用 MIT License；《星之内海》CG 剪辑素材获 B 站 @晴天喵EX 授权用于非商业开源展示（不受 MIT 覆盖，禁止未经授权商用）；不分发完整 BGM 音频。详见 THIRD_PARTY_NOTICES.md。",
+    "preview": "https://raw.githubusercontent.com/Phantasm-7th/avalon-star-sea/HEAD/docs/screenshots/antigravity-client-preview.png",
+    "caption": "脱敏后的 Antigravity 客户端实际运行截图",
+    "evidence": "https://github.com/Phantasm-7th/avalon-star-sea/blob/8b3b988ae86fb56e9e11b283938a3c7bef0dff15/THIRD_PARTY_NOTICES.md",
+    "id": "avalon-star-sea",
+    "group": "antigravity",
+    "badge": "星海电影重皮",
+    "platformShort": "Win / macOS / Linux",
+    "tags": [
+      {
+        "label": "原创 SMIL SVG",
+        "tone": "emerald"
+      },
+      {
+        "label": "授权 CG 开场",
+        "tone": "gold"
+      },
+      {
+        "label": "可选重皮运行",
+        "tone": "violet"
+      }
+    ],
+    "features": {
+      "companion": false,
+      "launch": true,
+      "overlay": true,
+      "video": true,
+      "nativePlugin": true
+    },
+    "releasesUrl": "https://github.com/Phantasm-7th/avalon-star-sea/releases",
+    "note": "《星之内海》CG 剪辑素材获 B 站 @晴天喵EX 授权用于非商业开源主题展示；仓库不分发完整 BGM 音频。",
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Phantasm-7th/avalon-star-sea/HEAD/docs/screenshots/antigravity-client-preview.png",
+        "caption": "脱敏后的 Antigravity 客户端实际运行截图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Phantasm-7th/avalon-star-sea/HEAD/themes/avalon-scene.svg",
+        "caption": "原创 SMIL 动态星海 SVG 场景（网页内实时播放）"
+      }
+    ]
+  },
+  {
+    "name": "Antigravity UI",
+    "author": "laxino23",
+    "repository": "https://github.com/laxino23/Antigravity-UI",
+    "revision": "e05d4140f00d1f32bdba805f09e6166d99d699d6",
+    "path": "antigravity/antigravity-ui",
+    "clients": [
+      "Antigravity"
+    ],
+    "kind": "theme",
+    "platform": "macOS，需 Node.js 18+ 与开启本地 CDP（DevToolsActivePort）的 Antigravity IDE",
+    "appearance": "内置 bauhaus、nebula、kanagawa 等 8 套主题配色（三色走马灯外框与八区全端同步），含毛玻璃模型选择器与恒定 RGB 七彩火球思考滑块、输入框 Git/PROMPTS 快捷胶囊、侧边栏双 Hero 卡片、简中界面汉化覆写与 antigravity-pulse 仪表盘同步。字体未确认。",
+    "companion": "仓库 assets/ultraman-plush/ 含角色姿态 SVG（idle/walk/sleepy/done），具体交互桌宠文档未确认",
+    "launch": "未确认",
+    "overlay": "通过 CDP 注入 DOM 右键菜单、PROMPTS 浮层与 Shadow DOM 仪表盘热力图同步；独立系统桌面浮层未确认",
+    "video": "未确认（仓库提供 7 张高清实拍 PNG 截图）",
+    "installation": "克隆至 ~/Documents/Antigravity UI 后执行 ./agy-theme.sh install-launchd 安装 macOS LaunchAgent 自启并启动守护进程，使用 set-theme / restart / status / restore / uninstall-launchd 管理。绝不修改 /Applications/Antigravity.app 或 antigravity-pulse 源码，可一键无损还原。",
+    "rights": "未见项目级 LICENSE，未确认再分发许可；README 致谢 Community Kit v3.0.0 与 cool-boy2024/antigravity-studio-kit。",
+    "preview": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/01-composer-git-prompts.png",
+    "caption": "输入框 Git/GitHub 状态栏与 PROMPTS 快捷面板实拍截图",
+    "evidence": "https://github.com/laxino23/Antigravity-UI/blob/e05d4140f00d1f32bdba805f09e6166d99d6/README.md",
+    "id": "antigravity-ui",
+    "group": "antigravity",
+    "badge": "macOS CDP 引擎",
+    "platformShort": "macOS · Node.js 18+",
+    "tags": [
+      {
+        "label": "无侵入 CDP 注入",
+        "tone": "emerald"
+      },
+      {
+        "label": "8 套走马灯配色",
+        "tone": "gold"
+      },
+      {
+        "label": "RGB 火球滑块",
+        "tone": "violet"
+      }
+    ],
+    "features": {
+      "companion": false,
+      "launch": false,
+      "overlay": true,
+      "video": false,
+      "nativePlugin": false
+    },
+    "releasesUrl": null,
+    "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/01-composer-git-prompts.png",
+        "caption": "输入框 Git/GitHub 状态栏与 PROMPTS 快捷面板"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/02-model-picker-rgb-slider.png",
+        "caption": "液态毛玻璃模型选择器与 RGB 火球思考滑块"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/04-theme-bauhaus.png",
+        "caption": "bauhaus（包豪斯黄金）主题实拍"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/05-theme-nebula.png",
+        "caption": "nebula（星云紫荧光绿）主题实拍"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/06-theme-kanagawa.png",
+        "caption": "kanagawa（神奈川珊瑚橙）主题实拍"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/03-pulse-usage-heatmap.png",
+        "caption": "antigravity-pulse 年度 Token 用量热力图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/laxino23/Antigravity-UI/HEAD/docs/screenshots/07-sidebar-hero-and-icons.png",
+        "caption": "侧边栏双 Hero 卡片与置顶停靠插件区"
+      }
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>agent-themes · 桌面主题分区在线预览总站</title>
+  <meta name="description" content="agent-themes 统一在线预览总站：分区展示 Antigravity（8 款）与 Codex / ChatGPT（4 款）桌面主题、动态桌宠、开机动画与启动器。" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="pill-badge"><span class="dot"></span>AGENT-THEMES · ONLINE GALLERY</span>
+      <h1>桌面主题分区在线预览总站</h1>
+      <p class="subtitle">
+        按客户端生态独立分区展示社区桌面主题、互动桌宠、开机动画与独立启动器。
+        点击任意作品的「在线预览」即可进入交互式多图 / 动态 SVG 预览舞台，查看适配环境、安装说明与许可边界。
+      </p>
+      <div class="stats-row" id="stats-row">
+        <span class="stat-chip">共收录 <strong id="stat-total">12</strong> 款作品</span>
+        <span class="stat-chip ag">Antigravity 专区 <strong id="stat-ag">8</strong> 款</span>
+        <span class="stat-chip cx">Codex &amp; ChatGPT 专区 <strong id="stat-cx">4</strong> 款</span>
+        <span class="stat-chip">仅引用上游原图与说明 · 不分发安装包</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="分区与筛选工具栏">
+      <div class="toolbar-row">
+        <div class="partition-tabs" role="tablist" aria-label="客户端主题分区">
+          <button class="tab-btn active" type="button" data-group="all" role="tab" aria-selected="true">
+            全部专区 <span class="tab-count" id="count-all">12</span>
+          </button>
+          <button class="tab-btn ag-tab" type="button" data-group="antigravity" role="tab" aria-selected="false">
+            Antigravity 主题 <span class="tab-count" id="count-ag">8</span>
+          </button>
+          <button class="tab-btn cx-tab" type="button" data-group="codex-chatgpt" role="tab" aria-selected="false">
+            Codex &amp; ChatGPT 主题 <span class="tab-count" id="count-cx">4</span>
+          </button>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" class="search-input" type="search" placeholder="搜索名称、作者、平台…" aria-label="搜索主题" />
+          </div>
+          <nav class="org-links" aria-label="组织链接">
+            <a class="org-link" href="https://github.com/agent-themes" target="_blank" rel="noopener">GitHub 组织</a>
+            <a class="org-link" href="https://github.com/agent-themes/themes" target="_blank" rel="noopener">私有归档库</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="feature-tabs" aria-label="按特性筛选">
+          <button class="feature-btn active" type="button" data-feature="all">全部特性</button>
+          <button class="feature-btn" type="button" data-feature="companion">🐾 交互桌宠 / 伙伴</button>
+          <button class="feature-btn" type="button" data-feature="launch">✨ 启动动画</button>
+          <button class="feature-btn" type="button" data-feature="video">🎬 视频 / 动态 SVG</button>
+          <button class="feature-btn" type="button" data-feature="nativePlugin">🧩 原生插件</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="theme-sections">
+      <!-- Partition 1: Antigravity -->
+      <section id="section-antigravity" class="theme-section" aria-labelledby="heading-antigravity">
+        <div class="section-header ag">
+          <div class="section-title-group">
+            <span class="section-kicker">✦ PARTITION 01 · GOOGLE ANTIGRAVITY</span>
+            <h2 id="heading-antigravity">Antigravity 主题专区</h2>
+            <p class="section-desc">
+              面向 Google Antigravity 桌面端的光学毛玻璃、九层星轨开机动画、原生零 JS 动态 SVG、NASA-Punk 航天座舱、星海电影重皮与 macOS CDP 主题引擎。
+            </p>
+          </div>
+          <div class="section-meta">
+            <span class="section-count-pill" id="section-count-ag">8 款作品</span>
+          </div>
+        </div>
+        <div class="grid" id="grid-antigravity"></div>
+      </section>
+
+      <div class="section-divider" id="section-divider" aria-hidden="true"></div>
+
+      <!-- Partition 2: Codex & ChatGPT -->
+      <section id="section-codex-chatgpt" class="theme-section" aria-labelledby="heading-codex-chatgpt">
+        <div class="section-header cx">
+          <div class="section-title-group">
+            <span class="section-kicker">◈ PARTITION 02 · OPENAI CODEX &amp; CHATGPT</span>
+            <h2 id="heading-codex-chatgpt">Codex &amp; ChatGPT 主题专区</h2>
+            <p class="section-desc">
+              面向 Windows 商店版 Codex / ChatGPT 及 macOS ChatGPT 桌面端的四时窗景、动态桌宠、水晶主题与冷启动动画启动器。
+            </p>
+          </div>
+          <div class="section-meta">
+            <span class="section-count-pill" id="section-count-cx">4 款作品</span>
+          </div>
+        </div>
+        <div class="grid" id="grid-codex-chatgpt"></div>
+      </section>
+
+      <div class="empty-state" id="empty-state">
+        <div style="font-size: 28px;">🌌</div>
+        <div>没有找到匹配当前筛选条件的主题。</div>
+        <button class="btn btn-primary" type="button" id="reset-filters-btn">重置全部筛选</button>
+      </div>
+    </div>
+
+    <footer>
+      <div>
+        Maintained by <a href="https://github.com/agent-themes" target="_blank" rel="noopener"><strong>agent-themes</strong></a> ·
+        在线预览站托管于 <a href="https://github.com/agent-themes/agent-themes.github.io" target="_blank" rel="noopener">agent-themes/agent-themes.github.io</a>
+      </div>
+      <div>
+        依据上游公开说明整理，未实机安装；本站点仅在线引用原仓库预览图与外链，不分发第三方安装包或媒体。安装前请务必阅读各原项目的版本要求、安全提示与许可协议。
+      </div>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
