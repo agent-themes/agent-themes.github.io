@@ -615,7 +615,7 @@
     ],
     "kind": "theme",
     "platform": "Windows 商店版 ChatGPT / Codex；Apple 芯片 Mac 测试版，Intel 仅离线测试",
-    "appearance": "晨曦、白昼、暮色、星夜随时间切换，可换图和调整透明度。云朵圆体、铃兰手札、龙角布丁及本机字体可选。",
+    "appearance": "晨曦、白昼、暮色、星夜随时间切换，可换图和调整透明度。云朵圆体、铃兰手札、龙角布丁及本机字体可选。 Windows 定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。",
     "companion": "输入框小龙娘跟随光标、挥手、打盹，思考时亮环。另有上下文占用和可选项目收尾气泡。",
     "launch": "未确认",
     "overlay": "未确认",
@@ -627,7 +627,7 @@
     "evidence": "https://github.com/sunmy0619/codex-sunroom-theme/blob/2f66b93a37f07e521a5695da06b1aa605d246681/art-license.txt",
     "id": "sunroom",
     "group": "codex-chatgpt",
-    "badge": "四时窗景 · 桌宠",
+    "badge": "四时窗景 · 双显示",
     "platformShort": "Windows · Mac 测试版",
     "tags": [
       {
@@ -639,7 +639,7 @@
         "tone": "violet"
       },
       {
-        "label": "内置字体",
+        "label": "上下文双显示",
         "tone": ""
       }
     ],
@@ -653,6 +653,10 @@
     },
     "releasesUrl": "https://github.com/sunmy0619/codex-sunroom-theme/releases",
     "gallery": [
+      {
+        "src": "assets/sunroom-dual.png",
+        "caption": "Windows 定制版 · 星夜双显示（模拟数据）"
+      },
       {
         "src": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/docs/gallery/day.webp",
         "caption": "白昼合成聊天示例"
@@ -672,8 +676,9 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-sunroom",
-    "cover": "assets/covers/sunroom.webp"
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-dual1",
+    "cover": "assets/covers/sunroom.webp",
+    "note": "Windows 定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。 定制包见私有备份，原作者发行包保持原样。"
   },
   {
     "name": "白龙 · WhiteDragon",
