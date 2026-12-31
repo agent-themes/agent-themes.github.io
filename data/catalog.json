@@ -717,6 +717,14 @@
     "releasesUrl": "https://github.com/sunmy0619/codex-sunroom-theme/releases",
     "gallery": [
       {
+        "src": "assets/dot-night.png",
+        "caption": "星夜 · Dot 顶部渐变与消息间距（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/dot-day.png",
+        "caption": "白昼 · Dot 顶部渐变与消息间距（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
         "src": "assets/lumi-night.png",
         "caption": "露米 · 星夜问答卡片（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
       },
@@ -747,9 +755,9 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi1",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi2",
     "cover": "assets/covers/sunroom.webp",
-    "note": "露米可单独安装。提问卡片适配深浅配色，输入框小龙娘会暂时让位。Windows 定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。 定制包见私有备份，原作者发行包保持原样。"
+    "note": "Lumi 2 修复 Dot 对话顶部黑色遮罩，为展开的头像和首条消息留出间距。露米可单独安装。提问卡片适配深浅配色，输入框小龙娘会暂时让位。Windows 定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。 定制包见私有备份，原作者发行包保持原样。"
   },
   {
     "name": "白龙 · WhiteDragon",
