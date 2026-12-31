@@ -10,10 +10,10 @@
     ],
     "kind": "theme",
     "platform": "Antigravity 桌面应用 2.42.0 及以上，已在 Windows 版 2.43.1 验证深色首页。",
-    "appearance": "星轨夜车以蓝灰衔接夜景，晨光窗景使用浅蓝和靛紫。问候框与输入框共用半透明底色，聊天正文另加渐变底色。两套预设均含 Prism 语法配色。",
+    "appearance": "星轨夜车以蓝灰衔接夜景，晨光窗景使用浅蓝和靛紫。问候框底色全透明，客户端仍显示细轮廓。输入框和用户消息也共用透明卡片色，聊天正文保留渐变底色。两套预设均含 Prism 语法配色。",
     "companion": "不含桌宠。",
     "launch": "沿用客户端启动界面。",
-    "overlay": "顶栏和侧栏使用与天空相近的底色。壁纸仅覆盖首页和聊天区。",
+    "overlay": "顶栏和侧栏以天空色衔接壁纸。官方只支持在首页、聊天区和正文列放图，无法给栏位单独贴图。",
     "video": "视频静帧搭配 SVG 星光动画，支持减少动态效果。无音视频播放。",
     "installation": "从私有备份下载 ZIP，将 astra-sunroom 文件夹解压至 ~/.gemini/config/plugins/，确认 plugin.json 位于该文件夹内。在设置 → 外观中选择深色或浅色，再选择对应的 Astra 预设。",
     "rights": "画面来自夜萝玲《【Gemini】天文学（Astra6.3）》，原作权利归原作者所有。公开图片为界面效果示意。",
@@ -24,7 +24,7 @@
     "group": "antigravity",
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-astra-sunroom",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/astra-sunroom-v1.2.0",
     "features": {
       "pet": false,
       "launch": false,
@@ -52,7 +52,7 @@
         "tone": ""
       },
       {
-        "label": "半透明卡片",
+        "label": "透明问候框",
         "tone": "violet"
       },
       {
@@ -60,7 +60,7 @@
         "tone": "gold"
       }
     ],
-    "note": "v1.1.0 · 预览为首页示意，实际布局随窗口和对比度变化。安装包需私有仓库权限。"
+    "note": "v1.2.0 · 预览为首页示意，实际布局随窗口和对比度变化。安装包需私有仓库权限。"
   },
   {
     "name": "Antigravity 哈基米主题 · Hakimi Theme",
