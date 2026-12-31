@@ -2,18 +2,6 @@
 
 [在线预览](https://agent-themes.github.io/) · [私有备份 Releases](https://github.com/agent-themes/themes/releases)（需仓库权限）
 
-## [晴空之室 · Windows 定制版](https://agent-themes.github.io/preview.html?id=sunroom)
-
-Windows 定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。 在「房间 → 上下文占用」选择简略或详细，再勾选「独立底栏」。[下载定制包](https://github.com/agent-themes/themes/releases/tag/sunroom-dual1)（需仓库权限）
-
-[![星夜主题下的账号菜单、工作区与上下文双显示示例](https://agent-themes.github.io/assets/sunroom-dual.png)](https://agent-themes.github.io/preview.html?id=sunroom)
-
-## [Astra · 晴空观星室](https://agent-themes.github.io/preview.html?id=astra-sunroom)
-
-星轨夜车和晨光窗景均采用全透明问候框底色，保留客户端的细轮廓。[查看两套预览](https://agent-themes.github.io/preview.html?id=astra-sunroom) · [下载 1.2.0](https://github.com/agent-themes/themes/releases/tag/astra-sunroom-v1.2.0)（需仓库权限）
-
-[![星轨夜车首页效果示意](https://agent-themes.github.io/assets/covers/astra-dark.jpg)](https://agent-themes.github.io/preview.html?id=astra-sunroom)
-
 ## [Antigravity](https://agent-themes.github.io/#antigravity)
 
 | 分类 | 名称 | 平台 | 备份 |
