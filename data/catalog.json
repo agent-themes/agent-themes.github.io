@@ -677,13 +677,13 @@
       "ChatGPT"
     ],
     "kind": "theme",
-    "platform": "Windows 商店版 ChatGPT / Codex；Apple 芯片 Mac 测试版，Intel 仅离线测试",
-    "appearance": "晨曦、白昼、暮色、星夜随时间切换，可换图和调整透明度。云朵圆体、铃兰手札、龙角布丁及本机字体可选。 Windows 定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。",
-    "companion": "Windows 定制版新增原生智能伙伴「露米」，有九种动作状态。输入框小龙娘跟随光标、挥手、打盹，思考时亮环。另有上下文占用和可选项目收尾气泡。",
+    "platform": "Windows 商店版 ChatGPT / Codex、Apple 芯片 Mac 测试版",
+    "appearance": "晨曦、白昼、暮色、星夜随时间切换，可换图和调整透明度。云朵圆体、铃兰手札、龙角布丁及本机字体可选。定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。",
+    "companion": "定制版提供原生智能伙伴「露米」，有九种动作状态。输入框小龙娘跟随光标、挥手、打盹，思考时亮环。另有上下文占用和可选项目收尾气泡。",
     "launch": "未确认",
     "overlay": "未确认",
     "video": "宣传片可看，视频壁纸未确认",
-    "installation": "Windows 需 Python 3.11+ 含 pythonw。解压正式版，完全退出托盘客户端，按文档用 manage.py 先 check 再 install，从云朵快捷方式打开。Mac 按测试包内《先读我》操作，登录后聊天仍待验证。",
+    "installation": "需要 Python 3.11+。Windows 还需 pythonw，完全退出托盘客户端后运行 manage.py install，从桌面快捷方式打开。Mac 按《先读我》验证签名，按 ⌘Q 退出后安装，从桌面晴空之室.command 打开。",
     "rights": "代码与文档 MIT；ZipZipPipe 角色衍生美术 CC BY-NC-SA 4.0；Cloud Companion CN 补字 SIL OFL 1.1。",
     "preview": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/docs/gallery/day.webp",
     "caption": "白昼合成聊天示例",
@@ -716,6 +716,14 @@
     },
     "releasesUrl": "https://github.com/sunmy0619/codex-sunroom-theme/releases",
     "gallery": [
+      {
+        "src": "assets/panels-night.png",
+        "caption": "星夜 · 子智能体详情（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/panels-day.png",
+        "caption": "白昼 · 工作摘要（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
+      },
       {
         "src": "assets/dot-night.png",
         "caption": "星夜 · Dot 活动侧栏与输入区（模拟界面）｜ZipZipPipe / sunmy0619 · agent-themes 改编 · CC BY-NC-SA 4.0"
@@ -763,9 +771,9 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi6",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi8",
     "cover": "assets/covers/sunroom.webp",
-    "note": "Lumi 6 统一了 Dot 右栏、输入框与任务按钮的配色，并修复定时任务、资料空间、插件和设置页的深色横条。搜索框、分段选项、下拉菜单按钮和伙伴预览工具栏随明暗切换。 Windows 定制版保留四时窗景、上下文双显示和原生伙伴露米。预览为模拟界面。定制版下载需要私有仓库访问权限，原版仍由上游发布。"
+    "note": "露米 8 提供 Windows 版和 Apple 芯片 Mac 测试版。工作摘要与子智能体详情随明暗模式切换，Dot 顶栏与窗景衔接，桌面伙伴快捷输入条单独配色。首次进入字体页才读取本机字体，窗口失焦时暂停持续绘制。预览使用模拟内容。Mac 已通过离线检查，尚待真机验证。定制版下载需私有仓库权限，原版由上游发布。"
   },
   {
     "name": "白龙 · WhiteDragon",
