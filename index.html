@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>agent-themes · 桌面主题分区在线预览总站</title>
-  <meta name="description" content="agent-themes 统一在线预览总站：先选专区（Antigravity / Codex & ChatGPT），动态切换专属背景、分类与特性筛选；全量源码与发行包已在私有仓库完整备份。" />
+  <title>agent-themes · 桌面主题与智能伙伴</title>
+  <meta name="description" content="agent-themes 统一在线预览总站：先选专区（Antigravity / Codex & ChatGPT），动态切换专属背景、分类与特性筛选；浏览高清截图与安装说明。" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body data-theme="all">
@@ -17,16 +17,13 @@
   <main class="wrap">
     <header class="hero">
       <span class="pill-badge"><span class="dot"></span><span id="hero-kicker">AGENT-THEMES · ONLINE GALLERY</span></span>
-      <h1 id="hero-title">桌面主题分区在线预览总站</h1>
-      <p class="subtitle" id="hero-subtitle">
-        <strong>先选专区，再选分类与特性</strong> —— 切换 Antigravity 与 Codex / ChatGPT 专区时，背景视觉、分类维度与专属特性筛选会同步切换。
-        全部 12 款作品均已在私有归档库 <code>agent-themes/themes</code> 的 Releases 中完成防删库全量备份。
-      </p>
+      <h1 id="hero-title">桌面主题与智能伙伴</h1>
+      <p class="subtitle" id="hero-subtitle">主题、伙伴与壁纸图鉴</p>
       <div class="stats-row">
-        <span class="stat-chip">共收录 <strong id="stat-total">12</strong> 款作品</span>
+        <span class="stat-chip">共 <strong id="stat-total">17</strong> 个入口</span>
         <span class="stat-chip ag">Antigravity 专区 <strong id="stat-ag">8</strong> 款</span>
-        <span class="stat-chip cx">Codex &amp; ChatGPT 专区 <strong id="stat-cx">4</strong> 款</span>
-        <span class="stat-chip">🗄️ 私有库 12 个独立 Release 备份</span>
+        <span class="stat-chip cx">Codex &amp; ChatGPT 专区 <strong id="stat-cx">9</strong> 款</span>
+        <span class="stat-chip">15 份私有备份</span>
       </div>
     </header>
 
@@ -37,13 +34,13 @@
           <span class="step-tag">STEP 1 · 选专区</span>
           <div class="partition-tabs" role="tablist" aria-label="客户端主题分区">
             <button class="tab-btn active" type="button" data-group="all" role="tab" aria-selected="true">
-              全部专区 <span class="tab-count" id="count-all">12</span>
+              全部专区 <span class="tab-count" id="count-all">17</span>
             </button>
             <button class="tab-btn ag-tab" type="button" data-group="antigravity" role="tab" aria-selected="false">
               ✦ Antigravity 专区 <span class="tab-count" id="count-ag">8</span>
             </button>
             <button class="tab-btn cx-tab" type="button" data-group="codex-chatgpt" role="tab" aria-selected="false">
-              ◈ Codex &amp; ChatGPT 专区 <span class="tab-count" id="count-cx">4</span>
+              ◈ Codex &amp; ChatGPT 专区 <span class="tab-count" id="count-cx">9</span>
             </button>
           </div>
         </div>
@@ -71,11 +68,11 @@
             <span class="section-kicker">✦ PARTITION 01 · GOOGLE ANTIGRAVITY</span>
             <h2 id="heading-antigravity">Antigravity 主题专区</h2>
             <p class="section-desc">
-              按属性分为：<strong>桌面主题 (4)</strong> · <strong>插件与增强引擎 (3)</strong> · <strong>素材与壁纸归档 (1)</strong>。覆盖光学玻璃、九层星轨开机动画、原生动态 SVG、NASA-Punk 座舱、Prism Dock 与 macOS CDP 注入。
+              7 款桌面主题 · 1 套壁纸素材
             </p>
           </div>
           <div class="section-meta">
-            <span class="section-count-pill" id="section-count-ag">8 款作品</span>
+            <span class="section-count-pill" id="section-count-ag">8 个入口</span>
           </div>
         </div>
         <div class="grid" id="grid-antigravity"></div>
@@ -89,11 +86,11 @@
             <span class="section-kicker">◈ PARTITION 02 · OPENAI CODEX &amp; CHATGPT</span>
             <h2 id="heading-codex-chatgpt">Codex &amp; ChatGPT 主题专区</h2>
             <p class="section-desc">
-              按属性分为：<strong>智能伙伴 (2)</strong> · <strong>桌面主题 (1)</strong> · <strong>独立启动器 (1)</strong>。覆盖四时窗景小龙娘、视频 / WE 场景桌宠、钢琴星河水晶界面与 macOS 冷启动动画启动器。
+              5 个主题入口 · 4 个智能伙伴
             </p>
           </div>
           <div class="section-meta">
-            <span class="section-count-pill" id="section-count-cx">4 款作品</span>
+            <span class="section-count-pill" id="section-count-cx">9 个入口</span>
           </div>
         </div>
         <div class="grid" id="grid-codex-chatgpt"></div>
@@ -110,10 +107,10 @@
       <div>
         Maintained by <a href="https://github.com/agent-themes" target="_blank" rel="noopener"><strong>agent-themes</strong></a> ·
         公开预览站：<a href="https://github.com/agent-themes/agent-themes.github.io" target="_blank" rel="noopener">agent-themes.github.io</a> ·
-        防删库全量备份：<a href="https://github.com/agent-themes/themes/releases" target="_blank" rel="noopener">私有仓库 Releases</a>（需成员登录）
+        私有备份：<a href="https://github.com/agent-themes/themes/releases" target="_blank" rel="noopener">私有仓库 Releases</a>（需成员登录）
       </div>
       <div>
-        依据上游公开说明整理，未实机安装。公开预览站仅在线引用原仓库图片与外链，不公开分发第三方二进制安装包；安装前请查阅原项目版本要求与许可说明。
+        依据上游公开说明整理，未实机安装。公开预览站使用压缩封面和上游预览图，不公开分发第三方二进制安装包；安装前请查阅原项目版本要求与许可说明。
       </div>
     </footer>
   </main>
@@ -121,3 +118,4 @@
   <script src="assets/app.js"></script>
 </body>
 </html>
+

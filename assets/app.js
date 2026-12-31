@@ -13,24 +13,9 @@
     );
 
   const THEME_COPY = {
-    all: {
-      kicker: 'AGENT-THEMES · ONLINE GALLERY',
-      title: '桌面主题分区在线预览总站',
-      subtitle:
-        '<strong>先选专区，再选分类与特性</strong> —— 切换 Antigravity 与 Codex / ChatGPT 专区时，背景视觉、分类维度与专属特性筛选会同步切换。全部 12 款作品均已在私有归档库 <code>agent-themes/themes</code> 的 Releases 中完成防删库全量备份。',
-    },
-    antigravity: {
-      kicker: '✦ PARTITION 01 · GOOGLE ANTIGRAVITY',
-      title: 'Antigravity 主题与插件专区',
-      subtitle:
-        '已切换至 <strong>Antigravity 轨道蓝星穹背景</strong> —— 本专区按属性划分为「桌面主题」「插件与增强引擎」「素材与壁纸归档」，支持按桌宠、开机动画、4K / 动态 SVG、原生插件 / MCP、无侵入 CDP 与工作流增强筛选。',
-    },
-    'codex-chatgpt': {
-      kicker: '◈ PARTITION 02 · OPENAI CODEX & CHATGPT',
-      title: 'Codex & ChatGPT 智能伙伴与主题专区',
-      subtitle:
-        '已切换至 <strong>Codex 翡翠晨光背景</strong> —— 本专区按属性划分为「智能伙伴」「桌面主题」「独立启动器」，支持按智能伙伴、视频 / WE 场景、冷启动动画、独立桌面浮层与平台筛选。',
-    },
+    all: { kicker: 'AGENT THEMES  /  COLLECTION', title: '桌面主题与智能伙伴', subtitle: '浏览两个专区，点击封面查看大图、安装说明与版本来源。' },
+    antigravity: { kicker: 'AGENT THEMES  /  01', title: 'Antigravity', subtitle: '7 款桌面主题与 1 套壁纸素材' },
+    'codex-chatgpt': { kicker: 'AGENT THEMES  /  02', title: 'Codex & ChatGPT', subtitle: '5 个主题入口与 4 个智能伙伴 · 黑曜棱镜为 Antigravity 的 Codex 风格主题' },
   };
 
   // Strictly separated categories & features per ecosystem
@@ -38,35 +23,33 @@
     antigravity: {
       categories: [
         { key: 'all', label: '全部分类' },
-        { key: 'theme', label: '🎨 桌面主题' },
-        { key: 'plugin', label: '🧩 插件与增强引擎' },
-        { key: 'asset', label: '📦 素材与壁纸归档' },
+        { key: 'theme', label: '桌面主题' },
+        { key: 'asset', label: '素材与壁纸归档' },
       ],
       features: [
         { key: 'all', label: '全部特性' },
         { key: 'pet', label: '🐾 桌宠 / 动态角色' },
-        { key: 'launch', label: '✨ 开机 / 启动动画' },
-        { key: 'dynamicMedia', label: '🎬 4K / 动态 SVG / WebGL' },
-        { key: 'nativePlugin', label: '🧩 原生插件 / MCP' },
-        { key: 'cdp', label: '⚡ 无侵入 CDP' },
-        { key: 'workflow', label: '🎛️ 额度 / 工作流增强' },
+        { key: 'launch', label: '开机 / 启动动画' },
+        { key: 'dynamicMedia', label: '4K / 动态 SVG / WebGL' },
+        { key: 'nativePlugin', label: '原生插件 / MCP' },
+        { key: 'cdp', label: '无侵入 CDP' },
+        { key: 'workflow', label: '额度 / 工作流增强' },
       ],
     },
     'codex-chatgpt': {
       categories: [
         { key: 'all', label: '全部分类' },
-        { key: 'companion', label: '🐉 智能伙伴' },
-        { key: 'theme', label: '💎 桌面主题' },
-        { key: 'launcher', label: '🚀 独立启动器' },
+        { key: 'theme', label: '桌面主题' },
+        { key: 'companion', label: '智能伙伴' },
       ],
       features: [
         { key: 'all', label: '全部特性' },
-        { key: 'smartCompanion', label: '🐉 智能伙伴' },
-        { key: 'videoWe', label: '🎬 视频 / WE 场景' },
-        { key: 'launch', label: '✨ 冷启动动画' },
-        { key: 'desktopOverlay', label: '🪟 独立桌面浮层' },
-        { key: 'winStore', label: '🪟 Windows 商店版' },
-        { key: 'macos', label: '🍎 macOS 支持' },
+        { key: 'smartCompanion', label: '智能伙伴' },
+        { key: 'videoWe', label: '视频 / WE 场景' },
+        { key: 'launch', label: '冷启动动画' },
+        { key: 'desktopOverlay', label: '独立桌面浮层' },
+        { key: 'winStore', label: 'Windows 商店版' },
+        { key: 'macos', label: 'macOS 支持' },
       ],
     },
   };
@@ -127,24 +110,9 @@
 
   function renderStep2() {
     if (state.group === 'all') {
-      els.step2.innerHTML = `
-        <div class="step2-hint">
-          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
-            <span class="step-tag">STEP 2 · 按专区解锁筛选</span>
-            <span>Antigravity 与 Codex / ChatGPT 的组件形态不同（例如「智能伙伴」为 Codex 专区专属），请先选择专区查看对应分类与特性：</span>
-          </div>
-          <div class="step2-quick-jumps">
-            <button class="cat-btn" type="button" data-jump="antigravity">✦ 进入 Antigravity 分类筛选 →</button>
-            <button class="cat-btn" type="button" data-jump="codex-chatgpt">◈ 进入 Codex &amp; ChatGPT 分类筛选 →</button>
-          </div>
-        </div>
-      `;
-      els.step2.querySelectorAll('[data-jump]').forEach((btn) => {
-        btn.addEventListener('click', () => switchPartition(btn.dataset.jump));
-      });
+      els.step2.innerHTML = '';
       return;
     }
-
     const cfg = PARTITION_FILTERS[state.group];
     const pool = state.items.filter((x) => x.group === state.group);
 
@@ -191,7 +159,7 @@
   }
 
   function createCard(item) {
-    const isSvg = /\.svg(\?|$)/i.test(item.preview);
+    const isSvg = item.id !== "baidu-pet" && /\.svg(\?|$)/i.test(item.preview);
     const article = document.createElement('article');
     article.className = 'card';
 
@@ -201,12 +169,12 @@
     }).join('');
 
     const backupBtn = item.archiveRelease
-      ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener" title="私有仓库防删库全量备份（需成员登录）">🗄️ 备份</a>`
+      ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener" title="私有仓库防删库全量备份（需成员登录）">备份</a>`
       : '';
 
     article.innerHTML = `
       <a class="cover-wrap" href="preview.html?id=${encodeURIComponent(item.id)}" aria-label="预览 ${escapeHtml(item.name)}">
-        <img class="cover" src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.caption || item.name)}" loading="lazy" />
+        <img class="cover" decoding="async" src="${escapeHtml(item.cover || item.preview)}" alt="${escapeHtml(item.caption || item.name)}" loading="lazy" />
         <span class="cover-badge cat-${escapeHtml(item.category || 'theme')}">${escapeHtml(item.categoryLabel || item.badge)}</span>
         ${isSvg ? '<span class="cover-badge svg">动态 SVG</span>' : ''}
       </a>
@@ -220,8 +188,8 @@
         </div>
         <p>${escapeHtml(item.appearance)}</p>
         <div class="actions">
-          <a class="btn btn-primary" href="preview.html?id=${encodeURIComponent(item.id)}">🌐 在线预览</a>
-          <a class="btn btn-ghost" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">📦 原仓库</a>
+          <a class="btn btn-primary" href="preview.html?id=${encodeURIComponent(item.id)}">在线预览</a>
+          <a class="btn btn-ghost" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">${item.archiveRelease ? '原仓库' : '百度网盘'}</a>
           ${backupBtn}
         </div>
       </div>
@@ -229,7 +197,8 @@
 
     const img = article.querySelector('img.cover');
     img.addEventListener('error', () => {
-      if (img.src !== FALLBACK_SVG) img.src = FALLBACK_SVG;
+      if (img.src === FALLBACK_SVG) return;
+      img.src = img.getAttribute('src') === item.cover && item.cover !== item.preview ? item.preview : FALLBACK_SVG;
     });
 
     return article;
@@ -274,8 +243,8 @@
     els.secCx.classList.toggle('hidden', !showCx);
     els.divider.style.display = showAg && showCx ? 'block' : 'none';
 
-    els.secCountAg.textContent = `${agItems.length} 款作品`;
-    els.secCountCx.textContent = `${cxItems.length} 款作品`;
+    els.secCountAg.textContent = `${agItems.length} 个入口`;
+    els.secCountCx.textContent = `${cxItems.length} 个入口`;
 
     els.empty.classList.toggle('visible', !showAg && !showCx);
   }
@@ -358,3 +327,4 @@
       els.empty.innerHTML = `<div style="font-size:26px;">⚠️</div><div>目录加载失败：${escapeHtml(err.message)}</div>`;
     });
 })();
+

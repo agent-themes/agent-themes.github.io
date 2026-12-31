@@ -37,7 +37,9 @@
 
   function bindFallback(img) {
     img.addEventListener('error', () => {
-      if (img.src !== FALLBACK_SVG) img.src = FALLBACK_SVG;
+      if (img.src === FALLBACK_SVG) return;
+      const cover = img.dataset.cover;
+      img.src = cover && img.getAttribute('src') !== cover ? cover : FALLBACK_SVG;
     });
   }
 
@@ -139,7 +141,7 @@
       : '';
 
     const backupBtn = item.archiveRelease
-      ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener">🗄️ 私有全量备份（防删库）</a>`
+      ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener">私有备份</a>`
       : '';
 
     const shortRev = (item.revision || '').slice(0, 7);
@@ -158,10 +160,10 @@
           ${shortRev ? `<span>·</span><span>核对提交：<a href="${escapeHtml(commitUrl)}" target="_blank" rel="noopener" style="color:var(--accent-1);text-decoration:none;"><code>${escapeHtml(shortRev)}</code></a></span>` : ''}
         </div>
         <div class="actions">
-          <a class="btn btn-primary" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">📦 前往原作者仓库</a>
+          <a class="btn btn-primary" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">${item.archiveRelease ? '作者仓库' : '打开百度网盘'}</a>
           ${backupBtn}
           ${releasesBtn}
-          <a class="btn btn-ghost" href="${escapeHtml(item.evidence)}" target="_blank" rel="noopener">📄 许可与补充依据</a>
+          <a class="btn btn-ghost" href="${escapeHtml(item.evidence)}" target="_blank" rel="noopener">来源说明</a>
           <a class="btn btn-ghost" id="stage-raw-link" href="${escapeHtml(gallery[0].src)}" target="_blank" rel="noopener">↗ 打开原图</a>
         </div>
       </header>
@@ -170,7 +172,7 @@
 
       <section class="stage-card" aria-label="交互预览舞台">
         <div class="stage-viewport">
-          <img class="stage-img" id="stage-img" src="${escapeHtml(gallery[0].src)}" alt="${escapeHtml(gallery[0].caption || item.name)}" />
+          <img class="stage-img" id="stage-img" data-cover="${escapeHtml(item.cover)}" src="${escapeHtml(gallery[0].src)}" alt="${escapeHtml(gallery[0].caption || item.name)}" />
           <button class="stage-nav-btn prev ${gallery.length < 2 ? 'hidden' : ''}" id="stage-prev" type="button" aria-label="上一张">‹</button>
           <button class="stage-nav-btn next ${gallery.length < 2 ? 'hidden' : ''}" id="stage-next" type="button" aria-label="下一张">›</button>
         </div>
