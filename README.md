@@ -8,10 +8,17 @@ Windows 定制版可同时显示输入框角标与独立底栏。账号菜单和
 
 [![星夜主题下的账号菜单、工作区与上下文双显示示例](https://agent-themes.github.io/assets/sunroom-dual.png)](https://agent-themes.github.io/preview.html?id=sunroom)
 
+## [Astra · 晴空观星室](https://agent-themes.github.io/preview.html?id=astra-sunroom)
+
+星轨夜车与晨光窗景共用半透明卡片，星光随画面明暗变化。[查看两套预览](https://agent-themes.github.io/preview.html?id=astra-sunroom) · [下载 1.1.0](https://github.com/agent-themes/themes/releases/tag/archive-astra-sunroom)（需仓库权限）
+
+[![星轨夜车首页效果示意](https://agent-themes.github.io/assets/covers/astra-dark.jpg)](https://agent-themes.github.io/preview.html?id=astra-sunroom)
+
 ## [Antigravity](https://agent-themes.github.io/#antigravity)
 
 | 分类 | 名称 | 平台 | 备份 |
 |---|---|---|---|
+| 桌面主题 | [Astra · 晴空观星室](https://agent-themes.github.io/preview.html?id=astra-sunroom) | 桌面版 2.42+ | [下载](https://github.com/agent-themes/themes/releases/tag/archive-astra-sunroom) |
 | 桌面主题 | [Antigravity 哈基米主题 · Hakimi Theme](https://agent-themes.github.io/preview.html?id=hakimi-theme) | Win / macOS / Linux | [下载](https://github.com/agent-themes/themes/releases/tag/archive-hakimi-theme) |
 | 桌面主题 | [Antigravity 哈基米星轨开机动画增强版 · Star-Orbit Suite](https://agent-themes.github.io/preview.html?id=hakimi-star-orbit) | Windows 10/11 | [下载](https://github.com/agent-themes/themes/releases/tag/archive-hakimi-star-orbit) |
 | 桌面主题 | [Ad Astra // LONE TRAIL (孤星)](https://agent-themes.github.io/preview.html?id=ad-astra) | Win / macOS* / Linux | [下载](https://github.com/agent-themes/themes/releases/tag/archive-ad-astra) |
