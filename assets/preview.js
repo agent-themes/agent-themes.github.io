@@ -203,6 +203,7 @@
         <div class="actions">
           ${externalLink(item.repository, '作者仓库', item.release ? 'btn-ghost' : 'btn-primary')}
           ${!item.release ? externalLink(item.archiveRelease, '私有备份', 'btn-backup') : ''}
+          ${externalLink(item.companionPackageUrl, '下载安装包', 'btn-primary')}
           ${externalLink(item.releasesUrl, '原仓库 Releases')}
           ${externalLink(item.evidence, '来源说明')}
         </div>

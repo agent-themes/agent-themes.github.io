@@ -1065,6 +1065,60 @@
     "cover": "assets/covers/nox7.webp"
   },
   {
+    "name": "露米·侧跪抱云版",
+    "id": "sunroom-lumi-side-kneel",
+    "group": "codex-chatgpt",
+    "path": "codex/sunroom-lumi-side-kneel",
+    "author": "ZipZipPipe · sunmy0619",
+    "repository": "https://github.com/sunmy0619/codex-sunroom-theme",
+    "clients": [
+      "Codex"
+    ],
+    "platform": "Codex v2",
+    "platformShort": "Codex v2",
+    "appearance": "露米侧跪坐，双腿向画面右侧收起，双手环抱保留蓝眼睛的纯白色 Dot 云朵。",
+    "companion": "九组动作与十六向视线。",
+    "installation": "解压下载包，将同名伙伴文件夹复制到 Codex 的 pets 目录，再从智能伙伴选择器选择本版本。",
+    "rights": "原角色设计 ZipZipPipe，参考 sunmy0619。衍生美术采用 CC BY-NC-SA 4.0。",
+    "preview": "assets/companions/sunroom-lumi-side-kneel/lumi-hd.png",
+    "cover": "assets/companions/sunroom-lumi-side-kneel/lumi-hd.png",
+    "caption": "露米·侧跪抱云版",
+    "gallery": [
+      {
+        "src": "assets/companions/sunroom-lumi-side-kneel/lumi-hd.png",
+        "caption": "高清透明立绘"
+      },
+      {
+        "src": "assets/companions/sunroom-lumi-side-kneel/lumi-motion-native-hd.webp",
+        "caption": "九种动作循环"
+      },
+      {
+        "src": "assets/companions/sunroom-lumi-side-kneel/lumi-look-clean.webp",
+        "caption": "十六向视线循环"
+      },
+      {
+        "src": "assets/companions/sunroom-lumi-side-kneel/lumi-idle-hd.webp",
+        "caption": "高清待机动画"
+      }
+    ],
+    "tags": [
+      {
+        "label": "v1.0.0"
+      }
+    ],
+    "badge": "v1.0.0",
+    "features": {
+      "smartCompanion": true,
+      "desktopOverlay": false,
+      "macos": false
+    },
+    "companionPackageUrl": "https://agent-themes.github.io/assets/companions/sunroom-lumi-side-kneel/Lumi-Side-Kneel-Cloud-Hug-v1.0.0.zip",
+    "category": "companion",
+    "categoryLabel": "智能伙伴",
+    "kind": "companion",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi-side-kneel-v1.0.0"
+  },
+  {
     "name": "露米 · 云朵抱枕",
     "id": "sunroom-lumi-cloud-hug",
     "group": "codex-chatgpt",

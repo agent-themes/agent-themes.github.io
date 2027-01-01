@@ -30,6 +30,22 @@
     }
   }
 
+  function companionPackage(item) {
+    if (item.category !== 'companion' || typeof item.companionPackageUrl !== 'string' ||
+        !/^[a-z0-9-]+$/.test(item.id || '')) return '';
+    try {
+      const url = new URL(item.companionPackageUrl);
+      const prefix = '/assets/companions/' + item.id + '/';
+      const name = url.pathname.slice(prefix.length);
+      if (url.origin !== 'https://agent-themes.github.io' || url.username || url.password ||
+          url.search || url.hash || !url.pathname.startsWith(prefix) ||
+          !/^[a-zA-Z0-9._-]+\.zip$/.test(name)) return '';
+      return url.href;
+    } catch {
+      return '';
+    }
+  }
+
   function releaseTag(value) {
     if (typeof value !== 'string' || !value.startsWith(releaseRoot + 'tag/')) return '';
     const tag = value.slice((releaseRoot + 'tag/').length);
@@ -87,6 +103,7 @@
       const item = { ...entry };
       item.repository = safeUrl(item.repository);
       item.releasesUrl = safeUrl(item.releasesUrl);
+      item.companionPackageUrl = companionPackage(item);
       item.evidence = safeUrl(item.evidence);
       if (!releaseTag(item.archiveRelease)) item.archiveRelease = '';
       item.release = customRelease(item);
