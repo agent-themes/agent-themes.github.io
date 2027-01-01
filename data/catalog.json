@@ -787,9 +787,9 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi10",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi11",
     "cover": "assets/covers/sunroom.webp",
-    "note": "露米 10 重新设计了新标签页、设置和听写界面。右栏按宽度排列快捷入口。工作树用紧凑分段切换，搜索与筛选会随页面滚动吸顶。带图听写时保留窗景、波形和停止提示，桌面伙伴的活动通知也会跟随明暗切换。提供 Windows 版和 Apple 芯片 Mac 测试版。预览为模拟界面，Mac 尚待真机验证。下载定制版需要私有仓库权限，原版由上游发布。"
+    "note": "露米 11 修复 Dot 侧栏原生头像的静态快照位置偏移和顶部裁切。 露米 10 重新设计了新标签页、设置和听写界面。右栏按宽度排列快捷入口。工作树用紧凑分段切换，搜索与筛选会随页面滚动吸顶。带图听写时保留窗景、波形和停止提示，桌面伙伴的活动通知也会跟随明暗切换。提供 Windows 版和 Apple 芯片 Mac 测试版。预览为模拟界面，Mac 尚待真机验证。下载定制版需要私有仓库权限，原版由上游发布。"
   },
   {
     "name": "白龙 · WhiteDragon",
