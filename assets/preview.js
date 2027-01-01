@@ -82,13 +82,17 @@
     });
   }
 
-  function bindGallery(gallery, cover) {
+  function bindGallery(primary, optional, cover) {
     const stage = document.getElementById('stage-img');
     const caption = document.getElementById('stage-caption');
     const counter = document.getElementById('stage-index');
     const raw = document.getElementById('stage-raw-link');
-    const thumbs = Array.from(document.querySelectorAll('.thumb-btn'));
+    const strip = document.getElementById('thumb-strip');
+    const switches = document.querySelectorAll('[data-gallery]');
+    const arrows = document.querySelectorAll('.stage-nav-btn');
     const open = document.getElementById('open-lightbox-btn');
+    let gallery = primary;
+    let thumbs;
     let current = 0;
 
     function syncLightbox() {
@@ -112,7 +116,6 @@
         btn.tabIndex = i === current ? 0 : -1;
       });
       const thumb = thumbs[current];
-      const strip = thumb.parentElement;
       if (thumb.offsetLeft < strip.scrollLeft || thumb.offsetLeft + thumb.offsetWidth > strip.scrollLeft + strip.clientWidth) {
         strip.scrollLeft = thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2;
       }
@@ -140,16 +143,35 @@
     lightbox.addEventListener('click', (event) => {
       if (event.target === lightbox) lightbox.close();
     });
-    lbPrev.hidden = lbNext.hidden = gallery.length < 2;
     for (const [action, delta] of [['prev', -1], ['next', 1]]) {
       for (const prefix of ['stage', 'lightbox']) {
         document.getElementById(prefix + '-' + action).addEventListener('click', () => update(current + delta));
       }
     }
-    thumbs.forEach((btn, i) => {
-      bindFallback(btn.querySelector('img'), gallery[i].src || cover);
-      btn.addEventListener('click', () => update(i));
-    });
+    function selectGallery(name) {
+      gallery = name === 'optional' ? optional : primary;
+      switches.forEach((btn) => {
+        const selected = btn.dataset.gallery === name;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+      lbPrev.hidden = lbNext.hidden = strip.hidden = gallery.length < 2;
+      arrows.forEach((arrow) => { arrow.hidden = strip.hidden; });
+      strip.innerHTML = gallery.map((g, idx) => `
+        <button class="thumb-btn" type="button" data-idx="${idx}" aria-label="第 ${idx + 1} 张，${escapeHtml(g.caption)}">
+          <img src="${escapeHtml(g.thumb || g.src)}" alt="" decoding="async" loading="lazy" />
+        </button>
+      `).join('');
+      thumbs = strip.querySelectorAll('.thumb-btn');
+      thumbs.forEach((btn, i) => {
+        bindFallback(btn.querySelector('img'), gallery[i].src || cover);
+        btn.addEventListener('click', () => update(i));
+      });
+      update(0);
+    }
+    switches.forEach((btn) => btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-pressed') !== 'true') selectGallery(btn.dataset.gallery);
+    }));
     document.addEventListener('keydown', (event) => {
       if (gallery.length < 2 || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
       if (!lightbox.open && event.target !== document.body && !event.target.closest('.stage-card')) return;
@@ -161,7 +183,7 @@
       else return;
       event.preventDefault();
     });
-    update(0);
+    selectGallery('original');
   }
 
   function renderTheme(item, peers) {
@@ -184,11 +206,6 @@
     const tags = (item.tags || []).map((tag) =>
       `<span class="tag ${escapeHtml(tag.tone)}">${escapeHtml(tag.label)}</span>`
     ).join('');
-    const thumbs = gallery.map((g, idx) => `
-      <button class="thumb-btn" type="button" data-idx="${idx}" aria-label="第 ${idx + 1} 张，${escapeHtml(g.caption)}">
-        <img src="${escapeHtml(g.thumb || g.src)}" alt="" decoding="async" loading="lazy" />
-      </button>
-    `).join('');
 
     root.innerHTML = `
       <header class="preview-header">
@@ -211,10 +228,15 @@
       ${renderRelease(item.macRelease || item.release, item.note, Boolean(item.macRelease))}
 
       <section class="stage-card" aria-label="预览图片">
+        ${item.optionalGallery.length ? `
+          <div class="gallery-switch" role="group" aria-label="选择预览内容">
+            <button type="button" class="cat-btn" data-gallery="original">原作预览</button>
+            <button type="button" class="cat-btn" data-gallery="optional">可选壁纸演示</button>
+          </div>` : ''}
         <div class="stage-viewport">
           <img class="stage-img" id="stage-img" alt="" />
-          <button class="stage-nav-btn prev ${gallery.length < 2 ? 'hidden' : ''}" id="stage-prev" type="button" aria-label="上一张">‹</button>
-          <button class="stage-nav-btn next ${gallery.length < 2 ? 'hidden' : ''}" id="stage-next" type="button" aria-label="下一张">›</button>
+          <button class="stage-nav-btn prev" id="stage-prev" type="button" aria-label="上一张">‹</button>
+          <button class="stage-nav-btn next" id="stage-next" type="button" aria-label="下一张">›</button>
         </div>
         <div class="stage-caption-bar">
           <span id="stage-caption" aria-live="polite" aria-atomic="true"></span>
@@ -224,7 +246,7 @@
             <button class="btn btn-ghost" id="open-lightbox-btn" type="button" aria-haspopup="dialog">全屏查看</button>
           </div>
         </div>
-        <div class="thumb-strip ${gallery.length < 2 ? 'hidden' : ''}" id="thumb-strip">${thumbs}</div>
+        <div class="thumb-strip" id="thumb-strip"></div>
       </section>
 
       <section class="cap-grid" aria-label="动态与媒体能力">
@@ -272,7 +294,7 @@
     `;
 
     bindVerification(item.macRelease || item.release);
-    bindGallery(gallery, item.cover);
+    bindGallery(gallery, item.optionalGallery, item.cover);
   }
 
   loadCatalog()

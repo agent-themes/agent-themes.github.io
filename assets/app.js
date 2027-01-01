@@ -204,6 +204,7 @@
         item.categoryLabel,
         item.platform,
         item.appearance,
+        item.optionalGallery.length ? item.note : '',
         item.companion,
         (item.clients || []).join(' '),
         (item.tags || []).map((t) => t.label).join(' '),

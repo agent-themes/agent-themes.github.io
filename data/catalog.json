@@ -810,31 +810,31 @@
     ],
     "kind": "theme",
     "platform": "Windows x64 商店版 Codex / ChatGPT。需要 Python 3.11+ 和 Node.js 22+。",
-    "appearance": "默认沿用白龙原有昼夜壁纸。可在「外观」勾选「银翼雪岭壁纸」，让银蓝色山湖与星空随明暗切换。自选媒体、亮度与遮罩调整、专注模式优先。对话气泡和工作摘要均可切换为实色卡片。",
+    "appearance": "白发龙娘站在星环前，背景随昼夜切换。可更换图片、视频或 Wallpaper Engine 场景，也能拖动龙娘桌宠、查看用量。",
     "companion": "白龙原有的龙娘可拖动、缩放、眨眼并随回复变换表情。专注模式会隐藏桌宠和壁纸。用量面板会读取本机日志。",
     "launch": "由白龙原版启动器打开。定制包未新增片头。",
     "overlay": "使用白龙原有的壁纸设置、桌宠与用量面板。左下角设置按钮会给窄窗口的输入区留出空间。",
-    "video": "原版可用图片、MP4、WebM 和部分 Wallpaper Engine 场景。原生场景需要本机引擎运行。新增雪岭为静态矢量壁纸。",
+    "video": "支持图片、MP4、WebM 和部分 Wallpaper Engine 场景。原生场景需要本机引擎运行。",
     "installation": "完整解压定制 ZIP。运行 04-Get-Original.cmd 获取原包，再依次运行 00-Check.cmd 和 01-Install.cmd。保存工作并完全退出客户端后，运行 05-Open.cmd。02-Rollback.cmd 可回退，03-Uninstall.cmd 可卸载，06-Restore.cmd 可恢复。白龙使用未签名的上游预发布包，可访问客户端页面和本机用量日志。按 Alt + Shift + B 打开「外观」。",
     "rights": "白龙原作由 @xiaoyangshuya 与 Astra 协作。原作中可授权的代码与文字采用 MIT，角色、桌宠、品牌和其他媒体另计。Agent Themes 新绘壁纸与独立适配采用 MIT，定制包不含原作美术及程序。",
-    "preview": "assets/desktop/white-dragon/1.1.0/dot-light.webp",
-    "caption": "银翼雪岭 · Dot 日景，会话头像与右侧活动（1.1.0 匿名演示）",
+    "preview": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/66cc5dec7710a3304683574214c1f14ce24dd5ef/assets/night.png",
+    "caption": "白龙 · 星空下的龙娘，夜间壁纸原图",
     "evidence": "https://github.com/xiaoyangshuya/WhiteDragon/blob/66cc5dec7710a3304683574214c1f14ce24dd5ef/SOURCES.md",
     "id": "white-dragon",
     "group": "codex-chatgpt",
-    "badge": "银翼雪岭 · 龙娘",
+    "badge": "视频壁纸 · 桌宠",
     "platformShort": "Windows x64",
     "tags": [
       {
-        "label": "雪岭昼夜",
-        "tone": ""
-      },
-      {
-        "label": "视频 / WE",
+        "label": "视频 / WE 场景",
         "tone": "violet"
       },
       {
-        "label": "龙娘与用量",
+        "label": "可拖动龙娘",
+        "tone": ""
+      },
+      {
+        "label": "用量面板",
         "tone": "gold"
       }
     ],
@@ -848,6 +848,25 @@
     },
     "releasesUrl": "https://github.com/xiaoyangshuya/WhiteDragon/releases",
     "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/66cc5dec7710a3304683574214c1f14ce24dd5ef/assets/night.png",
+        "caption": "白龙 · 星空下的龙娘，夜间壁纸原图",
+        "thumb": "assets/covers/white-dragon.webp"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/66cc5dec7710a3304683574214c1f14ce24dd5ef/assets/day.png",
+        "caption": "白龙 · 日间壁纸原图"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/66cc5dec7710a3304683574214c1f14ce24dd5ef/docs/night.png",
+        "caption": "白龙 · 夜间对话界面"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/66cc5dec7710a3304683574214c1f14ce24dd5ef/docs/day.png",
+        "caption": "白龙 · 日间对话界面"
+      }
+    ],
+    "optionalGallery": [
       {
         "src": "assets/desktop/white-dragon/1.1.0/dot-light.webp",
         "thumb": "assets/desktop/white-dragon/1.1.0/thumbnails/dot-light.webp",
@@ -892,14 +911,14 @@
     "category": "theme",
     "categoryLabel": "桌面主题",
     "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.1.0",
-    "cover": "assets/desktop/white-dragon/1.1.0/thumbnails/dot-light.webp",
+    "cover": "assets/covers/white-dragon.webp",
     "originalArchiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-white-dragon",
     "previousRelease": "https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.0.0",
     "releaseVersion": "1.1.0",
     "packageName": "AgentThemes-WhiteDragon-Windows-1.1.0.zip",
     "packageUrl": "https://github.com/agent-themes/themes/releases/download/white-dragon-desktop-v1.1.0/AgentThemes-WhiteDragon-Windows-1.1.0.zip",
     "sha256": "dd734b55baa55fec0c6724b78169d86282b17b3fe175e5729bcbe9d38bedf1e5",
-    "note": "预览采用虚构对话，已开启「银翼雪岭」壁纸。安装后默认保留原作图像。首次使用请运行 04-Get-Original.cmd 下载并校验原包。"
+    "note": "默认使用白龙原作的昼夜壁纸。「银翼雪岭」是可选壁纸，可在「外观」中勾选或取消。首次使用请运行 04-Get-Original.cmd 获取原包。"
   },
   {
     "name": "ChatGPT Pearl · Eclipse",
@@ -913,31 +932,31 @@
     ],
     "kind": "theme",
     "platform": "Windows 11 x64，C 盘默认位置的商店版 OpenAI.Codex，需含 app/ChatGPT.exe。需要 Python 3.11+、Node.js 18+ 和 .NET Framework 4.x 的 64 位编译器。",
-    "appearance": "默认沿用 Pearl 星河壁纸。可在「皮肤」勾选「星河琴键壁纸」，经典与月光显示夜色，太阳显示日景。保留阅读清晰度调节，另可选择实色阅读卡片或暂停主题。",
+    "appearance": "星光下，龙娘坐在钢琴前。紫白水晶勾勒出侧栏和输入框。可在经典、月光、太阳三档间切换，单独调节阅读清晰度。",
     "companion": "定制包仅适配窗口内的对话与侧栏，未附加独立桌宠。",
     "launch": "首次使用在本机编译启动器并生成快捷方式。定制包未新增片头。",
     "overlay": "通过 Pearl 原有的本机调试管道加载主题。左下角「皮肤」面板保留暂停、亮度和清晰度开关。",
-    "video": "新增琴键与星河为静态矢量壁纸，随三档外观切换。定制包不带视频。",
+    "video": "原作使用静态壁纸 moon.png。切换亮度时保留同一幅画，定制包不含视频。",
     "installation": "完整解压定制 ZIP。运行 04-Get-Original.cmd 获取原包，再依次运行 00-Check.cmd 和 01-Install.cmd。保存工作并完全退出客户端后，运行 05-Open.cmd。02-Rollback.cmd 可回退，03-Uninstall.cmd 可卸载，06-Restore.cmd 可恢复。Pearl 使用独立用户目录，可能需要重新登录。启动器可经本机调试管道访问客户端页面。",
     "rights": "Pearl 原作归 @Eclipse-Astra 及相关权利人，未见覆盖整套作品的通用再分发许可。Agent Themes 新绘壁纸与独立适配采用 MIT。定制包不含原作源码、媒体、图标或可执行文件。",
-    "preview": "assets/desktop/pearl-eclipse/1.1.0/dot-dark.webp",
-    "caption": "星河琴键 · Dot 夜景，任务卡片与输入区（1.1.0 匿名演示）",
+    "preview": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/gallery/Eclipse-Home-V2.png",
+    "caption": "Pearl · 月光模式首页，钢琴与星河",
     "evidence": "https://github.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/blob/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/README.md",
     "id": "pearl-eclipse",
     "group": "codex-chatgpt",
-    "badge": "星河琴键 · 紫晶",
+    "badge": "星河水晶主题",
     "platformShort": "Windows 11 x64",
     "tags": [
       {
-        "label": "星河琴键",
+        "label": "钢琴星河",
         "tone": "violet"
       },
       {
-        "label": "三档亮度",
+        "label": "紫白水晶边框",
         "tone": ""
       },
       {
-        "label": "阅读清晰度",
+        "label": "三档亮度",
         "tone": "gold"
       }
     ],
@@ -951,6 +970,25 @@
     },
     "releasesUrl": null,
     "gallery": [
+      {
+        "src": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/gallery/Eclipse-Home-V2.png",
+        "caption": "Pearl · 月光模式首页，钢琴与星河",
+        "thumb": "assets/covers/pearl-eclipse.webp"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/gallery/Eclipse-Chat-V2.png",
+        "caption": "Pearl · 对话页与水晶输入框"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/gallery/Eclipse-Skins-V2.png",
+        "caption": "Pearl · 皮肤菜单与三档亮度"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/moon.png",
+        "caption": "Pearl · 钢琴星河壁纸原图"
+      }
+    ],
+    "optionalGallery": [
       {
         "src": "assets/desktop/pearl-eclipse/1.1.0/dot-dark.webp",
         "thumb": "assets/desktop/pearl-eclipse/1.1.0/thumbnails/dot-dark.webp",
@@ -995,14 +1033,14 @@
     "category": "theme",
     "categoryLabel": "桌面主题",
     "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.1.0",
-    "cover": "assets/desktop/pearl-eclipse/1.1.0/thumbnails/dot-dark.webp",
+    "cover": "assets/covers/pearl-eclipse.webp",
     "originalArchiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-pearl-eclipse",
     "previousRelease": "https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.0.0",
     "releaseVersion": "1.1.0",
     "packageName": "AgentThemes-Pearl-Eclipse-Windows-1.1.0.zip",
     "packageUrl": "https://github.com/agent-themes/themes/releases/download/pearl-eclipse-desktop-v1.1.0/AgentThemes-Pearl-Eclipse-Windows-1.1.0.zip",
     "sha256": "3d3bd32ab8a47be63dab4d951c6e6748491df180debbc4df0f5cefae393d3ea6",
-    "note": "预览采用虚构对话，已开启「星河琴键」壁纸。安装后默认保留原作图像。首次使用请运行 04-Get-Original.cmd 下载并校验原包。"
+    "note": "默认使用 Pearl 原作的钢琴星河壁纸。「星河琴键」是可选壁纸，可在「皮肤」中勾选或取消。首次使用请运行 04-Get-Original.cmd 获取原包。"
   },
   {
     "name": "CODE X — BAILI / NOX7",

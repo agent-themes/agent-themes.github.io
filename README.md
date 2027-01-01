@@ -18,13 +18,13 @@
 
 ## [Codex & ChatGPT](https://agent-themes.github.io/#codex-chatgpt)
 
-白龙与 Pearl 的 **Windows 定制版 1.1.0** 已加入可选日夜壁纸与实色阅读卡片。点击图片查看工作区、Dot 和窄屏预览，或在浏览器本地校验下载文件。
+白龙与 Pearl 的 **Windows 定制版 1.1.0** 默认保留原作壁纸。点击图片查看原作，也可切换到「可选壁纸演示」查看定制版的工作区和 Dot 对话。
 
-| [白龙 · 银翼雪岭](https://agent-themes.github.io/preview.html?id=white-dragon) | [Pearl · 星河琴键](https://agent-themes.github.io/preview.html?id=pearl-eclipse) |
+| [白龙 · WhiteDragon](https://agent-themes.github.io/preview.html?id=white-dragon) | [ChatGPT Pearl · Eclipse](https://agent-themes.github.io/preview.html?id=pearl-eclipse) |
 | --- | --- |
-| [![银翼雪岭，定制版 1.1.0 匿名演示](https://agent-themes.github.io/assets/desktop/white-dragon/1.1.0/dot-light.webp)](https://agent-themes.github.io/preview.html?id=white-dragon) | [![星河琴键，定制版 1.1.0 匿名演示](https://agent-themes.github.io/assets/desktop/pearl-eclipse/1.1.0/dot-dark.webp)](https://agent-themes.github.io/preview.html?id=pearl-eclipse) |
+| [![白龙的夜间壁纸，白发龙娘站在星环前](https://agent-themes.github.io/assets/covers/white-dragon.webp)](https://agent-themes.github.io/preview.html?id=white-dragon) | [![Pearl 的月光模式首页，龙娘在星空下弹奏钢琴](https://agent-themes.github.io/assets/covers/pearl-eclipse.webp)](https://agent-themes.github.io/preview.html?id=pearl-eclipse) |
 
-图中为虚构对话与可选壁纸。默认使用原作图像。两款定制包均需对应的原版 ZIP，可通过包内 `04-Get-Original.cmd` 从作者处下载并校验。预览公开，定制包和归档下载需私有仓库权限。
+两款定制包均需对应的原版 ZIP，可通过包内 `04-Get-Original.cmd` 从作者处下载并校验。预览公开，定制包和归档下载需私有仓库权限。
 
 | 分类 | 名称 | 平台 | 版本与备份 |
 |---|---|---|---|

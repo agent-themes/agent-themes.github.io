@@ -111,11 +111,13 @@
         ? customRelease({ ...entry.macRelease, id: item.id }) : null;
       item.preview = safeUrl(item.preview, true);
       item.cover = safeUrl(item.cover, true) || item.preview;
-      item.gallery = (Array.isArray(item.gallery) ? item.gallery : [])
-        .map((g) => ({
-          src: safeUrl(g.src, true), thumb: safeUrl(g.thumb, true), caption: g.caption || item.name
-        }))
-        .filter((g) => g.src);
+      for (const key of ['gallery', 'optionalGallery']) {
+        item[key] = (Array.isArray(item[key]) ? item[key] : [])
+          .map((g) => ({
+            src: safeUrl(g?.src, true), thumb: safeUrl(g?.thumb, true), caption: g?.caption || item.name
+          }))
+          .filter((g) => g.src);
+      }
       return item;
     });
   }
