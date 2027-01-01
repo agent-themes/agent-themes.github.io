@@ -918,7 +918,7 @@
     "packageName": "AgentThemes-WhiteDragon-Windows-1.1.0.zip",
     "packageUrl": "https://github.com/agent-themes/themes/releases/download/white-dragon-desktop-v1.1.0/AgentThemes-WhiteDragon-Windows-1.1.0.zip",
     "sha256": "dd734b55baa55fec0c6724b78169d86282b17b3fe175e5729bcbe9d38bedf1e5",
-    "note": "默认使用白龙原作的昼夜壁纸。「银翼雪岭」是可选壁纸，可在「外观」中勾选或取消。首次使用请运行 04-Get-Original.cmd 获取原包。"
+    "note": "默认使用原作的昼夜壁纸。想从雪岭切回龙娘，请按 Alt + Shift + B 打开「外观」，取消勾选「银翼雪岭壁纸」。首次安装请运行 04-Get-Original.cmd 获取原包。"
   },
   {
     "name": "ChatGPT Pearl · Eclipse",
@@ -1040,7 +1040,7 @@
     "packageName": "AgentThemes-Pearl-Eclipse-Windows-1.1.0.zip",
     "packageUrl": "https://github.com/agent-themes/themes/releases/download/pearl-eclipse-desktop-v1.1.0/AgentThemes-Pearl-Eclipse-Windows-1.1.0.zip",
     "sha256": "3d3bd32ab8a47be63dab4d951c6e6748491df180debbc4df0f5cefae393d3ea6",
-    "note": "默认使用 Pearl 原作的钢琴星河壁纸。「星河琴键」是可选壁纸，可在「皮肤」中勾选或取消。首次使用请运行 04-Get-Original.cmd 获取原包。"
+    "note": "默认使用原作的钢琴星河壁纸。想从琴键插画切回弹琴的龙娘，请打开左下角「皮肤」，取消勾选「星河琴键壁纸」。首次安装请运行 04-Get-Original.cmd 获取原包。"
   },
   {
     "name": "CODE X — BAILI / NOX7",
