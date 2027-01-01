@@ -1,0 +1,326 @@
+{
+  "version": "2.0.0",
+  "browser": "159.0.8154.113",
+  "samples": {
+    "astra-sunroom": {
+      "preset": "星轨夜车",
+      "sha256": [
+        "2ea35ecfc6c074bb627cd83d9bc5d55e06d88cbd7b4e69a267e4ee2e44332a96",
+        "0548555697bb757aaad39640761e2f4b89c6bea53ed13ae1221848f7d5502962"
+      ],
+      "reference": {
+        "cpu": [
+          153.22,
+          197.93
+        ],
+        "commit": [
+          83.64,
+          86.23
+        ]
+      },
+      "performance": {
+        "cpu": [
+          0.14,
+          0.18
+        ],
+        "commit": [
+          76.76,
+          77.11
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          308.54,
+          385.05
+        ],
+        "commit": [
+          90.84,
+          90.91
+        ]
+      }
+    },
+    "hakimi-theme": {
+      "preset": "水晶·Crystal",
+      "sha256": [
+        "f2295a53ba708e5b227ea8284d7d611f0a7c312420bbab8579a638645c73ba28",
+        "f1cfe7c2abf6251c474450cbe6cf0a462a4f51a5ac1b5c0f1346def1565ff4c3"
+      ],
+      "performance": {
+        "cpu": [
+          0.18,
+          0.24
+        ],
+        "commit": [
+          78.16,
+          78.6
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          104.13,
+          210.75
+        ],
+        "commit": [
+          91.63,
+          92.52
+        ]
+      }
+    },
+    "hakimi-star-orbit": {
+      "preset": "丝绒星轨",
+      "sha256": [
+        "db8f009e47b83431e451cc924ba04b901e05deca70889949ebd64fac20ea6e87",
+        "1f4834b67303e2fc873adaeb98abeab2f7595860c4c9d20cbc5b1c42c3535307"
+      ],
+      "performance": {
+        "cpu": [
+          0.1,
+          1.89
+        ],
+        "commit": [
+          80.45,
+          84.7
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          130.78,
+          347.6
+        ],
+        "commit": [
+          97.87,
+          100.47
+        ]
+      }
+    },
+    "ad-astra": {
+      "preset": "星荚破穹",
+      "sha256": [
+        "5cc228a84cd7e2ed55411754485579f30c963ebc6fffffa81dea7e7666b47f19",
+        "8f50cc1a17c8ef2e08d69c929c4d9b0a357d680631b5405ca95b5f109c990399"
+      ],
+      "performance": {
+        "cpu": [
+          0.1,
+          0.42
+        ],
+        "commit": [
+          75.54,
+          77.59
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          112.27,
+          343.14
+        ],
+        "commit": [
+          88.88,
+          94.21
+        ]
+      }
+    },
+    "avalon-star-sea": {
+      "preset": "星海花庭",
+      "sha256": [
+        "13df026ff1d1bf1d76c5363c58a73b1f6daa90ba64f1e012a867cafceec0a892",
+        "aaede9d5c552e664837765ec48bf794d924bd00815321a2a4357c55bd2efde26"
+      ],
+      "reference": {
+        "cpu": [
+          273.47,
+          309.68
+        ],
+        "commit": [
+          121.77,
+          135.94
+        ]
+      },
+      "performance": {
+        "cpu": [
+          0.17,
+          0.86
+        ],
+        "commit": [
+          100.35,
+          111.07
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          149.49,
+          157.64
+        ],
+        "commit": [
+          121.89,
+          127.81
+        ]
+      }
+    },
+    "obsidian-prism": {
+      "preset": "黑曜·经典",
+      "sha256": [
+        "7e2c4645ed9703baa5e4ef20508aaee9720b0cc1320277263a0705f5af3a28d9",
+        "60ce54f2ae97eb18f6264a5877273e097c1d64e00e2c5eec7bbca0501215ac09"
+      ],
+      "performance": {
+        "cpu": [
+          0.08,
+          0.19
+        ],
+        "commit": [
+          70.03,
+          75.34
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          149.41,
+          285.92
+        ],
+        "commit": [
+          80.84,
+          81.14
+        ]
+      }
+    },
+    "gemini-chan-cosmic-playground": {
+      "preset": "宇宙游乐场",
+      "sha256": [
+        "25171d187467dcf64f287d791386d308e51cd99eefc43db3c6c5d0a5327a38aa",
+        "39ce5a8c421fddabb860cfd0fc8a2b24093b9ee4d82bc0b466ca94b3a9a0ee5c"
+      ],
+      "reference": {
+        "cpu": [
+          131.96,
+          324.26
+        ],
+        "commit": [
+          123.11,
+          132.29
+        ]
+      },
+      "performance": {
+        "cpu": [
+          0.25,
+          0.42
+        ],
+        "commit": [
+          89.34,
+          98.78
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          57.8,
+          58.57
+        ],
+        "commit": [
+          102.49,
+          104.13
+        ]
+      }
+    },
+    "antigravity-ui": {
+      "preset": "包豪斯",
+      "sha256": [
+        "115a152b579025ab12f2cfce30eb05ed50b83add4ddcbeac3f3521bb2333c731",
+        "15c8f7447e8789ce6cee286e3341fb66baedbba060a30811749e1810def245b1"
+      ],
+      "performance": {
+        "cpu": [
+          0.14,
+          0.2
+        ],
+        "commit": [
+          67.96,
+          73.41
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          228.9,
+          338.66
+        ],
+        "commit": [
+          69.34,
+          72.11
+        ]
+      }
+    },
+    "solstice-showcase": {
+      "preset": "晴雪午后",
+      "sha256": [
+        "46d62e4a82ce8307495956e9d43e0c39a185f4d5273c6dcde79457ad52cfa90c",
+        "e0e6d4efd9aa1d6205b3ce3a7477a16752150f1e2e2c04565e32b82e80102272"
+      ],
+      "reference": {
+        "cpu": [
+          293.94,
+          355.97
+        ],
+        "commit": [
+          95.11,
+          97.53
+        ]
+      },
+      "performance": {
+        "cpu": [
+          0.09,
+          0.56
+        ],
+        "commit": [
+          80.2,
+          82.47
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          235.34,
+          359.15
+        ],
+        "commit": [
+          90.43,
+          90.67
+        ]
+      }
+    },
+    "solstice-train": {
+      "preset": "茜雪终电",
+      "sha256": [
+        "ccd34f400440ad95a508b7646f3e2845a37a26dd418d17e5707705a5c5bbc7b5",
+        "539d0bef39fd1ef4c3c075fda7a523e8123aa890fd8bd354bf23282c392532d4"
+      ],
+      "reference": {
+        "cpu": [
+          106.82,
+          303.49
+        ],
+        "commit": [
+          97.42,
+          98.18
+        ]
+      },
+      "performance": {
+        "cpu": [
+          0.19,
+          0.46
+        ],
+        "commit": [
+          78.73,
+          82.86
+        ]
+      },
+      "compatible": {
+        "cpu": [
+          240.15,
+          250.1
+        ],
+        "commit": [
+          87.6,
+          91.23
+        ]
+      }
+    }
+  }
+}

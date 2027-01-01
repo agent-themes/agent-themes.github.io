@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   const { loadCatalog, escapeHtml, bindFallback, fallback } = window.themeCatalog;
+  const { labels } = window.themeEditions;
   const THEME_COPY = {
     all: { kicker: 'AGENT THEMES  /  COLLECTION', title: '桌面主题与智能伙伴', subtitle: '浏览两个专区，点击封面查看大图、安装说明与版本来源。' },
     antigravity: { kicker: 'AGENT THEMES  /  01', title: 'Antigravity' },
@@ -119,7 +120,7 @@
         <div class="filter-pills" role="group" aria-label="分类">${catButtons}</div>
       </div>
       <div class="step2-row">
-        <span class="step2-row-label">专属特性</span>
+        <span class="step2-row-label">${state.group === 'antigravity' ? '原版特性' : '专属特性'}</span>
         <div class="filter-pills" role="group" aria-label="特性">${featureButtons}</div>
       </div>
     `;
@@ -138,6 +139,26 @@
     });
   }
 
+  function renderEditions(projects) {
+    if (!projects.length) return '';
+    return `<div class="edition-card-list">
+      ${projects.map((project) => `
+        <section class="edition-card" aria-label="${escapeHtml(project.title)}">
+          <h4>${projects.length > 1 ? escapeHtml(project.title) : '社区双版本'} <span>v${escapeHtml(project.version)}</span></h4>
+          ${project.variants.map((variant) => `
+            <div class="edition-card-row">
+              <a class="btn btn-ghost" href="${escapeHtml(variant.previewUrl)}"
+                aria-label="${escapeHtml(project.title)} · 预览${labels[variant.edition]}">${labels[variant.edition]}预览</a>
+              <a class="btn btn-backup" href="${escapeHtml(variant.packageUrl)}" target="_blank" rel="noopener"
+                aria-label="${escapeHtml(project.title)} · 私有下载${labels[variant.edition]}">下载 ZIP</a>
+            </div>
+          `).join('')}
+        </section>
+      `).join('')}
+      <p>下载 ZIP 需要私有仓库权限。</p>
+    </div>`;
+  }
+
   function createCard(item) {
     const isSvg = /\.svg(\?|$)/i.test(item.preview);
     const article = document.createElement('article');
@@ -149,7 +170,8 @@
     }).join('');
 
     const version = item.macRelease || item.release;
-    const backupLabel = item.macRelease ? 'Windows 与伙伴' : (version ? '私有 Release' : '私有备份');
+    const archiveLabel = item.editions.length ? '私有原版归档' : '私有备份';
+    const backupLabel = item.macRelease ? 'Windows 与伙伴' : (version ? '私有 Release' : archiveLabel);
     const backupBtn = item.archiveRelease
       ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener" title="需要私有仓库访问权限">${backupLabel}</a>`
       : '';
@@ -167,7 +189,7 @@
         ${isSvg ? '<span class="cover-badge svg">动态 SVG</span>' : ''}
       </a>
       <div class="card-body">
-        <div class="tags">${version ? `<a class="tag emerald release-tag" href="${escapeHtml(version.url)}" target="_blank" rel="noopener" title="查看私有 Release">定制版 ${escapeHtml(version.version)} ↗</a>` : ''}${tagsHtml}</div>
+        <div class="tags">${item.editions.length ? '<span class="ag-source-label">原版</span>' : ''}${version ? `<a class="tag emerald release-tag" href="${escapeHtml(version.url)}" target="_blank" rel="noopener" title="查看私有 Release">定制版 ${escapeHtml(version.version)} ↗</a>` : ''}${tagsHtml}</div>
         <h3>${escapeHtml(item.name)}</h3>
         <div class="card-meta-line">
           <span class="author">@${escapeHtml(item.author)}</span>
@@ -175,8 +197,9 @@
           <span>${escapeHtml(item.platformShort || (item.clients || []).join(' / '))}</span>
         </div>
         <p>${escapeHtml(item.appearance)}</p>
+        ${renderEditions(item.editions)}
         <div class="actions">
-          <a class="btn btn-primary" href="preview.html?id=${encodeURIComponent(item.id)}">在线预览</a>
+          <a class="btn btn-primary" href="preview.html?id=${encodeURIComponent(item.id)}">${item.editions.length ? '原版预览' : '在线预览'}</a>
           ${upstream}
           ${download}
           ${item.macRelease?.packageUrl ? backupBtn : ''}
@@ -201,6 +224,10 @@
         item.release?.version,
         item.release ? '定制版' : '',
         item.packageName,
+        ...item.editions.flatMap((project) => [
+          project.title, project.key, 'v' + project.version,
+          ...project.variants.map((variant) => labels[variant.edition] + ' ' + variant.name),
+        ]),
         item.categoryLabel,
         item.platform,
         item.appearance,
@@ -233,7 +260,7 @@
 
     els.empty.classList.toggle('visible', !showAg && !showCx);
     const visibleCount = (showAg ? agItems.length : 0) + (showCx ? cxItems.length : 0);
-    document.getElementById('result-count').textContent = `共找到 ${visibleCount} 个项目`;
+    document.getElementById('result-count').textContent = `共找到 ${visibleCount} 个入口`;
   }
 
   function switchPartition(group, updateHash = true) {
@@ -312,7 +339,11 @@
           const count = data.filter((item) => item.group === group && item.category === cat.key).length;
           return count ? `${count} ${units[cat.key] || '个'}${cat.label}` : '';
         });
-        document.getElementById('desc-' + group).textContent = counts.filter(Boolean).join(' · ');
+        const projects = data.filter((entry) => entry.group === group).flatMap((entry) => entry.editions);
+        const description = group === 'antigravity' && projects.length
+          ? `${totalAg} 个原版入口 · ${projects.length} 款社区重构主题 · ${projects.reduce((n, entry) => n + entry.variants.length, 0)} 个安装包`
+          : counts.filter(Boolean).join(' · ');
+        document.getElementById('desc-' + group).textContent = description;
       }
       els.statTotal.textContent = data.length;
       els.statAg.textContent = totalAg;

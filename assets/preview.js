@@ -1,7 +1,9 @@
 (function () {
   'use strict';
   const { loadCatalog, escapeHtml, bindFallback, fallback } = window.themeCatalog;
-  const requestedId = new URLSearchParams(location.search).get('id');
+  const { labels } = window.themeEditions;
+  const params = new URLSearchParams(location.search);
+  const requestedId = params.get('id');
   const id = requestedId === 'prism-codex' ? 'obsidian-prism' : requestedId;
   const root = document.getElementById('preview-content');
   const lightbox = document.getElementById('lightbox');
@@ -13,6 +15,132 @@
   function externalLink(url, title, style = 'btn-ghost') {
     if (!url) return '';
     return `<a class="btn ${style}" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`;
+  }
+
+  function renderVerification({ name, digest, size }) {
+    const sizeText = size ? ` · ${new Intl.NumberFormat('zh-CN').format(size)} 字节` : '';
+    return `
+      <details class="verify">
+        <summary>校验下载文件 <span>${escapeHtml(name)}${sizeText}</span></summary>
+        <p>请核对压缩包的 SHA-256 值。选择文件后，浏览器会在本机计算，文件不会上传。</p>
+        <code id="package-digest">${digest}</code>
+        <label id="verify-pick" hidden>选择已下载的压缩包
+          <input type="file" id="verify-file" accept=".zip" />
+        </label>
+        <p id="verify-result" role="status"></p>
+      </details>`;
+  }
+
+  function renderEditionNav(item, project, variant, requested) {
+    if (!item.editions.length && !requested) return '';
+    const current = (active) => active ? ' aria-current="page"' : '';
+    return `
+      <nav class="edition-navigation" aria-label="主题版本">
+        ${requested && !variant ? '<p role="status">未找到所选版本，当前显示原版预览。</p>' : ''}
+        <a class="btn btn-ghost" href="preview.html?id=${encodeURIComponent(item.id)}"${current(!variant)}>原版预览</a>
+        ${item.editions.map((entry) => `
+          <div class="edition-nav-group" role="group" aria-label="${escapeHtml(entry.title)}">
+            <span>${escapeHtml(entry.title)} · v${escapeHtml(entry.version)}</span>
+            ${entry.variants.map((option) => `
+              <a class="btn btn-ghost" href="${escapeHtml(option.previewUrl)}"
+                aria-label="${escapeHtml(entry.title)} · ${labels[option.edition]}"${current(project === entry && variant === option)}>${labels[option.edition]}</a>
+            `).join('')}
+          </div>`).join('')}
+      </nav>`;
+  }
+
+  function renderEdition(project, variant, item) {
+    return `
+      <section class="release-panel edition-release" aria-labelledby="release-title">
+        <div class="release-intro">
+          <h2 id="release-title">${escapeHtml(project.title)} · ${labels[variant.edition]} v${escapeHtml(project.version)}</h2>
+          <p>${escapeHtml(variant.summary)}</p>
+          <p>基线版本 · ${escapeHtml(project.source)}</p>
+        </div>
+        <div class="release-links">
+          <div class="actions">
+            ${externalLink(variant.packageUrl, '下载' + labels[variant.edition] + ' ZIP', 'btn-primary')}
+            ${externalLink(project.url, '查看同一 Release', 'btn-backup')}
+            ${externalLink(item.archiveRelease, '原版归档')}
+          </div>
+          <p>社区插件 · 预览为配置渲染示意。下载需私库权限，未登录可能显示 404。</p>
+        </div>
+        ${renderVerification(variant)}
+      </section>`;
+  }
+
+  async function showMeasurements(project, variant) {
+    const block = document.getElementById('scene-measurements');
+    if (!block) return;
+    try {
+      const response = await fetch('data/measurements.json', { cache: 'no-cache' });
+      if (!response.ok) return;
+      const measurements = await response.json();
+      const entry = measurements.samples?.[project.key];
+      const aligned = project.variants.every((v) => entry?.sha256?.includes(v.digest));
+      if (!aligned || measurements.version !== project.version || typeof entry.preset !== 'string') return;
+      const numeric = (a) => Array.isArray(a) && a.length === 2 && a.every((x) => Number.isFinite(x) && x >= 0);
+      const span = (values, digits) => values.map((x) => x.toFixed(digits)).join('–');
+      const table = [];
+      const labelsByType = { reference: '原版壁纸', performance: '静息', compatible: '流光' };
+      for (const type of ['reference', 'performance', 'compatible']) {
+        const row = entry[type];
+        if (!row && type === 'reference') continue;
+        if (!numeric(row?.cpu) || !numeric(row.commit)) return;
+        const selected = type === variant.edition ? ' class="selected-measurement"' : '';
+        table.push(`<tr${selected}><th scope="row">${labelsByType[type]}</th><td>${span(row.cpu, 2)}</td><td>${span(row.commit, 1)}</td></tr>`);
+      }
+      block.innerHTML = `
+        <h2>首页壁纸实测 · ${escapeHtml(entry.preset)}</h2>
+        <p>Windows 独立无头 Chrome · 960 × 540 · 单张首页壁纸。等待 13 秒后采样约 5 秒，表格列出两轮的范围。</p>
+        <table><thead><tr><th scope="col">版本</th><th scope="col">CPU 时间<br>毫秒／秒</th><th scope="col">私有提交量<br>MiB</th></tr></thead>
+          <tbody>${table.join('')}</tbody></table>
+        <p>包含测试浏览器的渲染进程基础开销。私有提交量不等于实际驻留内存。没有测量 GPU 或登录后的 Antigravity 应用。${entry.reference ? '原版列只测同一入口下的原始 SVG。' : '这一款缺少可直接对比的原始壁纸。'}</p>`;
+      block.hidden = false;
+    } catch {
+      // An unavailable optional comparison must not prevent access to the ZIP or original project.
+    }
+  }
+
+  function renderEditionInfo(project, variant, item) {
+    const base = 'https://github.com/agent-themes/themes/tree/main/antigravity/';
+    const local = ['astra-sunroom', 'hakimi-theme', 'hakimi-star-orbit', 'gemini-chan-cosmic-playground', 'solstice-showcase', 'solstice-train'].includes(project.key);
+    const sibling = project.variants.find((other) => other !== variant);
+    const names = variant.edition === 'performance' ? ['静息', '流光'] : ['流光', '静息'];
+    return `
+      <section class="detail-grid edition-info" aria-label="安装与版本说明">
+        <article class="info-card">
+          <h2>${names[0]}与${names[1]}</h2>
+          <p><strong>${names[0]}</strong>　${escapeHtml(variant.summary)}</p>
+          <p><strong>${names[1]}</strong>　${escapeHtml(sibling.summary)}</p>
+          <div class="actions">
+            <a class="btn btn-ghost" href="${escapeHtml(sibling.previewUrl)}">对比${labels[sibling.edition]}</a>
+            ${externalLink(sibling.packageUrl, '下载' + labels[sibling.edition] + ' ZIP')}
+          </div>
+        </article>
+        <article class="info-card" id="scene-measurements" hidden></article>
+        <article class="info-card">
+          <h2>保留的画面与限制</h2>
+          <p>${escapeHtml(project.notes)}</p>
+          <p>${escapeHtml(project.limits)}</p>
+          <div class="actions">${externalLink(item.evidence, '原始出处')}${externalLink(item.releasesUrl, '上游发布')}</div>
+          ${local ? `<p>已持有原图并有权使用的用户可在本机恢复部分原画。恢复后的动画和资源开销可能不同。</p>
+          <div class="actions">${externalLink(base + 'toolkit/local-art/', '本地原画工具')}</div>` : ''}
+        </article>
+        <article class="info-card">
+          <h2>安装和切换</h2>
+          <p>适用于 Antigravity 桌面 App 2.42.0 及以上。核对 ZIP 摘要后解压，把含 plugin.json 的插件文件夹放入用户目录下的 <code>.gemini/config/plugins/</code>。遇到同名目录请先备份，避免覆盖。</p>
+          <p>先记下原有明暗预设。在 Plugins → Installed 中启用插件并点 Apply，或到设置 → 外观 → 预设中选择带「${names[0]}」的名称。两版可以并存。</p>
+          <p>卸载时先切回原预设，停用对应版本，再把该版目录移出插件路径。回滚时放回之前保存的目录。</p>
+          <div class="actions">${externalLink('https://antigravity.google/docs/themes/', 'Google 主题文档')}${externalLink(base + item.id + '/', '分包指南与历史')}</div>
+        </article>
+        <article class="info-card">
+          <h2>验证范围与署名</h2>
+          <p>预览取自安装包中的实际配置和壁纸，在模拟桌面布局中渲染。对话为虚构数据。已在 Windows 用 Google agy 1.6.7 做包校验、隔离安装和卸载。登录后界面、macOS 和 Linux 客户端未验证。</p>
+          <p>社区重构由 OriginJinMu 制作。原作者为 @${escapeHtml(item.author)}。两版都用原生主题插件机制，未经 Google 发布或认证，无法保证账号风险为零。</p>
+          <div class="actions">${externalLink(base + 'verification/' + project.version + '/', '测试记录')}${externalLink('https://github.com/agent-themes/agent-themes.github.io/blob/main/LICENSING.md', '授权与署名')}</div>
+        </article>
+      </section>`;
   }
 
   function renderRelease(release, note, mac = false) {
@@ -33,16 +161,7 @@
           </div>
           <p>下载与归档需要私有仓库权限。未登录或无权限时，GitHub 可能显示 404。</p>
         </div>
-        ${packageUrl ? `
-          <details class="verify">
-            <summary>校验下载文件 <span>${escapeHtml(name)}</span></summary>
-            <p>请核对压缩包的 SHA-256 值。选择文件后，浏览器会在本机计算，文件不会上传。</p>
-            <code id="package-digest">${digest}</code>
-            <label id="verify-pick" hidden>选择已下载的压缩包
-              <input type="file" id="verify-file" accept=".zip" />
-            </label>
-            <p id="verify-result" role="status"></p>
-          </details>` : ''}
+        ${packageUrl ? renderVerification({ name, digest }) : ''}
       </section>
     `;
   }
@@ -61,6 +180,11 @@
       result.textContent = '';
       delete result.dataset.match;
       if (!file) return;
+      if (release.size && file.size !== release.size) {
+        result.dataset.match = 'false';
+        result.textContent = '文件大小与该版本不符。请检查版本并重新下载，暂勿安装。';
+        return;
+      }
       // SubtleCrypto.digest needs one contiguous buffer. Keep memory bounded on phones.
       if (file.size > 128 * 1024 * 1024) {
         result.textContent = '文件超过 128 MiB，请使用系统工具比对上方摘要。';
@@ -189,7 +313,12 @@
   function renderTheme(item, peers) {
     const isCx = item.group === 'codex-chatgpt';
     document.body.dataset.theme = item.group;
-    document.title = item.name + ' · agent-themes';
+    const release = item.macRelease || item.release;
+    const archiveLabel = item.macRelease ? 'Windows 与伙伴' : (item.editions.length ? '私有原版归档' : '私有备份');
+    const requested = !isCx && (params.has('theme') || params.has('edition'));
+    const project = requested ? item.editions.find((entry) => entry.key === params.get('theme')) : null;
+    const variant = project?.variants.find((option) => option.edition === params.get('edition'));
+    document.title = (variant ? project.title + ' · ' + labels[variant.edition] : item.name) + ' · agent-themes';
     document.getElementById('crumb-group').textContent = isCx ? '◈ Codex & ChatGPT 专区' : '✦ Antigravity 专区';
     document.getElementById('back-to-gallery').href = './#' + item.group;
     if (item.categoryLabel) {
@@ -197,8 +326,10 @@
       category.textContent = item.categoryLabel;
       category.style.display = 'inline-flex';
     }
-    const gallery = item.gallery.length ? item.gallery
+    const originalGallery = item.gallery.length ? item.gallery
       : [{ src: item.preview || item.cover || fallback, caption: item.caption || item.name }];
+    const gallery = variant ? variant.previews : originalGallery;
+    const galleryLabel = variant ? labels[variant.edition] + '预览' : item.editions.length ? '原版图集' : '预览图片';
     const index = peers.findIndex((p) => p.id === item.id);
     const prevPeer = peers[(index - 1 + peers.length) % peers.length];
     const nextPeer = peers[(index + 1) % peers.length];
@@ -209,26 +340,30 @@
 
     root.innerHTML = `
       <header class="preview-header">
-        <div class="tags">${tags}</div>
-        <h1>${escapeHtml(item.name)}</h1>
+        ${variant ? '' : `<div class="tags">${tags}</div>`}
+        <h1>${escapeHtml(variant ? project.title : item.name)}</h1>
         <div class="preview-subline">
-          <span>${escapeHtml(item.platformShort || item.platform)}</span>
+          ${variant ? `<span>${labels[variant.edition]}</span>` : `<span>${escapeHtml(item.platformShort || item.platform)}</span>`}
           <span>原作者 @${escapeHtml(item.author)}</span>
-          <span>${escapeHtml((item.clients || []).join(' / '))}</span>
+          ${variant ? '<span>社区重构 @OriginJinMu</span>' : ''}
+          ${variant ? '' : `<span>${escapeHtml((item.clients || []).join(' / '))}</span>`}
           ${revision ? `<a href="${escapeHtml(item.repository)}/commit/${revision}" target="_blank" rel="noopener">原版提交 <code>${revision.slice(0, 7)}</code></a>` : ''}
         </div>
         <div class="actions">
-          ${externalLink(item.repository, '作者仓库', item.release ? 'btn-ghost' : 'btn-primary')}
-          ${!item.release ? externalLink(item.archiveRelease, item.macRelease ? 'Windows 与伙伴' : '私有备份', 'btn-backup') : ''}
+          ${variant ? externalLink(variant.packageUrl, '下载' + (variant.edition === 'performance' ? '静息' : '流光') + ' ZIP', 'btn-primary') : ''}
+          ${variant ? '<a class="btn btn-ghost" href="#release-title">版本与校验</a>' : ''}
+          ${externalLink(item.repository, '作者仓库', variant || item.release ? 'btn-ghost' : 'btn-primary')}
+          ${!item.release && !variant ? externalLink(item.archiveRelease, archiveLabel, 'btn-backup') : ''}
           ${externalLink(item.companionPackageUrl, '下载安装包', 'btn-primary')}
-          ${externalLink(item.releasesUrl, '原仓库 Releases')}
-          ${externalLink(item.evidence, '来源说明')}
+          ${variant ? '' : externalLink(item.releasesUrl, '原仓库 Releases')}
+          ${variant ? '' : externalLink(item.evidence, '来源说明')}
         </div>
       </header>
-      ${renderRelease(item.macRelease || item.release, item.note, Boolean(item.macRelease))}
+      ${renderEditionNav(item, project, variant, requested)}
+      ${variant ? '' : renderRelease(release, item.note, Boolean(item.macRelease))}
 
-      <section class="stage-card" aria-label="预览图片">
-        ${item.optionalGallery.length ? `
+      ${gallery.length ? `<section class="stage-card" aria-label="${galleryLabel}">
+        ${!variant && item.optionalGallery.length ? `
           <div class="gallery-switch" role="group" aria-label="选择预览内容">
             <button type="button" class="cat-btn" data-gallery="original">原作预览</button>
             <button type="button" class="cat-btn" data-gallery="optional">可选壁纸演示</button>
@@ -247,9 +382,10 @@
           </div>
         </div>
         <div class="thumb-strip" id="thumb-strip"></div>
-      </section>
+      </section>` : '<p class="note-banner">该版本暂未附预览图片。</p>'}
 
-      <section class="cap-grid" aria-label="动态与媒体能力">
+      ${variant ? renderEdition(project, variant, item) : ''}
+      ${variant ? renderEditionInfo(project, variant, item) : `<section class="cap-grid" aria-label="${item.editions.length ? '原版动态与媒体能力' : '动态与媒体能力'}">
         <div class="info-card">
           <h2>${isCx ? '🐉 智能伙伴 / 桌宠' : '🐾 界面内伙伴'}</h2>
           <p>${escapeHtml(item.companion)}</p>
@@ -268,7 +404,7 @@
         </div>
       </section>
 
-      <section class="detail-grid" aria-label="详细说明">
+      <section class="detail-grid" aria-label="${item.editions.length ? '原版详情与使用范围' : '详细说明'}">
         <div class="info-card">
           <h2>🎨 外观与交互</h2>
           <p>${escapeHtml(item.appearance)}</p>
@@ -285,7 +421,7 @@
           <h2>⚖️ 署名与使用范围</h2>
           <p>${escapeHtml(item.rights)}</p>
         </div>
-      </section>
+      </section>`}
 
       <nav class="pager" aria-label="同分区切换">
         <a class="btn btn-ghost" href="preview.html?id=${encodeURIComponent(prevPeer.id)}">← 上一款：${escapeHtml(prevPeer.name)}</a>
@@ -293,8 +429,9 @@
       </nav>
     `;
 
-    bindVerification(item.macRelease || item.release);
-    bindGallery(gallery, item.optionalGallery, item.cover);
+    if (variant) showMeasurements(project, variant);
+    bindVerification(variant || release);
+    if (gallery.length) bindGallery(gallery, variant ? [] : item.optionalGallery, variant ? '' : item.cover);
   }
 
   loadCatalog()

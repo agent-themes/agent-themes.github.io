@@ -1,0 +1,950 @@
+[
+  {
+    "id": "astra-sunroom",
+    "key": "astra-sunroom",
+    "title": "Astra · 晴空观星室",
+    "source": "OriginJinMu · 1.2.0",
+    "notes": "在雨夜站台与晨光观景窗之间切换。延续蓝灰侧栏、透明问候卡、渐变阅读区和独立语法色，人物留在两侧。",
+    "limits": "保留旧版入口。新绘星空旅人替换视频静帧，顶栏和侧栏只设配色。输入框与问候框的透明度仍由宿主管理。",
+    "version": "2.0.0",
+    "tag": "astra-sunroom-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "星轨和晨光短暂闪耀后定格。聊天沿用静态底图，加深阅读列背景。",
+        "name": "astra-sunroom-v2.0.0-performance.zip",
+        "sha256": "2ea35ecfc6c074bb627cd83d9bc5d55e06d88cbd7b4e69a267e4ee2e44332a96",
+        "size": 1367024,
+        "previews": [
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/performance-astra-dark-home.webp",
+            "caption": "星轨夜车 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/performance-astra-dark-chat.webp",
+            "caption": "星轨夜车 · 深色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/performance-astra-dark-narrow.webp",
+            "caption": "星轨夜车 · 深色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/performance-astra-dark-split.webp",
+            "caption": "星轨夜车 · 深色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/performance-astra-light-home.webp",
+            "caption": "晨光窗景 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/performance-astra-light-chat.webp",
+            "caption": "晨光窗景 · 浅色对话 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "夜雨与列车信号交替明灭。清晨的玻璃吊坠折出微光，星点持续错峰闪烁。",
+        "name": "astra-sunroom-v2.0.0-compatible.zip",
+        "sha256": "0548555697bb757aaad39640761e2f4b89c6bea53ed13ae1221848f7d5502962",
+        "size": 698807,
+        "previews": [
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/compatible-astra-dark-home.webp",
+            "caption": "星轨夜车 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/compatible-astra-dark-chat.webp",
+            "caption": "星轨夜车 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/compatible-astra-dark-narrow.webp",
+            "caption": "星轨夜车 · 深色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/compatible-astra-dark-split.webp",
+            "caption": "星轨夜车 · 深色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/compatible-astra-light-home.webp",
+            "caption": "晨光窗景 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/astra-sunroom/2.0.0/compatible-astra-light-chat.webp",
+            "caption": "晨光窗景 · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hakimi-theme",
+    "key": "hakimi-theme",
+    "title": "哈基米 · 星穹透镜",
+    "source": "hillarybeasley8876-dot · 2.5.1（标签 v11.37.1）",
+    "notes": "水晶、丝绒、极光和日光四套配色。星图师、蓝猫与水晶罗盘独立绘制，侧栏和消息卡随材质变化。",
+    "limits": "蓝猫是壁纸中的伙伴。未接入 106 动作悬浮桌宠、额度、审批、彩蛋菜单、视频解码或原生窗口模糊。",
+    "version": "2.0.0",
+    "tag": "hakimi-theme-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "静态折光替代实时模糊，四种材质使用两张共享插画。入场后不再轮询或循环重绘。",
+        "name": "hakimi-theme-v2.0.0-performance.zip",
+        "sha256": "f2295a53ba708e5b227ea8284d7d611f0a7c312420bbab8579a638645c73ba28",
+        "size": 2106091,
+        "previews": [
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/performance-crystal-home.webp",
+            "caption": "水晶·Crystal · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/performance-crystal-chat.webp",
+            "caption": "水晶·Crystal · 深色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/performance-crystal-narrow.webp",
+            "caption": "水晶·Crystal · 深色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/performance-crystal-split.webp",
+            "caption": "水晶·Crystal · 深色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/performance-velvet-home.webp",
+            "caption": "丝绒·Velvet · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/performance-aurora-home.webp",
+            "caption": "极光·Aurora · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/performance-daylight-home.webp",
+            "caption": "日光·Daylight · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/performance-daylight-chat.webp",
+            "caption": "日光·Daylight · 浅色对话 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "水晶折射、丝绒星尘、极光与白昼光晕各有节奏，主页与聊天区保留局部微动。",
+        "name": "hakimi-theme-v2.0.0-compatible.zip",
+        "sha256": "f1cfe7c2abf6251c474450cbe6cf0a462a4f51a5ac1b5c0f1346def1565ff4c3",
+        "size": 1418561,
+        "previews": [
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/compatible-crystal-home.webp",
+            "caption": "水晶·Crystal · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/compatible-crystal-chat.webp",
+            "caption": "水晶·Crystal · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/compatible-crystal-narrow.webp",
+            "caption": "水晶·Crystal · 深色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/compatible-crystal-split.webp",
+            "caption": "水晶·Crystal · 深色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/compatible-velvet-home.webp",
+            "caption": "丝绒·Velvet · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/compatible-aurora-home.webp",
+            "caption": "极光·Aurora · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/compatible-daylight-home.webp",
+            "caption": "日光·Daylight · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-theme/2.0.0/compatible-daylight-chat.webp",
+            "caption": "日光·Daylight · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hakimi-star-orbit",
+    "key": "hakimi-star-orbit",
+    "title": "哈基米 · 星轨仪",
+    "source": "koubiiii · 2.0.0",
+    "notes": "铜金刻度、月相、丝绒星图、沙漏与睡猫环绕观星师。星轨演出在首页壁纸内完成。",
+    "limits": "不能接管客户端启动、响应 Esc、替换原菜单、接管文件路径或覆盖聊天表情。首页点亮无需等待演出结束。",
+    "version": "2.0.0",
+    "tag": "hakimi-star-orbit-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "金线沿月相短暂点亮后收束，聊天星盘静止。没有持续粒子模拟。",
+        "name": "hakimi-star-orbit-v2.0.0-performance.zip",
+        "sha256": "db8f009e47b83431e451cc924ba04b901e05deca70889949ebd64fac20ea6e87",
+        "size": 821104,
+        "previews": [
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/performance-velvet-orbit-home.webp",
+            "caption": "丝绒星轨 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/performance-velvet-orbit-chat.webp",
+            "caption": "丝绒星轨 · 深色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/performance-velvet-orbit-narrow.webp",
+            "caption": "丝绒星轨 · 深色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/performance-velvet-orbit-split.webp",
+            "caption": "丝绒星轨 · 深色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/performance-pearl-orbit-home.webp",
+            "caption": "珍珠星图 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/performance-pearl-orbit-chat.webp",
+            "caption": "珍珠星图 · 浅色对话 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "以九道分层刻度重构首页星阵，星环渐显，月相与沙漏继续轻轻发光。",
+        "name": "hakimi-star-orbit-v2.0.0-compatible.zip",
+        "sha256": "1f4834b67303e2fc873adaeb98abeab2f7595860c4c9d20cbc5b1c42c3535307",
+        "size": 557739,
+        "previews": [
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/compatible-velvet-orbit-home.webp",
+            "caption": "丝绒星轨 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/compatible-velvet-orbit-chat.webp",
+            "caption": "丝绒星轨 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/compatible-velvet-orbit-narrow.webp",
+            "caption": "丝绒星轨 · 深色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/compatible-velvet-orbit-split.webp",
+            "caption": "丝绒星轨 · 深色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/compatible-pearl-orbit-home.webp",
+            "caption": "珍珠星图 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/hakimi-star-orbit/2.0.0/compatible-pearl-orbit-chat.webp",
+            "caption": "珍珠星图 · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ad-astra",
+    "key": "ad-astra",
+    "title": "Ad Astra · 孤星",
+    "source": "Apollyonin · 1.3.2（源码 f20024b）",
+    "notes": "六个航天相位保留原本的明暗归属。沿椭圆航线、观测网格和仪表刻度呈现不同任务风格。",
+    "limits": "轨道是装饰性示意，不读工作区或飞行数据。未集成 Rhine OS 开机流程、MCP 控制台、宿主字体、音效和全窗重皮。",
+    "version": "2.0.0",
+    "tag": "ad-astra-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "用等距刻度和预计算轨迹替代连续画布。短暂扫描后停靠，长对话只保留航线。",
+        "name": "ad-astra-v2.0.0-performance.zip",
+        "sha256": "5cc228a84cd7e2ed55411754485579f30c963ebc6fffffa81dea7e7666b47f19",
+        "size": 61509,
+        "previews": [
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-starfield-home.webp",
+            "caption": "星荚破穹 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-starfield-chat.webp",
+            "caption": "星荚破穹 · 深色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-starfield-narrow.webp",
+            "caption": "星荚破穹 · 深色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-starfield-split.webp",
+            "caption": "星荚破穹 · 深色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-lunar-home.webp",
+            "caption": "特里蒙穹顶 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-lunar-chat.webp",
+            "caption": "特里蒙穹顶 · 浅色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-rhine-home.webp",
+            "caption": "先驱计划 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-stasis-home.webp",
+            "caption": "静止大厅 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-monochrome-home.webp",
+            "caption": "旧日显像 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/performance-cathode-home.webp",
+            "caption": "石棺终端 · 深色首页 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "导航信标沿轨道巡航，视差网格与相位标记保持安静。六套相位均可由宿主选择。",
+        "name": "ad-astra-v2.0.0-compatible.zip",
+        "sha256": "8f50cc1a17c8ef2e08d69c929c4d9b0a357d680631b5405ca95b5f109c990399",
+        "size": 45368,
+        "previews": [
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-starfield-home.webp",
+            "caption": "星荚破穹 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-starfield-chat.webp",
+            "caption": "星荚破穹 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-starfield-narrow.webp",
+            "caption": "星荚破穹 · 深色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-starfield-split.webp",
+            "caption": "星荚破穹 · 深色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-lunar-home.webp",
+            "caption": "特里蒙穹顶 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-lunar-chat.webp",
+            "caption": "特里蒙穹顶 · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-rhine-home.webp",
+            "caption": "先驱计划 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-stasis-home.webp",
+            "caption": "静止大厅 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-monochrome-home.webp",
+            "caption": "旧日显像 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/ad-astra/2.0.0/compatible-cathode-home.webp",
+            "caption": "石棺终端 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "avalon-star-sea",
+    "key": "avalon-star-sea",
+    "title": "阿瓦隆 · 星之内海",
+    "source": "Phantasm-7th · 1.0.0",
+    "notes": "保留原生白塔、星海、河谷和花田的矢量细节。原作深色之外，增加浅色晨雾阅读预设。",
+    "limits": "不含 CG 开场、WebM 循环、音乐和实验性重皮。门扉过渡只属于壁纸，不阻挡输入。",
+    "version": "2.0.0",
+    "tag": "avalon-star-sea-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "保留白塔和花田路径，合并数百条时间线为有终点的星光，聊天直接进入静态花海。",
+        "name": "avalon-star-sea-v2.0.0-performance.zip",
+        "sha256": "13df026ff1d1bf1d76c5363c58a73b1f6daa90ba64f1e012a867cafceec0a892",
+        "size": 162243,
+        "previews": [
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/performance-avalon-home.webp",
+            "caption": "星海花庭 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/performance-avalon-chat.webp",
+            "caption": "星海花庭 · 深色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/performance-avalon-narrow.webp",
+            "caption": "星海花庭 · 深色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/performance-avalon-split.webp",
+            "caption": "星海花庭 · 深色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/performance-avalon-dawn-home.webp",
+            "caption": "白塔晨雾 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/performance-avalon-dawn-chat.webp",
+            "caption": "白塔晨雾 · 浅色对话 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "保留石门到星海的入场意象，换用可减弱动态的 CSS，余下光点、花瓣和水面分组循环。",
+        "name": "avalon-star-sea-v2.0.0-compatible.zip",
+        "sha256": "aaede9d5c552e664837765ec48bf794d924bd00815321a2a4357c55bd2efde26",
+        "size": 178329,
+        "previews": [
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/compatible-avalon-home.webp",
+            "caption": "星海花庭 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/compatible-avalon-chat.webp",
+            "caption": "星海花庭 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/compatible-avalon-narrow.webp",
+            "caption": "星海花庭 · 深色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/compatible-avalon-split.webp",
+            "caption": "星海花庭 · 深色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/compatible-avalon-dawn-home.webp",
+            "caption": "白塔晨雾 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/avalon-star-sea/2.0.0/compatible-avalon-dawn-chat.webp",
+            "caption": "白塔晨雾 · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "obsidian-prism",
+    "key": "obsidian-prism",
+    "title": "黑曜棱镜 · Prism",
+    "source": "RMvdesi · 1.1.7-beta.5（稳定线 1.1.6）",
+    "notes": "四套经典配色与八套季陶配色分开命名。深色取黑曜石截面和冷光，浅色用瓷釉、陶土与极光色带。",
+    "limits": "独立重绘界面配色和壁纸。没有 Dock、配额瓶、模型选择器、思考翻译、桌宠、工坊或付费扩展功能。",
+    "version": "2.0.0",
+    "tag": "obsidian-prism-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "折面在构建时算好，渐变代替实时光照，入场高光结束即静止。",
+        "name": "obsidian-prism-v2.0.0-performance.zip",
+        "sha256": "7e2c4645ed9703baa5e4ef20508aaee9720b0cc1320277263a0705f5af3a28d9",
+        "size": 78364,
+        "previews": [
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-obsidian-home.webp",
+            "caption": "黑曜·经典 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-obsidian-chat.webp",
+            "caption": "黑曜·经典 · 深色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-obsidian-narrow.webp",
+            "caption": "黑曜·经典 · 深色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-obsidian-split.webp",
+            "caption": "黑曜·经典 · 深色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-charcoal-home.webp",
+            "caption": "暖炭·经典 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-crystal-home.webp",
+            "caption": "水晶·经典 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-crystal-chat.webp",
+            "caption": "水晶·经典 · 浅色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-alabaster-home.webp",
+            "caption": "雪花石·经典 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-clay-dark-home.webp",
+            "caption": "陶土·夜 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-clay-light-home.webp",
+            "caption": "陶土·昼 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-porcelain-dark-home.webp",
+            "caption": "青瓷·夜 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-porcelain-light-home.webp",
+            "caption": "青瓷·昼 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-mint-dark-home.webp",
+            "caption": "紫薄荷·夜 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-mint-light-home.webp",
+            "caption": "紫薄荷·昼 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-deep-dark-home.webp",
+            "caption": "极夜·夜 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/performance-deep-light-home.webp",
+            "caption": "极夜·昼 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "折射光缓慢掠过晶面，季陶按釉色变换浮光。阅读区与边缘装饰分离。",
+        "name": "obsidian-prism-v2.0.0-compatible.zip",
+        "sha256": "60ce54f2ae97eb18f6264a5877273e097c1d64e00e2c5eec7bbca0501215ac09",
+        "size": 59366,
+        "previews": [
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-obsidian-home.webp",
+            "caption": "黑曜·经典 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-obsidian-chat.webp",
+            "caption": "黑曜·经典 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-obsidian-narrow.webp",
+            "caption": "黑曜·经典 · 深色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-obsidian-split.webp",
+            "caption": "黑曜·经典 · 深色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-charcoal-home.webp",
+            "caption": "暖炭·经典 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-crystal-home.webp",
+            "caption": "水晶·经典 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-crystal-chat.webp",
+            "caption": "水晶·经典 · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-alabaster-home.webp",
+            "caption": "雪花石·经典 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-clay-dark-home.webp",
+            "caption": "陶土·夜 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-clay-light-home.webp",
+            "caption": "陶土·昼 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-porcelain-dark-home.webp",
+            "caption": "青瓷·夜 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-porcelain-light-home.webp",
+            "caption": "青瓷·昼 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-mint-dark-home.webp",
+            "caption": "紫薄荷·夜 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-mint-light-home.webp",
+            "caption": "紫薄荷·昼 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-deep-dark-home.webp",
+            "caption": "极夜·夜 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/obsidian-prism/2.0.0/compatible-deep-light-home.webp",
+            "caption": "极夜·昼 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gemini-chan-cosmic-playground",
+    "key": "gemini-chan-cosmic-playground",
+    "title": "星光游乐场 · Cosmic Playground",
+    "source": "Kaffey83 · 1.2.0",
+    "notes": "保留游乐场和星光小憩两套深色预设。原创猫星旅伴、鱼干小行星、气球和星座围在阅读列外。",
+    "limits": "没有复制原作者角色与 SVG。伙伴在壁纸中演出，不能以桌面窗口拖动，也无法感知模型和用户的状态。",
+    "version": "2.0.0",
+    "tag": "gemini-chan-cosmic-playground-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "共用轮廓和少量成组路径。伙伴在入场后落座，聊天画面固定，适合长时间阅读。",
+        "name": "gemini-chan-cosmic-playground-v2.0.0-performance.zip",
+        "sha256": "25171d187467dcf64f287d791386d308e51cd99eefc43db3c6c5d0a5327a38aa",
+        "size": 34841,
+        "previews": [
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/performance-playground-home.webp",
+            "caption": "宇宙游乐场 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/performance-playground-chat.webp",
+            "caption": "宇宙游乐场 · 深色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/performance-playground-narrow.webp",
+            "caption": "宇宙游乐场 · 深色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/performance-playground-split.webp",
+            "caption": "宇宙游乐场 · 深色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/performance-slumber-home.webp",
+            "caption": "星光小憩 · 深色首页 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "星猫随轨道漂浮、追逐鱼干，另一套有气球、小憩与睡眠节奏。聊天保留分组动画。",
+        "name": "gemini-chan-cosmic-playground-v2.0.0-compatible.zip",
+        "sha256": "39ce5a8c421fddabb860cfd0fc8a2b24093b9ee4d82bc0b466ca94b3a9a0ee5c",
+        "size": 39175,
+        "previews": [
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/compatible-playground-home.webp",
+            "caption": "宇宙游乐场 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/compatible-playground-chat.webp",
+            "caption": "宇宙游乐场 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/compatible-playground-narrow.webp",
+            "caption": "宇宙游乐场 · 深色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/compatible-playground-split.webp",
+            "caption": "宇宙游乐场 · 深色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/gemini-chan-cosmic-playground/2.0.0/compatible-slumber-home.webp",
+            "caption": "星光小憩 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "antigravity-ui",
+    "key": "antigravity-ui",
+    "title": "多彩界面 · Antigravity UI",
+    "source": "laxino23 · 桥接版本 43（e05d414）",
+    "notes": "将七个视觉标识和赛博昼夜变化整理成八套原生预设。包豪斯几何、星云、海浪与三色轮廓各自成景。",
+    "limits": "目标是桌面 App。无法重排 IDE 顶栏、注入菜单、绑定 Git 快捷胶囊、改写本地化或读取仪表盘。原版停用项对应宿主 Default。",
+    "version": "2.0.0",
+    "tag": "antigravity-ui-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "三色轮廓在边缘短暂游走，静止后保留双色焦点。无需外部守护进程。",
+        "name": "antigravity-ui-v2.0.0-performance.zip",
+        "sha256": "115a152b579025ab12f2cfce30eb05ed50b83add4ddcbeac3f3521bb2333c731",
+        "size": 53913,
+        "previews": [
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-bauhaus-home.webp",
+            "caption": "包豪斯 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-bauhaus-chat.webp",
+            "caption": "包豪斯 · 深色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-bauhaus-narrow.webp",
+            "caption": "包豪斯 · 深色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-bauhaus-split.webp",
+            "caption": "包豪斯 · 深色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-nebula-home.webp",
+            "caption": "星云 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-kanagawa-home.webp",
+            "caption": "神奈川 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-google-home.webp",
+            "caption": "四色·晴 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-google-chat.webp",
+            "caption": "四色·晴 · 浅色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-edge-day-home.webp",
+            "caption": "霓虹·黄昏 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-edge-night-home.webp",
+            "caption": "霓虹·午夜 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-clay-home.webp",
+            "caption": "暖陶纸页 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/performance-graphite-home.webp",
+            "caption": "石墨 · 深色首页 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "波浪、网格、霓虹和棱线沿画面边缘流动，用原生色板承接强调色。",
+        "name": "antigravity-ui-v2.0.0-compatible.zip",
+        "sha256": "15c8f7447e8789ce6cee286e3341fb66baedbba060a30811749e1810def245b1",
+        "size": 43156,
+        "previews": [
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-bauhaus-home.webp",
+            "caption": "包豪斯 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-bauhaus-chat.webp",
+            "caption": "包豪斯 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-bauhaus-narrow.webp",
+            "caption": "包豪斯 · 深色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-bauhaus-split.webp",
+            "caption": "包豪斯 · 深色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-nebula-home.webp",
+            "caption": "星云 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-kanagawa-home.webp",
+            "caption": "神奈川 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-google-home.webp",
+            "caption": "四色·晴 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-google-chat.webp",
+            "caption": "四色·晴 · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-edge-day-home.webp",
+            "caption": "霓虹·黄昏 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-edge-night-home.webp",
+            "caption": "霓虹·午夜 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-clay-home.webp",
+            "caption": "暖陶纸页 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/antigravity-ui/2.0.0/compatible-graphite-home.webp",
+            "caption": "石墨 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snowthaw-art-archive",
+    "key": "solstice-showcase",
+    "title": "硝子雪室 · Solstice Showcase",
+    "source": "Snowthaw1027 · 插件 1.1.0 / 剧场 2.2",
+    "notes": "晴雪午后的玻璃标本、冰蓝日光与退稿残纸的炭黑暗室、朱红校色组成一对日夜场景。",
+    "limits": "用新绘档案员替代原角色。星闪、花尘和灯光保留在壁纸中，未复制原作分层立绘、眨眼序列或 Live2D。",
+    "version": "2.0.0",
+    "tag": "snowthaw-art-archive-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "标本高光或灯下纸屑完成一次短演出，随后保持原分辨率画面和稳固的阅读底色。",
+        "name": "solstice-showcase-v2.0.0-performance.zip",
+        "sha256": "46d62e4a82ce8307495956e9d43e0c39a185f4d5273c6dcde79457ad52cfa90c",
+        "size": 1525326,
+        "previews": [
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/performance-clear-snow-home.webp",
+            "caption": "晴雪午后 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/performance-clear-snow-chat.webp",
+            "caption": "晴雪午后 · 浅色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/performance-clear-snow-narrow.webp",
+            "caption": "晴雪午后 · 浅色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/performance-clear-snow-split.webp",
+            "caption": "晴雪午后 · 浅色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/performance-rejected-draft-home.webp",
+            "caption": "退稿残纸 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/performance-rejected-draft-chat.webp",
+            "caption": "退稿残纸 · 深色对话 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "晴雪融入棱镜高光和雪粒，暗房灯影与红尘错峰起落。",
+        "name": "solstice-showcase-v2.0.0-compatible.zip",
+        "sha256": "e0e6d4efd9aa1d6205b3ce3a7477a16752150f1e2e2c04565e32b82e80102272",
+        "size": 778563,
+        "previews": [
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/compatible-clear-snow-home.webp",
+            "caption": "晴雪午后 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/compatible-clear-snow-chat.webp",
+            "caption": "晴雪午后 · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/compatible-clear-snow-narrow.webp",
+            "caption": "晴雪午后 · 浅色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/compatible-clear-snow-split.webp",
+            "caption": "晴雪午后 · 浅色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/compatible-rejected-draft-home.webp",
+            "caption": "退稿残纸 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-showcase/2.0.0/compatible-rejected-draft-chat.webp",
+            "caption": "退稿残纸 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snowthaw-art-archive",
+    "key": "solstice-train",
+    "title": "冬至末班车 · Solstice Train",
+    "source": "Snowthaw1027 · 插件 1.1.0 / 剧场 2.2",
+    "notes": "冬日夕阳越过铁路道口，深夜则看见海上日蚀。茜雪终电与沉渊无站各有车厢和窗外光色。",
+    "limits": "用新绘乘客与铁道替代原素材，不附上游立绘、特定文字彩蛋、眨眼或 Live2D 工程。",
+    "version": "2.0.0",
+    "tag": "snowthaw-art-archive-dual-v2.0.0",
+    "variants": [
+      {
+        "edition": "performance",
+        "summary": "雪粒或海面余晖短暂亮起，长对话保持静止。光源保留在车窗边缘。",
+        "name": "solstice-train-v2.0.0-performance.zip",
+        "sha256": "ccd34f400440ad95a508b7646f3e2845a37a26dd418d17e5707705a5c5bbc7b5",
+        "size": 1373800,
+        "previews": [
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/performance-akane-yuki-home.webp",
+            "caption": "茜雪终电 · 浅色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/performance-akane-yuki-chat.webp",
+            "caption": "茜雪终电 · 浅色对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/performance-akane-yuki-narrow.webp",
+            "caption": "茜雪终电 · 浅色窄窗对话 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/performance-akane-yuki-split.webp",
+            "caption": "茜雪终电 · 浅色分屏 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/performance-abyss-eclipse-home.webp",
+            "caption": "沉渊无站 · 深色首页 · 性能重构版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/performance-abyss-eclipse-chat.webp",
+            "caption": "沉渊无站 · 深色对话 · 性能重构版 · 配置渲染示意"
+          }
+        ]
+      },
+      {
+        "edition": "compatible",
+        "summary": "车窗上可见飘雪或红瓣，道口双灯、日蚀星芒与海上红光按场景独立定时。",
+        "name": "solstice-train-v2.0.0-compatible.zip",
+        "sha256": "539d0bef39fd1ef4c3c075fda7a523e8123aa890fd8bd354bf23282c392532d4",
+        "size": 702344,
+        "previews": [
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/compatible-akane-yuki-home.webp",
+            "caption": "茜雪终电 · 浅色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/compatible-akane-yuki-chat.webp",
+            "caption": "茜雪终电 · 浅色对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/compatible-akane-yuki-narrow.webp",
+            "caption": "茜雪终电 · 浅色窄窗对话 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/compatible-akane-yuki-split.webp",
+            "caption": "茜雪终电 · 浅色分屏 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/compatible-abyss-eclipse-home.webp",
+            "caption": "沉渊无站 · 深色首页 · 官方机制兼容版 · 配置渲染示意"
+          },
+          {
+            "src": "assets/antigravity/solstice-train/2.0.0/compatible-abyss-eclipse-chat.webp",
+            "caption": "沉渊无站 · 深色对话 · 官方机制兼容版 · 配置渲染示意"
+          }
+        ]
+      }
+    ]
+  }
+]

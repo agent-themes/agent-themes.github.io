@@ -1226,6 +1226,7 @@ body[data-theme] .section-header{background:transparent;border:none}
   word-break: break-all;
 }
 .verify label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.verify label[hidden] { display: none; }
 .verify input { max-width: 100%; min-width: 0; font: inherit; color: var(--muted); }
 .verify input::file-selector-button {
   margin-inline-end: 8px;
@@ -1305,4 +1306,105 @@ body:has(.lightbox[open]) { overflow: hidden; }
   :focus-visible { outline-color: Highlight; }
   .thumb-btn.active, [aria-selected="true"], button[aria-pressed="true"] { border: 2px solid Highlight; }
   .btn, .org-link, .stage-nav-btn, .lightbox-close { border-color: ButtonText; }
+}
+
+.edition-card-list { display: grid; gap: 9px; }
+.edition-card {
+  min-width: 0;
+  padding: 10px;
+  background: #0d1722;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.edition-card h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.edition-card h4 span {
+  flex-shrink: 0;
+  color: var(--accent-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.edition-card-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  margin-top: 7px;
+}
+.edition-card-row .btn { min-height: 36px; padding-inline: 9px; }
+.edition-card-list > p { font-size: 12px; }
+.edition-navigation {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 14px;
+  background: #141c27;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+.edition-nav-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: 100%;
+}
+.edition-nav-group span {
+  flex: 1 0 100%;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.edition-navigation .btn { min-height: 40px; }
+.edition-navigation a[aria-current="page"] {
+  color: var(--text);
+  border-color: var(--accent-1);
+  background: var(--pill-active-bg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.edition-info .info-card, .edition-release > * { min-width: 0; }
+.edition-info p, .edition-info code, .edition-release p, .edition-release summary { overflow-wrap: anywhere; }
+.edition-info p + p { margin-top: 10px; }
+.edition-info strong { color: var(--text); }
+.edition-info .actions { margin-top: 13px; }
+.edition-info .btn { min-height: 38px; }
+.edition-release .release-links .actions { gap: 8px; }
+@media (min-width: 880px) {
+  .edition-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+  .edition-nav-group { flex: 1 1 530px; width: auto; justify-content: flex-end; }
+  .edition-nav-group span { flex: 1; }
+}
+@media (max-width: 500px) {
+  .edition-nav-group > a { flex: 1 1 auto; justify-content: center; }
+  .edition-card-row .btn { white-space: normal; text-align: center; }
+}
+@media (max-width: 700px) {
+  .edition-navigation .btn, .edition-card-row .btn { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  .edition-navigation a[aria-current="page"] { border: 2px solid Highlight; }
+}
+#scene-measurements[hidden] { display: none; }
+#scene-measurements table { width: 100%; margin: 12px 0; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+#scene-measurements :is(th, td) { padding: 9px 5px; border-bottom: 1px solid var(--border); text-align: right; }
+#scene-measurements th:first-child { text-align: left; }
+#scene-measurements thead { color: var(--muted); font-size: 13px; }
+#scene-measurements .selected-measurement { color: var(--accent-1); background: var(--pill-active-bg); font-weight: 650; }
+@media (max-width: 480px) {
+  #scene-measurements table { font-size: 12px; }
+  #scene-measurements :is(th, td) { padding: 8px 3px; }
+}
+.ag-source-label { color: var(--muted); font-size: 12px; align-self: center; }
+.edition-info .actions + p { margin-top: 12px; }
+.edition-release #release-title { scroll-margin-top: 30px; }
+@media (max-width: 560px) {
+  .preview-header:has(+ .edition-navigation) .actions { gap: 6px; }
+  .preview-header:has(+ .edition-navigation) .btn { padding-inline: 10px; font-size: 12px; }
 }

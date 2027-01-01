@@ -95,10 +95,21 @@
   }
 
   async function loadCatalog() {
-    const response = await fetch('data/catalog.json', { cache: 'no-cache' });
+    const [response, editionsResponse] = await Promise.all([
+      fetch('data/catalog.json', { cache: 'no-cache' }),
+      fetch('data/editions.json', { cache: 'no-cache' }).catch(() => null),
+    ]);
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const items = await response.json();
     if (!Array.isArray(items) || !items.length) throw new Error('图鉴数据为空');
+    let editions = [];
+    if (editionsResponse?.ok) {
+      try {
+        editions = window.themeEditions.normalizeEditions(await editionsResponse.json(), items);
+      } catch (err) {
+        console.warn('双版本清单无法读取，保留原版入口。', err.message);
+      }
+    }
     return items.map((entry) => {
       const item = { ...entry };
       item.repository = safeUrl(item.repository);
@@ -109,6 +120,7 @@
       item.release = customRelease(item);
       item.macRelease = item.id === 'sunroom' && entry.macRelease
         ? customRelease({ ...entry.macRelease, id: item.id }) : null;
+      item.editions = editions.filter((edition) => edition.id === item.id);
       item.preview = safeUrl(item.preview, true);
       item.cover = safeUrl(item.cover, true) || item.preview;
       for (const key of ['gallery', 'optionalGallery']) {
