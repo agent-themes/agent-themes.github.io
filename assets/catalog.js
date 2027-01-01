@@ -107,6 +107,8 @@
       item.evidence = safeUrl(item.evidence);
       if (!releaseTag(item.archiveRelease)) item.archiveRelease = '';
       item.release = customRelease(item);
+      item.macRelease = item.id === 'sunroom' && entry.macRelease
+        ? customRelease({ ...entry.macRelease, id: item.id }) : null;
       item.preview = safeUrl(item.preview, true);
       item.cover = safeUrl(item.cover, true) || item.preview;
       item.gallery = (Array.isArray(item.gallery) ? item.gallery : [])

@@ -15,18 +15,18 @@
     return `<a class="btn ${style}" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`;
   }
 
-  function renderRelease(release, note) {
+  function renderRelease(release, note, mac = false) {
     if (!release) return note ? `<p class="note-banner">${escapeHtml(note)}</p>` : '';
     const { version, packageUrl, url, original, name, digest } = release;
     return `
       <section class="release-panel" aria-labelledby="release-title">
         <div class="release-intro">
-          <h2 id="release-title">定制版 ${escapeHtml(version)}</h2>
+          <h2 id="release-title">${mac ? '<img src="assets/sunroom-mac.png" width="42" height="42" alt="晴空之室云朵图标" style="vertical-align: middle"> ' : '定制版 '}${escapeHtml(version)}</h2>
           ${note ? `<p>${escapeHtml(note)}</p>` : ''}
         </div>
         <div class="release-links">
           <div class="actions">
-            ${externalLink(packageUrl, '下载定制版', 'btn-primary')}
+            ${externalLink(packageUrl, mac ? '下载 Mac 程序坞版' : '下载定制版', 'btn-primary')}
             ${externalLink(url, '查看 Release', 'btn-backup')}
             ${release.previous ? externalLink(release.previous.url, '历史版本 ' + release.previous.version) : ''}
             ${externalLink(original, '原版归档')}
@@ -202,13 +202,13 @@
         </div>
         <div class="actions">
           ${externalLink(item.repository, '作者仓库', item.release ? 'btn-ghost' : 'btn-primary')}
-          ${!item.release ? externalLink(item.archiveRelease, '私有备份', 'btn-backup') : ''}
+          ${!item.release ? externalLink(item.archiveRelease, item.macRelease ? 'Windows 与伙伴' : '私有备份', 'btn-backup') : ''}
           ${externalLink(item.companionPackageUrl, '下载安装包', 'btn-primary')}
           ${externalLink(item.releasesUrl, '原仓库 Releases')}
           ${externalLink(item.evidence, '来源说明')}
         </div>
       </header>
-      ${renderRelease(item.release, item.note)}
+      ${renderRelease(item.macRelease || item.release, item.note, Boolean(item.macRelease))}
 
       <section class="stage-card" aria-label="预览图片">
         <div class="stage-viewport">
@@ -271,7 +271,7 @@
       </nav>
     `;
 
-    bindVerification(item.release);
+    bindVerification(item.macRelease || item.release);
     bindGallery(gallery, item.cover);
   }
 
