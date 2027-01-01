@@ -18,15 +18,6 @@
 
 ## [Codex & ChatGPT](https://agent-themes.github.io/#codex-chatgpt)
 
-白龙与 Pearl 的 **Windows 定制版 1.1.0** 默认保留原作壁纸。点击图片查看原作，也可切换到「可选壁纸演示」查看定制版的工作区和 Dot 对话。
-
-| [白龙 · WhiteDragon](https://agent-themes.github.io/preview.html?id=white-dragon) · [@xiaoyangshuya](https://github.com/xiaoyangshuya/WhiteDragon) | [ChatGPT Pearl · Eclipse](https://agent-themes.github.io/preview.html?id=pearl-eclipse) · [@Eclipse-Astra](https://github.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse) |
-| --- | --- |
-| [![白龙的夜间壁纸，白发龙娘站在星环前](https://agent-themes.github.io/assets/covers/white-dragon.webp)](https://agent-themes.github.io/preview.html?id=white-dragon) | [![Pearl 的月光模式首页，龙娘在星空下弹奏钢琴](https://agent-themes.github.io/assets/covers/pearl-eclipse.webp)](https://agent-themes.github.io/preview.html?id=pearl-eclipse) |
-| **恢复原画** 按 **Alt + Shift + B** 打开「外观」，取消勾选「银翼雪岭壁纸」。 | **恢复原画** 打开左下角「皮肤」，取消勾选「星河琴键壁纸」。 |
-
-两款定制包均需对应的原版 ZIP，可通过包内 `04-Get-Original.cmd` 从作者处下载并校验。预览公开，定制包和归档下载需私有仓库权限。
-
 | 分类 | 名称 | 平台 | 版本与备份 |
 |---|---|---|---|
 | 桌面主题 | [晴空之室 · Sunroom](https://agent-themes.github.io/preview.html?id=sunroom) | Windows · Mac 测试版 | [Mac 程序坞版](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12-mac-dock1) · [露米 12 双平台与伙伴](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-sunroom) |
