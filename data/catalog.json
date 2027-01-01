@@ -677,21 +677,21 @@
       "ChatGPT"
     ],
     "kind": "theme",
-    "platform": "Windows 商店版 ChatGPT / Codex、Apple 芯片 Mac 测试版",
-    "appearance": "晨曦、白昼、暮色、星夜随时间切换，可换图和调整透明度。云朵圆体、铃兰手札、龙角布丁及本机字体可选。定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。",
+    "platform": "Windows 商店版 ChatGPT / Codex、Apple 芯片 Mac 测试版。本次工作对话与界面明暗联动适配覆盖 Windows，macOS 程序坞版沿用露米 12。",
+    "appearance": "晨曦、白昼、暮色、星夜随时间切换，可换图和调整透明度。云朵圆体、铃兰手札、龙角布丁及本机字体可选。定制版可同时显示输入框角标与独立底栏。账号菜单和工作区工具栏随主题配色。Windows 定制版新增独立与分屏 Codex 工作对话适配。",
     "companion": "定制版提供原生智能伙伴「露米」，有九种动作状态。输入框小龙娘跟随光标、挥手、打盹，思考时亮环。另有上下文占用和可选项目收尾气泡。",
     "launch": "未确认",
     "overlay": "未确认",
     "video": "宣传片可看，视频壁纸未确认",
-    "installation": "Windows 需 Python 3.11+ 和 pythonw。完全退出托盘客户端，运行 manage.py install 后从云朵快捷方式启动。Apple 芯片 Mac 请先把「晴空之室.app」拖进「应用程序」。首次安装时在 Sunroom 文件夹用 Python 3.11+ 运行 manage.py check，按 ⌘Q 退出客户端后运行 manage.py install，再将桌面云朵替身拖进程序坞。",
-    "rights": "代码与文档 MIT；ZipZipPipe 角色衍生美术 CC BY-NC-SA 4.0；Cloud Companion CN 补字 SIL OFL 1.1。",
+    "installation": "Windows 需 Python 3.11+ 和 pythonw。完整解压 ZIP 后运行 python -B manage.py check。保存工作并退出托盘客户端，运行 python -B manage.py install，再从云朵快捷方式启动。升级保留偏好与自选壁纸。回退前关闭并保存独立底栏、退出客户端，再运行 python -B manage.py rollback。退出后可用 python -B manage.py uninstall 卸载。Apple 芯片 Mac 沿用原程序坞版，具体步骤见 Mac Release。",
+    "rights": "上游代码与文档沿用 MIT，露米 13 新增的任务界面与时控部分采用 GPL-3.0-only。ZipZipPipe 角色衍生美术采用 CC BY-NC-SA 4.0，Cloud Companion CN 补字采用 SIL OFL 1.1。",
     "preview": "https://raw.githubusercontent.com/sunmy0619/codex-sunroom-theme/HEAD/docs/gallery/day.webp",
     "caption": "白昼合成聊天示例",
     "evidence": "https://github.com/sunmy0619/codex-sunroom-theme/blob/2f66b93a37f07e521a5695da06b1aa605d246681/art-license.txt",
     "id": "sunroom",
     "group": "codex-chatgpt",
     "badge": "露米 · 四时窗景",
-    "platformShort": "Windows · Mac 测试版",
+    "platformShort": "Windows 露米 13 · Mac 露米 12 测试版",
     "tags": [
       {
         "label": "Mac 程序坞",
@@ -712,7 +712,8 @@
       "launch": false,
       "desktopOverlay": false,
       "winStore": true,
-      "macos": true
+      "macos": true,
+      "workTheme": true
     },
     "releasesUrl": "https://github.com/sunmy0619/codex-sunroom-theme/releases",
     "gallery": [
@@ -787,16 +788,42 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi13",
     "macRelease": {
       "releaseVersion": "露米 12 · Mac 程序坞版",
       "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12-mac-dock1",
       "packageName": "Sunroom-Mac-lumi12-dock1.zip",
       "packageUrl": "https://github.com/agent-themes/themes/releases/download/sunroom-lumi12-mac-dock1/Sunroom-Mac-lumi12-dock1.zip",
-      "sha256": "72aba746262864c0465eed354437ab69325dbd89c9b220602091876d56ab5bf3"
+      "sha256": "72aba746262864c0465eed354437ab69325dbd89c9b220602091876d56ab5bf3",
+      "packageSize": 6513274
     },
     "cover": "assets/covers/sunroom.webp",
-    "note": "Mac 程序坞版沿用 Windows 的蓝紫色云朵图标。将应用拖进「应用程序」，日常启动无需终端，再次点击会回到当前窗口。露米 12 还支持定时切换昼夜窗景。启动器已经本地签名，未经 Apple 公证。已在 Apple 芯片 Mac 验证安装、替身和回退，定制版登录聊天与独立伙伴仍待完整验证。"
+    "note": "Windows 商店版 Codex 的独立及分屏工作对话新增主题配色，覆盖消息与正文、输入区和按钮、标题与标签、工具状态及活动面板。样式参考 Windows 商店版 Codex 26.1218.14179.0 的界面结构。图集中的工作对话为模拟界面，使用虚构内容。登录后的真实客户端尚待复测。",
+    "releaseVersion": "露米 13 · Windows",
+    "packageName": "Sunroom-Windows-lumi13.zip",
+    "packageUrl": "https://github.com/agent-themes/themes/releases/download/sunroom-lumi13/Sunroom-Windows-lumi13.zip",
+    "historicalReleases": [
+      {
+        "url": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12",
+        "version": "露米 12 双平台与伙伴"
+      }
+    ],
+    "macReleaseNote": "Mac 程序坞版沿用 Windows 的蓝紫色云朵图标。将应用拖进「应用程序」，日常启动无需终端，再次点击会回到当前窗口。露米 12 还支持定时切换昼夜窗景。启动器已经本地签名，未经 Apple 公证。已在 Apple 芯片 Mac 验证安装、替身和回退，定制版登录聊天与独立伙伴仍待完整验证。",
+    "originalArchiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-sunroom",
+    "interfaceSchedule": "左下角「晴空之室」→「房间」中的「界面明暗联动」默认关闭。开启后，主题界面按本地时间切换，默认 07:00 切浅色、19:00 切深色，两个时刻均可修改并支持跨午夜，窗口恢复时重新核对本地时间。开启时，定时配色优先用于主题界面，客户端原有外观选择继续保留。系统强制颜色优先。关闭后立即跟随客户端当前的手动或系统外观选项。界面联动和原有「自动昼夜切换」窗景开关分别控制，Windows 的系统及应用颜色设置保持原样。",
+    "workGallery": [
+      {
+        "src": "assets/desktop/sunroom/lumi13/task-day.png",
+        "caption": "露米 13 · 浅色分屏工作对话与活动提示（模拟界面）｜ZipZipPipe / sunmy0619 · Agent Themes 改编 · CC BY-NC-SA 4.0"
+      },
+      {
+        "src": "assets/desktop/sunroom/lumi13/task-night.png",
+        "caption": "露米 13 · 深色分屏工作对话与活动提示（模拟界面）｜ZipZipPipe / sunmy0619 · Agent Themes 改编 · CC BY-NC-SA 4.0"
+      }
+    ],
+    "sha256": "9a4afd8ed2d7e94983cb6937fd22cc6bf1cb119eb1b29d52041a3ec67cd1d351",
+    "packageSize": 16674561,
+    "checksumUrl": "https://github.com/agent-themes/themes/releases/download/sunroom-lumi13/Sunroom-Windows-lumi13.zip.sha256"
   },
   {
     "name": "白龙 · WhiteDragon",
@@ -810,13 +837,13 @@
     ],
     "kind": "theme",
     "platform": "Windows x64 商店版 Codex / ChatGPT。需要 Python 3.11+ 和 Node.js 22+。",
-    "appearance": "白发龙娘站在星环前，背景随昼夜切换。可更换图片、视频或 Wallpaper Engine 场景，也能拖动龙娘桌宠、查看用量。",
+    "appearance": "白发龙娘站在星环前，背景随昼夜切换。可更换图片、视频或 Wallpaper Engine 场景，也能拖动龙娘桌宠、查看用量。Windows 定制版新增独立与分屏 Codex 工作对话适配。",
     "companion": "白龙原有的龙娘可拖动、缩放、眨眼并随回复变换表情。专注模式会隐藏桌宠和壁纸。用量面板会读取本机日志。",
     "launch": "由白龙原版启动器打开。定制包未新增片头。",
-    "overlay": "使用白龙原有的壁纸设置、桌宠与用量面板。左下角设置按钮会给窄窗口的输入区留出空间。",
+    "overlay": "使用白龙原有的壁纸设置、桌宠与用量面板。右下角设置按钮会给窄窗口的输入区留出空间。",
     "video": "支持图片、MP4、WebM 和部分 Wallpaper Engine 场景。原生场景需要本机引擎运行。",
     "installation": "完整解压定制 ZIP。运行 04-Get-Original.cmd 获取原包，再依次运行 00-Check.cmd 和 01-Install.cmd。保存工作并完全退出客户端后，运行 05-Open.cmd。02-Rollback.cmd 可回退，03-Uninstall.cmd 可卸载，06-Restore.cmd 可恢复。白龙使用未签名的上游预发布包，可访问客户端页面和本机用量日志。按 Alt + Shift + B 打开「外观」。",
-    "rights": "白龙原作由 @xiaoyangshuya 与 Astra 协作。原作中可授权的代码与文字采用 MIT，角色、桌宠、品牌和其他媒体另计。Agent Themes 新绘壁纸与独立适配采用 MIT，定制包不含原作美术及程序。",
+    "rights": "白龙原作由 @xiaoyangshuya 与 Astra 协作。原作中可授权的代码与文字采用 MIT，角色、桌宠、品牌和其他媒体另计。Agent Themes 新绘壁纸和原有独立适配沿用 MIT，1.2.0 新增的工作对话适配与界面明暗联动采用 GPL-3.0-only，定制包不含原作美术及程序。",
     "preview": "https://raw.githubusercontent.com/xiaoyangshuya/WhiteDragon/66cc5dec7710a3304683574214c1f14ce24dd5ef/assets/night.png",
     "caption": "白龙 · 星空下的龙娘，夜间壁纸原图",
     "evidence": "https://github.com/xiaoyangshuya/WhiteDragon/blob/66cc5dec7710a3304683574214c1f14ce24dd5ef/SOURCES.md",
@@ -844,7 +871,8 @@
       "launch": false,
       "desktopOverlay": false,
       "winStore": true,
-      "macos": false
+      "macos": false,
+      "workTheme": true
     },
     "releasesUrl": "https://github.com/xiaoyangshuya/WhiteDragon/releases",
     "gallery": [
@@ -910,15 +938,37 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.1.0",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.2.0",
     "cover": "assets/covers/white-dragon.webp",
     "originalArchiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-white-dragon",
-    "previousRelease": "https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.0.0",
-    "releaseVersion": "1.1.0",
-    "packageName": "AgentThemes-WhiteDragon-Windows-1.1.0.zip",
-    "packageUrl": "https://github.com/agent-themes/themes/releases/download/white-dragon-desktop-v1.1.0/AgentThemes-WhiteDragon-Windows-1.1.0.zip",
-    "sha256": "dd734b55baa55fec0c6724b78169d86282b17b3fe175e5729bcbe9d38bedf1e5",
-    "note": "默认使用原作的昼夜壁纸。想从雪岭切回龙娘，请按 Alt + Shift + B 打开「外观」，取消勾选「银翼雪岭壁纸」。首次安装请运行 04-Get-Original.cmd 获取原包。"
+    "releaseVersion": "1.2.0",
+    "packageName": "AgentThemes-WhiteDragon-Windows-1.2.0.zip",
+    "packageUrl": "https://github.com/agent-themes/themes/releases/download/white-dragon-desktop-v1.2.0/AgentThemes-WhiteDragon-Windows-1.2.0.zip",
+    "note": "Windows 商店版 Codex 的独立及分屏工作对话新增主题配色，覆盖消息与正文、输入区和按钮、标题与标签、工具状态及活动面板。样式参考 Windows 商店版 Codex 26.1218.14179.0 的界面结构。图集中的工作对话为模拟界面，使用虚构内容。登录后的真实客户端尚待复测。默认使用原作的昼夜壁纸。想从雪岭切回龙娘，请按 Alt + Shift + B 打开「外观」，取消勾选「银翼雪岭壁纸」。首次安装请运行 04-Get-Original.cmd 获取原包。",
+    "historicalReleases": [
+      {
+        "url": "https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.1.0",
+        "version": "v1.1.0"
+      },
+      {
+        "url": "https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.0.0",
+        "version": "v1.0.0"
+      }
+    ],
+    "interfaceSchedule": "右下角设置（或 Alt + Shift + B）→「外观」中的「界面明暗联动」默认关闭。开启后，主题界面按本地时间切换，默认 07:00 切浅色、19:00 切深色，两个时刻均可修改并支持跨午夜，窗口恢复时重新核对本地时间。开启时，定时配色优先用于主题界面，客户端原有外观选择继续保留。系统强制颜色优先。关闭后立即跟随客户端当前的手动或系统外观选项。界面联动和壁纸昼夜分别控制，Windows 的系统及应用颜色设置保持原样。",
+    "sha256": "d92894f58b1636750dbdcc70f873c53ef002504ba8f144639ccd8edc59d6d99e",
+    "packageSize": 130631,
+    "checksumUrl": "https://github.com/agent-themes/themes/releases/download/white-dragon-desktop-v1.2.0/AgentThemes-WhiteDragon-Windows-1.2.0.zip.sha256",
+    "workGallery": [
+      {
+        "src": "assets/desktop/white-dragon/1.2.0/task-day.png",
+        "caption": "银翼雪岭 1.2.0 · 浅色分屏工作对话（模拟界面，可选壁纸）｜Agent Themes 原创插画 · MIT"
+      },
+      {
+        "src": "assets/desktop/white-dragon/1.2.0/task-night.png",
+        "caption": "银翼雪岭 1.2.0 · 深色分屏工作对话（模拟界面，可选壁纸）｜Agent Themes 原创插画 · MIT"
+      }
+    ]
   },
   {
     "name": "ChatGPT Pearl · Eclipse",
@@ -932,13 +982,13 @@
     ],
     "kind": "theme",
     "platform": "Windows 11 x64，C 盘默认位置的商店版 OpenAI.Codex，需含 app/ChatGPT.exe。需要 Python 3.11+、Node.js 18+ 和 .NET Framework 4.x 的 64 位编译器。",
-    "appearance": "星光下，龙娘坐在钢琴前。紫白水晶勾勒出侧栏和输入框。可在经典、月光、太阳三档间切换，单独调节阅读清晰度。",
+    "appearance": "星光下，龙娘坐在钢琴前。紫白水晶勾勒出侧栏和输入框。可在经典、月光、太阳三档间切换，单独调节阅读清晰度。Windows 定制版新增独立与分屏 Codex 工作对话适配。",
     "companion": "定制包仅适配窗口内的对话与侧栏，未附加独立桌宠。",
     "launch": "首次使用在本机编译启动器并生成快捷方式。定制包未新增片头。",
     "overlay": "通过 Pearl 原有的本机调试管道加载主题。左下角「皮肤」面板保留暂停、亮度和清晰度开关。",
     "video": "原作使用静态壁纸 moon.png。切换亮度时保留同一幅画，定制包不含视频。",
     "installation": "完整解压定制 ZIP。运行 04-Get-Original.cmd 获取原包，再依次运行 00-Check.cmd 和 01-Install.cmd。保存工作并完全退出客户端后，运行 05-Open.cmd。02-Rollback.cmd 可回退，03-Uninstall.cmd 可卸载，06-Restore.cmd 可恢复。Pearl 使用独立用户目录，可能需要重新登录。启动器可经本机调试管道访问客户端页面。",
-    "rights": "Pearl 原作归 @Eclipse-Astra 及相关权利人，未见覆盖整套作品的通用再分发许可。Agent Themes 新绘壁纸与独立适配采用 MIT。定制包不含原作源码、媒体、图标或可执行文件。",
+    "rights": "Pearl 原作归 @Eclipse-Astra 及相关权利人，未见覆盖整套作品的通用再分发许可。Agent Themes 新绘壁纸和原有独立适配沿用 MIT，1.2.0 新增的工作对话适配与界面明暗联动采用 GPL-3.0-only。定制包不含原作源码、媒体、图标或可执行文件。",
     "preview": "https://raw.githubusercontent.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/gallery/Eclipse-Home-V2.png",
     "caption": "Pearl · 月光模式首页，钢琴与星河",
     "evidence": "https://github.com/Eclipse-Astra/ChatGPT-Pearl-Eclipse/blob/e72b5e113dc1edbfb5211dc9f6b3404341153ca5/ChatGPT-Pearl/README.md",
@@ -966,7 +1016,8 @@
       "launch": false,
       "desktopOverlay": false,
       "winStore": true,
-      "macos": false
+      "macos": false,
+      "workTheme": true
     },
     "releasesUrl": null,
     "gallery": [
@@ -1032,15 +1083,37 @@
     ],
     "category": "theme",
     "categoryLabel": "桌面主题",
-    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.1.0",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.2.0",
     "cover": "assets/covers/pearl-eclipse.webp",
     "originalArchiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-pearl-eclipse",
-    "previousRelease": "https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.0.0",
-    "releaseVersion": "1.1.0",
-    "packageName": "AgentThemes-Pearl-Eclipse-Windows-1.1.0.zip",
-    "packageUrl": "https://github.com/agent-themes/themes/releases/download/pearl-eclipse-desktop-v1.1.0/AgentThemes-Pearl-Eclipse-Windows-1.1.0.zip",
-    "sha256": "3d3bd32ab8a47be63dab4d951c6e6748491df180debbc4df0f5cefae393d3ea6",
-    "note": "默认使用原作的钢琴星河壁纸。想从琴键插画切回弹琴的龙娘，请打开左下角「皮肤」，取消勾选「星河琴键壁纸」。首次安装请运行 04-Get-Original.cmd 获取原包。"
+    "releaseVersion": "1.2.0",
+    "packageName": "AgentThemes-Pearl-Eclipse-Windows-1.2.0.zip",
+    "packageUrl": "https://github.com/agent-themes/themes/releases/download/pearl-eclipse-desktop-v1.2.0/AgentThemes-Pearl-Eclipse-Windows-1.2.0.zip",
+    "note": "Windows 商店版 Codex 的独立及分屏工作对话新增主题配色，覆盖消息与正文、输入区和按钮、标题与标签、工具状态及活动面板。样式参考 Windows 商店版 Codex 26.1218.14179.0 的界面结构。图集中的工作对话为模拟界面，使用虚构内容。登录后的真实客户端尚待复测。默认使用原作的钢琴星河壁纸。想从琴键插画切回弹琴的龙娘，请打开左下角「皮肤」，取消勾选「星河琴键壁纸」。首次安装请运行 04-Get-Original.cmd 获取原包。",
+    "historicalReleases": [
+      {
+        "url": "https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.1.0",
+        "version": "v1.1.0"
+      },
+      {
+        "url": "https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.0.0",
+        "version": "v1.0.0"
+      }
+    ],
+    "interfaceSchedule": "左下角「皮肤」中的「界面明暗联动」默认关闭。开启后，主题界面按本地时间切换，默认 07:00 切浅色、19:00 切深色，两个时刻均可修改并支持跨午夜，窗口恢复时重新核对本地时间。开启时，定时配色优先用于主题界面，客户端原有外观选择继续保留。关闭后恢复 Pearl 原有的经典、月光或太阳选项。系统强制颜色和 Pearl 暂停状态优先。界面联动和壁纸设置分别控制，Windows 的系统及应用颜色设置保持原样。",
+    "sha256": "b8ab8345aa0ebf29afdf1ae0f9deb69962b225b768d37a13aa5af90cfb4955d0",
+    "packageSize": 100365,
+    "checksumUrl": "https://github.com/agent-themes/themes/releases/download/pearl-eclipse-desktop-v1.2.0/AgentThemes-Pearl-Eclipse-Windows-1.2.0.zip.sha256",
+    "workGallery": [
+      {
+        "src": "assets/desktop/pearl-eclipse/1.2.0/task-day.png",
+        "caption": "星河琴键 1.2.0 · 浅色分屏工作对话（模拟界面，可选壁纸）｜Agent Themes 原创插画 · MIT"
+      },
+      {
+        "src": "assets/desktop/pearl-eclipse/1.2.0/task-night.png",
+        "caption": "星河琴键 1.2.0 · 深色分屏工作对话（模拟界面，可选壁纸）｜Agent Themes 原创插画 · MIT"
+      }
+    ]
   },
   {
     "name": "CODE X — BAILI / NOX7",
@@ -1051,8 +1124,8 @@
     "clients": [
       "ChatGPT"
     ],
-    "kind": "theme",
-    "platform": "Apple Silicon · macOS 14+，监听官方 ChatGPT 冷启动。Codex 未确认",
+    "kind": "launcher",
+    "platform": "Apple Silicon · macOS 14+，监听官方 ChatGPT 冷启动。",
     "appearance": "莱茵生命风格，浅深壁纸可切换、暂停，人物与代码透明度可调。字体未确认。",
     "companion": "未确认，待机人物不等同于交互桌宠",
     "launch": "正片可跳过，点击 ENTER 后收缩交接",
@@ -1104,10 +1177,11 @@
         "caption": "4K 角色原稿静帧"
       }
     ],
-    "category": "theme",
-    "categoryLabel": "桌面主题",
+    "category": "launcher",
+    "categoryLabel": "ChatGPT 启动器",
     "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/archive-nox7",
-    "cover": "assets/covers/nox7.webp"
+    "cover": "assets/covers/nox7.webp",
+    "note": "NOX7 是 macOS 上的 ChatGPT 冷启动动画与独立浮层。"
   },
   {
     "name": "露米·侧跪抱云版",

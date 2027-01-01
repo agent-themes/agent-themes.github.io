@@ -23,11 +23,11 @@
       <details class="verify">
         <summary>校验下载文件 <span>${escapeHtml(name)}${sizeText}</span></summary>
         <p>请核对压缩包的 SHA-256 值。选择文件后，浏览器会在本机计算，文件不会上传。</p>
-        <code id="package-digest">${digest}</code>
-        <label id="verify-pick" hidden>选择已下载的压缩包
-          <input type="file" id="verify-file" accept=".zip" />
+        <code class="package-digest">${digest}</code>
+        <label class="verify-pick" hidden>选择已下载的压缩包
+          <input type="file" class="verify-file" accept=".zip" />
         </label>
-        <p id="verify-result" role="status"></p>
+        <p class="verify-result" role="status"></p>
       </details>`;
   }
 
@@ -145,36 +145,38 @@
 
   function renderRelease(release, note, mac = false) {
     if (!release) return note ? `<p class="note-banner">${escapeHtml(note)}</p>` : '';
-    const { version, packageUrl, url, original, name, digest } = release;
+    const { version, packageUrl, url, original } = release;
+    const titleId = mac ? 'mac-release-title' : 'release-title';
     return `
-      <section class="release-panel" aria-labelledby="release-title">
+      <section class="release-panel" aria-labelledby="${titleId}">
         <div class="release-intro">
-          <h2 id="release-title">${mac ? '<img src="assets/sunroom-mac.png" width="42" height="42" alt="晴空之室云朵图标" style="vertical-align: middle"> ' : '定制版 '}${escapeHtml(version)}</h2>
+          <h2 id="${titleId}">${mac ? '<img src="assets/sunroom-mac.png" width="42" height="42" alt="晴空之室云朵图标" style="vertical-align: middle"> ' : '定制版 '}${escapeHtml(version)}</h2>
           ${note ? `<p>${escapeHtml(note)}</p>` : ''}
         </div>
         <div class="release-links">
           <div class="actions">
             ${externalLink(packageUrl, mac ? '下载 Mac 程序坞版' : '下载定制版', 'btn-primary')}
+            ${externalLink(release.checksumUrl, '下载校验文件')}
             ${externalLink(url, '查看 Release', 'btn-backup')}
-            ${release.previous ? externalLink(release.previous.url, '历史版本 ' + release.previous.version) : ''}
+            ${release.previous.map(({ url, version }) => externalLink(url, '历史版本 ' + version)).join('')}
             ${externalLink(original, '原版归档')}
           </div>
           <p>下载与归档需要私有仓库权限。未登录或无权限时，GitHub 可能显示 404。</p>
         </div>
-        ${packageUrl ? renderVerification({ name, digest }) : ''}
+        ${packageUrl ? renderVerification(release) : ''}
       </section>
     `;
   }
 
-  function bindVerification(release) {
-    const picker = document.getElementById('verify-file');
+  function bindVerification(release, scope) {
+    const picker = scope?.querySelector('.verify-file');
     if (!picker) return;
-    const result = document.getElementById('verify-result');
+    const result = scope.querySelector('.verify-result');
     if (!window.crypto?.subtle) {
       result.textContent = '当前浏览器无法本地校验，请使用系统工具比对上方摘要。';
       return;
     }
-    document.getElementById('verify-pick').hidden = false;
+    scope.querySelector('.verify-pick').hidden = false;
     picker.addEventListener('change', async () => {
       const file = picker.files[0];
       result.textContent = '';
@@ -206,7 +208,7 @@
     });
   }
 
-  function bindGallery(primary, optional, cover) {
+  function bindGallery(galleries, cover) {
     const stage = document.getElementById('stage-img');
     const caption = document.getElementById('stage-caption');
     const counter = document.getElementById('stage-index');
@@ -215,7 +217,7 @@
     const switches = document.querySelectorAll('[data-gallery]');
     const arrows = document.querySelectorAll('.stage-nav-btn');
     const open = document.getElementById('open-lightbox-btn');
-    let gallery = primary;
+    let gallery = galleries.original;
     let thumbs;
     let current = 0;
 
@@ -273,7 +275,7 @@
       }
     }
     function selectGallery(name) {
-      gallery = name === 'optional' ? optional : primary;
+      gallery = galleries[name];
       switches.forEach((btn) => {
         const selected = btn.dataset.gallery === name;
         btn.classList.toggle('active', selected);
@@ -307,14 +309,13 @@
       else return;
       event.preventDefault();
     });
-    selectGallery('original');
+    selectGallery(galleries.work.length ? 'work' : 'original');
   }
 
   function renderTheme(item, peers) {
     const isCx = item.group === 'codex-chatgpt';
     document.body.dataset.theme = item.group;
-    const release = item.macRelease || item.release;
-    const archiveLabel = item.macRelease ? 'Windows 与伙伴' : (item.editions.length ? '私有原版归档' : '私有备份');
+    const archiveLabel = item.editions.length ? '私有原版归档' : '私有备份';
     const requested = !isCx && (params.has('theme') || params.has('edition'));
     const project = requested ? item.editions.find((entry) => entry.key === params.get('theme')) : null;
     const variant = project?.variants.find((option) => option.edition === params.get('edition'));
@@ -360,13 +361,15 @@
         </div>
       </header>
       ${renderEditionNav(item, project, variant, requested)}
-      ${variant ? '' : renderRelease(release, item.note, Boolean(item.macRelease))}
+      ${variant ? '' : renderRelease(item.release, item.note)}
+      ${variant || !item.macRelease ? '' : renderRelease(item.macRelease, item.macReleaseNote, true)}
 
       ${gallery.length ? `<section class="stage-card" aria-label="${galleryLabel}">
-        ${!variant && item.optionalGallery.length ? `
+        ${!variant && (item.optionalGallery.length || item.workGallery.length) ? `
           <div class="gallery-switch" role="group" aria-label="选择预览内容">
-            <button type="button" class="cat-btn" data-gallery="original">原作预览</button>
-            <button type="button" class="cat-btn" data-gallery="optional">可选壁纸演示</button>
+            ${item.workGallery.length ? '<button type="button" class="cat-btn" data-gallery="work">Codex 工作对话</button>' : ''}
+            <button type="button" class="cat-btn" data-gallery="original">${item.id === 'sunroom' ? '历史与原作预览' : '原作预览'}</button>
+            ${item.optionalGallery.length ? '<button type="button" class="cat-btn" data-gallery="optional">可选壁纸演示</button>' : ''}
           </div>` : ''}
         <div class="stage-viewport">
           <img class="stage-img" id="stage-img" alt="" />
@@ -409,6 +412,10 @@
           <h2>🎨 外观与交互</h2>
           <p>${escapeHtml(item.appearance)}</p>
         </div>
+        ${item.interfaceSchedule ? `<div class="info-card">
+          <h2>界面明暗联动</h2>
+          <p>${escapeHtml(item.interfaceSchedule)}</p>
+        </div>` : ''}
         <div class="info-card">
           <h2>💻 适配平台与环境</h2>
           <p>${escapeHtml(item.platform)}</p>
@@ -430,8 +437,15 @@
     `;
 
     if (variant) showMeasurements(project, variant);
-    bindVerification(variant || release);
-    if (gallery.length) bindGallery(gallery, variant ? [] : item.optionalGallery, variant ? '' : item.cover);
+    bindVerification(variant || item.release, root.querySelector('[aria-labelledby="release-title"]'));
+    bindVerification(item.macRelease, root.querySelector('[aria-labelledby="mac-release-title"]'));
+    if (gallery.length) {
+      bindGallery({
+        original: gallery,
+        optional: variant ? [] : item.optionalGallery,
+        work: variant ? [] : item.workGallery,
+      }, variant ? '' : item.cover);
+    }
   }
 
   loadCatalog()

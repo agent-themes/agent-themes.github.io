@@ -31,6 +31,7 @@
         { key: 'all', label: '全部分类' },
         { key: 'theme', label: '桌面主题' },
         { key: 'companion', label: '智能伙伴' },
+        { key: 'launcher', label: 'ChatGPT 启动器' },
       ],
       features: [
         { key: 'all', label: '全部特性' },
@@ -39,6 +40,7 @@
         { key: 'launch', label: '冷启动动画' },
         { key: 'desktopOverlay', label: '独立桌面浮层' },
         { key: 'winStore', label: 'Windows 商店版' },
+        { key: 'workTheme', label: 'Codex 工作对话适配' },
         { key: 'macos', label: 'macOS 支持' },
       ],
     },
@@ -169,14 +171,14 @@
       return `<span class="${cls}">${escapeHtml(t.label)}</span>`;
     }).join('');
 
-    const version = item.macRelease || item.release;
+    const version = item.release || item.macRelease;
     const archiveLabel = item.editions.length ? '私有原版归档' : '私有备份';
-    const backupLabel = item.macRelease ? 'Windows 与伙伴' : (version ? '私有 Release' : archiveLabel);
+    const backupLabel = version ? '私有 Release' : archiveLabel;
     const backupBtn = item.archiveRelease
       ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener" title="需要私有仓库访问权限">${backupLabel}</a>`
       : '';
     const download = version?.packageUrl
-      ? `<a class="btn btn-backup" href="${escapeHtml(version.packageUrl)}" target="_blank" rel="noopener" title="需要私有仓库访问权限" aria-label="私有下载 ${escapeHtml(item.name)} ${escapeHtml(version.version)}">${item.macRelease ? 'Mac 下载' : '私有下载'}</a>`
+      ? `<a class="btn btn-backup" href="${escapeHtml(version.packageUrl)}" target="_blank" rel="noopener" title="需要私有仓库访问权限" aria-label="私有下载 ${escapeHtml(item.name)} ${escapeHtml(version.version)}">${item.macRelease ? 'Windows 下载' : '私有下载'}</a>`
       : backupBtn;
     const upstream = item.repository
       ? `<a class="btn btn-ghost" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">原仓库</a>`
@@ -202,7 +204,7 @@
           <a class="btn btn-primary" href="preview.html?id=${encodeURIComponent(item.id)}">${item.editions.length ? '原版预览' : '在线预览'}</a>
           ${upstream}
           ${download}
-          ${item.macRelease?.packageUrl ? backupBtn : ''}
+          ${item.macRelease?.packageUrl ? `<a class="btn btn-backup" href="${escapeHtml(item.macRelease.packageUrl)}" target="_blank" rel="noopener" title="需要私有仓库访问权限">Mac 下载</a>` : ''}
         </div>
       </div>
     `;
@@ -232,6 +234,7 @@
         item.platform,
         item.appearance,
         item.optionalGallery.length ? item.note : '',
+        item.interfaceSchedule,
         item.companion,
         (item.clients || []).join(' '),
         (item.tags || []).map((t) => t.label).join(' '),
@@ -334,7 +337,7 @@
       const totalCx = data.filter((x) => x.group === 'codex-chatgpt').length;
       document.getElementById('stat-archives').textContent = data.filter((item) => item.archiveRelease).length;
       for (const [group, config] of Object.entries(PARTITION_FILTERS)) {
-        const units = { theme: '款', companion: '位', asset: '套' };
+        const units = { theme: '款', companion: '位', asset: '套', launcher: '款' };
         const counts = config.categories.slice(1).map((cat) => {
           const count = data.filter((item) => item.group === group && item.category === cat.key).length;
           return count ? `${count} ${units[cat.key] || '个'}${cat.label}` : '';

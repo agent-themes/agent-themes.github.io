@@ -74,8 +74,16 @@
     const priorTag = releaseTag(item.previousRelease);
     const priorVersion = priorTag.startsWith(item.id + '-desktop-v')
       ? priorTag.slice((item.id + '-desktop-v').length) : '';
-    const previous = priorTag !== tag && /^\d+\.\d+\.\d+$/.test(priorVersion)
-      ? { url: item.previousRelease, version: priorVersion } : null;
+    const legacyPrevious = priorTag && /^\d+\.\d+\.\d+$/.test(priorVersion)
+      ? [{ url: item.previousRelease, version: 'v' + priorVersion }] : [];
+    const history = Array.isArray(item.historicalReleases) ? item.historicalReleases : legacyPrevious;
+    const previous = history.filter((entry) => {
+      const historyTag = releaseTag(entry?.url);
+      return historyTag && historyTag !== tag && typeof entry.version === 'string' && entry.version.trim();
+    });
+    const checksum = safeUrl(item.checksumUrl);
+    const checksumUrl = verifiedMetadata && (checksum === download + '.sha256' || checksum === base + 'SHA256SUMS.txt')
+      ? checksum : '';
     return {
       previous,
       version: /^v?\d/i.test(version) ? 'v' + version.replace(/^v/i, '') : version,
@@ -83,7 +91,8 @@
       original: releaseTag(item.originalArchiveRelease) && item.originalArchiveRelease !== item.archiveRelease
         ? item.originalArchiveRelease : '',
       packageUrl: verifiedMetadata ? download : '',
-      digest, name,
+      size: Number.isSafeInteger(item.packageSize) && item.packageSize > 0 ? item.packageSize : 0,
+      checksumUrl, digest, name,
     };
   }
 
@@ -123,7 +132,7 @@
       item.editions = editions.filter((edition) => edition.id === item.id);
       item.preview = safeUrl(item.preview, true);
       item.cover = safeUrl(item.cover, true) || item.preview;
-      for (const key of ['gallery', 'optionalGallery']) {
+      for (const key of ['gallery', 'optionalGallery', 'workGallery']) {
         item[key] = (Array.isArray(item[key]) ? item[key] : [])
           .map((g) => ({
             src: safeUrl(g?.src, true), thumb: safeUrl(g?.thumb, true), caption: g?.caption || item.name

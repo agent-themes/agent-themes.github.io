@@ -1238,8 +1238,8 @@ body[data-theme] .section-header{background:transparent;border:none}
   border: 1px solid #516579;
   border-radius: 8px;
 }
-#verify-result[data-match="true"] { color: #87efc8; }
-#verify-result[data-match="false"] { color: #ffb3aa; }
+.verify-result[data-match="true"] { color: #87efc8; }
+.verify-result[data-match="false"] { color: #ffb3aa; }
 
 .stage-controls, .lightbox-controls { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .stage-controls { flex-wrap: wrap; }
