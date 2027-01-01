@@ -1065,6 +1065,49 @@
     "cover": "assets/covers/nox7.webp"
   },
   {
+    "name": "露米 · 云朵抱枕",
+    "id": "sunroom-lumi-cloud-hug",
+    "group": "codex-chatgpt",
+    "path": "codex/sunroom-lumi-cloud-hug",
+    "author": "ZipZipPipe · sunmy0619",
+    "repository": "https://github.com/sunmy0619/codex-sunroom-theme",
+    "clients": [
+      "Codex"
+    ],
+    "platform": "Codex v2 · v1 兼容",
+    "platformShort": "Codex v2",
+    "appearance": "露米坐着抱白色云朵 Dot，保留银发、双角和头顶小云。",
+    "companion": "九组动作与十六向视线。",
+    "installation": "解压下载包，将同名伙伴文件夹复制到 Codex 的 pets 目录。旧客户端可使用 legacy-v1。",
+    "rights": "原设计 ZipZipPipe，参考 sunmy0619。衍生美术采用 CC BY-NC-SA 4.0。",
+    "preview": "assets/covers/sunroom-lumi-cloud-hug.png",
+    "cover": "assets/covers/sunroom-lumi-cloud-hug.png",
+    "caption": "露米 · 云朵抱枕",
+    "evidence": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi-cloud-hug-v1.0.0",
+    "gallery": [
+      {
+        "src": "assets/covers/sunroom-lumi-cloud-hug.png",
+        "caption": "露米 · 云朵抱枕"
+      }
+    ],
+    "tags": [
+      {
+        "label": "v1.0.0"
+      }
+    ],
+    "badge": "v1.0.0",
+    "features": {
+      "smartCompanion": true,
+      "desktopOverlay": false,
+      "macos": false
+    },
+    "releasesUrl": "https://agent-themes.github.io/assets/companions/sunroom-lumi-cloud-hug/Lumi-Cloud-Hug.zip",
+    "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi-cloud-hug-v1.0.0",
+    "category": "companion",
+    "categoryLabel": "智能伙伴",
+    "kind": "companion"
+  },
+  {
     "name": "小蕾米 · Remielle",
     "id": "remielle",
     "group": "codex-chatgpt",
