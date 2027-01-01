@@ -147,6 +147,9 @@
     if (!release) return note ? `<p class="note-banner">${escapeHtml(note)}</p>` : '';
     const { version, packageUrl, url, original } = release;
     const titleId = mac ? 'mac-release-title' : 'release-title';
+    let downloadLabel = '下载定制版';
+    if (mac) downloadLabel = '下载 macOS 程序坞版';
+    else if (release.requirements) downloadLabel = '下载 Windows 版';
     return `
       <section class="release-panel" aria-labelledby="${titleId}">
         <div class="release-intro">
@@ -154,8 +157,9 @@
           ${note ? `<p>${escapeHtml(note)}</p>` : ''}
         </div>
         <div class="release-links">
+          ${release.requirements ? `<p class="release-requirements">${escapeHtml(release.requirements)}</p>` : ''}
           <div class="actions">
-            ${externalLink(packageUrl, mac ? '下载 Mac 程序坞版' : '下载定制版', 'btn-primary')}
+            ${externalLink(packageUrl, downloadLabel, 'btn-primary')}
             ${externalLink(release.checksumUrl, '下载校验文件')}
             ${externalLink(url, '查看 Release', 'btn-backup')}
             ${release.previous.map(({ url, version }) => externalLink(url, '历史版本 ' + version)).join('')}

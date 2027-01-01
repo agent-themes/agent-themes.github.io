@@ -92,6 +92,7 @@
         ? item.originalArchiveRelease : '',
       packageUrl: verifiedMetadata ? download : '',
       size: Number.isSafeInteger(item.packageSize) && item.packageSize > 0 ? item.packageSize : 0,
+      requirements: typeof item.downloadRequirements === 'string' ? item.downloadRequirements : '',
       checksumUrl, digest, name,
     };
   }

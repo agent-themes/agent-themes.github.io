@@ -795,7 +795,8 @@
       "packageName": "Sunroom-Mac-lumi12-dock1.zip",
       "packageUrl": "https://github.com/agent-themes/themes/releases/download/sunroom-lumi12-mac-dock1/Sunroom-Mac-lumi12-dock1.zip",
       "sha256": "72aba746262864c0465eed354437ab69325dbd89c9b220602091876d56ab5bf3",
-      "packageSize": 6513274
+      "packageSize": 6513274,
+      "downloadRequirements": "仅限 Apple 芯片 Mac · Python 3.11+。不适用于 Windows。"
     },
     "cover": "assets/covers/sunroom.webp",
     "note": "Windows 商店版 Codex 的独立及分屏工作对话新增主题配色，覆盖消息与正文、输入区和按钮、标题与标签、工具状态及活动面板。样式参考 Windows 商店版 Codex 26.1218.14179.0 的界面结构。图集中的工作对话为模拟界面，使用虚构内容。登录后的真实客户端尚待复测。",
@@ -823,7 +824,8 @@
     ],
     "sha256": "9a4afd8ed2d7e94983cb6937fd22cc6bf1cb119eb1b29d52041a3ec67cd1d351",
     "packageSize": 16674561,
-    "checksumUrl": "https://github.com/agent-themes/themes/releases/download/sunroom-lumi13/Sunroom-Windows-lumi13.zip.sha256"
+    "checksumUrl": "https://github.com/agent-themes/themes/releases/download/sunroom-lumi13/Sunroom-Windows-lumi13.zip.sha256",
+    "downloadRequirements": "仅限 Windows 商店版 Codex · Python 3.11+（含 pythonw）。不适用于 Mac。"
   },
   {
     "name": "白龙 · WhiteDragon",
@@ -968,7 +970,8 @@
         "src": "assets/desktop/white-dragon/1.2.0/task-night.png",
         "caption": "银翼雪岭 1.2.0 · 深色分屏工作对话（模拟界面，可选壁纸）｜Agent Themes 原创插画 · MIT"
       }
-    ]
+    ],
+    "downloadRequirements": "仅限 Windows x64 商店版 Codex · Python 3.11+、Node.js 22+。运行 04-Get-Original.cmd 获取白龙原包。不适用于 Mac。"
   },
   {
     "name": "ChatGPT Pearl · Eclipse",
@@ -1113,7 +1116,8 @@
         "src": "assets/desktop/pearl-eclipse/1.2.0/task-night.png",
         "caption": "星河琴键 1.2.0 · 深色分屏工作对话（模拟界面，可选壁纸）｜Agent Themes 原创插画 · MIT"
       }
-    ]
+    ],
+    "downloadRequirements": "仅限 Windows 11 x64 · C 盘默认路径的商店版 OpenAI.Codex（含 app/ChatGPT.exe）。需要 Python 3.11+、Node.js 18+、.NET Framework 4.x 64 位编译器及 Pearl 原包。不适用于 Mac。"
   },
   {
     "name": "CODE X — BAILI / NOX7",

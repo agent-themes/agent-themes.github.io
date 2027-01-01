@@ -177,8 +177,9 @@
     const backupBtn = item.archiveRelease
       ? `<a class="btn btn-backup" href="${escapeHtml(item.archiveRelease)}" target="_blank" rel="noopener" title="需要私有仓库访问权限">${backupLabel}</a>`
       : '';
+    const downloadLabel = item.release?.requirements ? '下载 Windows 版' : '私有下载';
     const download = version?.packageUrl
-      ? `<a class="btn btn-backup" href="${escapeHtml(version.packageUrl)}" target="_blank" rel="noopener" title="需要私有仓库访问权限" aria-label="私有下载 ${escapeHtml(item.name)} ${escapeHtml(version.version)}">${item.macRelease ? 'Windows 下载' : '私有下载'}</a>`
+      ? `<a class="btn btn-backup" href="${escapeHtml(version.packageUrl)}" target="_blank" rel="noopener" title="需要私有仓库访问权限" aria-label="${downloadLabel} ${escapeHtml(item.name)} ${escapeHtml(version.version)}">${downloadLabel}</a>`
       : backupBtn;
     const upstream = item.repository
       ? `<a class="btn btn-ghost" href="${escapeHtml(item.repository)}" target="_blank" rel="noopener">原仓库</a>`
@@ -204,7 +205,7 @@
           <a class="btn btn-primary" href="preview.html?id=${encodeURIComponent(item.id)}">${item.editions.length ? '原版预览' : '在线预览'}</a>
           ${upstream}
           ${download}
-          ${item.macRelease?.packageUrl ? `<a class="btn btn-backup" href="${escapeHtml(item.macRelease.packageUrl)}" target="_blank" rel="noopener" title="需要私有仓库访问权限">Mac 下载</a>` : ''}
+          ${item.macRelease?.packageUrl ? `<a class="btn btn-backup" href="${escapeHtml(item.macRelease.packageUrl)}" target="_blank" rel="noopener" title="需要私有仓库访问权限">下载 macOS 程序坞版</a>` : ''}
         </div>
       </div>
     `;
