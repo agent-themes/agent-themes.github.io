@@ -28,7 +28,7 @@
 
 | 分类 | 名称 | 平台 | 版本与备份 |
 |---|---|---|---|
-| 桌面主题 | [晴空之室 · Sunroom](https://agent-themes.github.io/preview.html?id=sunroom) | Windows · Mac 测试版 | [露米 11 · Windows 与 Mac](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi11) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-sunroom) |
+| 桌面主题 | [晴空之室 · Sunroom](https://agent-themes.github.io/preview.html?id=sunroom) | Windows · Mac 测试版 | [露米 12 · Windows 与 Mac](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-sunroom) |
 | 桌面主题 | [白龙 · WhiteDragon](https://agent-themes.github.io/preview.html?id=white-dragon) | Windows x64 | [定制版 1.1.0](https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.1.0) · [1.0.0](https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.0.0) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-white-dragon) |
 | 桌面主题 | [ChatGPT Pearl · Eclipse](https://agent-themes.github.io/preview.html?id=pearl-eclipse) | Windows 11 x64 | [定制版 1.1.0](https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.1.0) · [1.0.0](https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.0.0) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-pearl-eclipse) |
 | 桌面主题 | [CODE X — BAILI / NOX7](https://agent-themes.github.io/preview.html?id=nox7) | macOS 14+ · Apple Silicon | [下载](https://github.com/agent-themes/themes/releases/tag/archive-nox7) |
