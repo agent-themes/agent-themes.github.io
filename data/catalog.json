@@ -1155,7 +1155,7 @@
       "desktopOverlay": false,
       "macos": false
     },
-    "releasesUrl": "https://agent-themes.github.io/assets/companions/sunroom-lumi-cloud-hug/Lumi-Cloud-Hug.zip",
+    "companionPackageUrl": "https://agent-themes.github.io/assets/companions/sunroom-lumi-cloud-hug/Lumi-Cloud-Hug.zip",
     "archiveRelease": "https://github.com/agent-themes/themes/releases/tag/sunroom-lumi-cloud-hug-v1.0.0",
     "category": "companion",
     "categoryLabel": "智能伙伴",
