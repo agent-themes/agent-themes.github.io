@@ -371,7 +371,7 @@
       ${gallery.length ? `<section class="stage-card" aria-label="${galleryLabel}">
         ${!variant && (item.optionalGallery.length || item.workGallery.length) ? `
           <div class="gallery-switch" role="group" aria-label="选择预览内容">
-            ${item.workGallery.length ? '<button type="button" class="cat-btn" data-gallery="work">Codex 工作对话</button>' : ''}
+            ${item.workGallery.length ? `<button type="button" class="cat-btn" data-gallery="work">${item.id === 'sunroom' ? '侧边聊天与工作对话' : 'Codex 工作对话'}</button>` : ''}
             <button type="button" class="cat-btn" data-gallery="original">${item.id === 'sunroom' ? '历史与原作预览' : '原作预览'}</button>
             ${item.optionalGallery.length ? '<button type="button" class="cat-btn" data-gallery="optional">可选壁纸演示</button>' : ''}
           </div>` : ''}

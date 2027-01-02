@@ -30,6 +30,6 @@ OriginJinMu 为 Agent Themes 公开预览站创作的页面与运行代码按 [G
 
 ## Codex 工作对话预览
 
-工作对话演示在独立浏览器中生成，采用虚构会话。晴空之室露米 13 演示沿用 ZipZipPipe / sunmy0619 的晴空之室二创窗景，Agent Themes 改编，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 提供。原作构图与角色权利归各自权利人。原项目的 [美术许可](https://github.com/sunmy0619/codex-sunroom-theme/blob/2f66b93a37f07e521a5695da06b1aa605d246681/art-license.txt) 随源保留。
+工作对话演示在独立浏览器中生成，采用虚构会话。晴空之室露米 13 工作对话和[露米 14 白昼](assets/desktop/sunroom/lumi14/side-chat-empty-day.png)、[星夜](assets/desktop/sunroom/lumi14/side-chat-thread-night.png)侧边聊天演示沿用 ZipZipPipe / sunmy0619 的晴空之室二创窗景，Agent Themes 改编，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 提供。原作构图与角色权利归各自权利人。原项目的 [美术许可](https://github.com/sunmy0619/codex-sunroom-theme/blob/2f66b93a37f07e521a5695da06b1aa605d246681/art-license.txt) 随源保留。
 
 银翼雪岭与星河琴键的工作对话预览使用 Agent Themes 自绘的可选壁纸。壁纸沿用 [MIT 许可](notices/codex-desktop-art-MIT.txt)。两套原作角色、壁纸和商标继续适用各自权利声明。露米 13、银翼雪岭和星河琴键 1.2.0 新增的工作对话适配与界面明暗联动代码采用 GPL-3.0-only。原有代码及各项许可声明随发行包保留。

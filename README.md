@@ -24,11 +24,13 @@ Antigravity 的 10 款主题共提供 20 个独立安装包，Snowthaw 同一入
 
 ## [Codex & ChatGPT](https://agent-themes.github.io/#codex-chatgpt)
 
-晴空之室 Windows 露米 13、银翼雪岭和星河琴键 1.2.0 增加独立与分屏 Codex 工作对话的主题配色。主题设置里的「界面明暗联动」默认关闭。开启后定时配色优先用于主题界面，默认本地时间 07:00 切浅色、19:00 切深色，时刻可调且支持跨午夜。关闭后，晴空之室和白龙恢复跟随客户端当前的手动或系统外观选项，Pearl 恢复原有的经典、月光或太阳选项。壁纸昼夜单独设置，Windows 颜色设置保持原样。工作对话图为模拟示意。
+晴空之室露米 14 已为 Windows 和 Mac 适配侧边聊天。新建聊天时就能看到窗景，标签、工具栏、消息和输入框随主题配色。Mac 程序坞启动器 1.2 修复听写权限请求可能导致的退出。升级 Mac 版请同时替换「晴空之室.app」并安装主题文件。
+
+晴空之室露米 14、银翼雪岭 1.2.0 和星河琴键 1.2.0 均支持独立与分屏 Codex 工作对话的主题配色。主题设置里的「界面明暗联动」默认关闭。开启后定时配色优先用于主题界面，默认本地时间 07:00 切浅色、19:00 切深色，时刻可调且支持跨午夜。关闭后，晴空之室和白龙恢复跟随客户端当前的手动或系统外观选项，Pearl 恢复原有的经典、月光或太阳选项。壁纸昼夜单独设置，Windows 颜色设置保持原样。工作对话图为模拟示意。
 
 | 分类 | 名称 | 平台 | 版本与备份 |
 |---|---|---|---|
-| 桌面主题 | [晴空之室 · Sunroom](https://agent-themes.github.io/preview.html?id=sunroom) | Windows 露米 13 · Mac 露米 12 测试版 | [Windows 露米 13](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi13) · [Mac 程序坞版](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12-mac-dock1) · [露米 12 双平台与伙伴](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-sunroom) |
+| 桌面主题 | [晴空之室 · Sunroom](https://agent-themes.github.io/preview.html?id=sunroom) | 露米 14 · Windows 与 Mac 测试版 | [Windows](https://github.com/agent-themes/themes/releases/download/sunroom-lumi14/Sunroom-Windows-lumi14.zip) · [Mac 程序坞版](https://github.com/agent-themes/themes/releases/download/sunroom-lumi14/Sunroom-Mac-lumi14-dock.zip) · [说明与校验](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi14) · [露米 13](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi13) · [露米 12 双平台与伙伴](https://github.com/agent-themes/themes/releases/tag/sunroom-lumi12) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-sunroom) |
 | 桌面主题 | [白龙 · WhiteDragon](https://agent-themes.github.io/preview.html?id=white-dragon) | Windows x64 | [定制版 1.2.0](https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.2.0) · [1.1.0](https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.1.0) · [1.0.0](https://github.com/agent-themes/themes/releases/tag/white-dragon-desktop-v1.0.0) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-white-dragon) |
 | 桌面主题 | [ChatGPT Pearl · Eclipse](https://agent-themes.github.io/preview.html?id=pearl-eclipse) | Windows 11 x64 | [定制版 1.2.0](https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.2.0) · [1.1.0](https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.1.0) · [1.0.0](https://github.com/agent-themes/themes/releases/tag/pearl-eclipse-desktop-v1.0.0) · [原版](https://github.com/agent-themes/themes/releases/tag/archive-pearl-eclipse) |
 | ChatGPT 启动器 | [CODE X — BAILI / NOX7](https://agent-themes.github.io/preview.html?id=nox7) | macOS 14+ · Apple Silicon | [下载](https://github.com/agent-themes/themes/releases/tag/archive-nox7) |
