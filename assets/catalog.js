@@ -130,6 +130,8 @@
       item.release = customRelease(item);
       item.macRelease = item.id === 'sunroom' && entry.macRelease
         ? customRelease({ ...entry.macRelease, id: item.id }) : null;
+      item.nativePaletteRelease = ['white-dragon', 'pearl-eclipse'].includes(item.id) && entry.nativePaletteRelease
+        ? customRelease({ ...entry.nativePaletteRelease, id: item.id }) : null;
       item.editions = editions.filter((edition) => edition.id === item.id);
       item.preview = safeUrl(item.preview, true);
       item.cover = safeUrl(item.cover, true) || item.preview;

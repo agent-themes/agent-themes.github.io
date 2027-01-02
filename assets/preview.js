@@ -143,12 +143,13 @@
       </section>`;
   }
 
-  function renderRelease(release, note, mac = false) {
+  function renderRelease(release, note, mac = false, nativePalette = false) {
     if (!release) return note ? `<p class="note-banner">${escapeHtml(note)}</p>` : '';
     const { version, packageUrl, url, original } = release;
-    const titleId = mac ? 'mac-release-title' : 'release-title';
+    const titleId = nativePalette ? 'native-palette-release-title' : mac ? 'mac-release-title' : 'release-title';
     let downloadLabel = '下载定制版';
-    if (mac) downloadLabel = '下载 macOS 程序坞版';
+    if (nativePalette) downloadLabel = '下载 Windows / macOS 原生配色';
+    else if (mac) downloadLabel = '下载 macOS 程序坞版';
     else if (release.requirements) downloadLabel = '下载 Windows 版';
     return `
       <section class="release-panel" aria-labelledby="${titleId}">
@@ -367,6 +368,7 @@
       ${renderEditionNav(item, project, variant, requested)}
       ${variant ? '' : renderRelease(item.release, item.note)}
       ${variant || !item.macRelease ? '' : renderRelease(item.macRelease, item.macReleaseNote, true)}
+      ${variant || !item.nativePaletteRelease ? '' : renderRelease(item.nativePaletteRelease, item.nativePaletteReleaseNote, false, true)}
 
       ${gallery.length ? `<section class="stage-card" aria-label="${galleryLabel}">
         ${!variant && (item.optionalGallery.length || item.workGallery.length) ? `
@@ -443,6 +445,7 @@
     if (variant) showMeasurements(project, variant);
     bindVerification(variant || item.release, root.querySelector('[aria-labelledby="release-title"]'));
     bindVerification(item.macRelease, root.querySelector('[aria-labelledby="mac-release-title"]'));
+    bindVerification(item.nativePaletteRelease, root.querySelector('[aria-labelledby="native-palette-release-title"]'));
     if (gallery.length) {
       bindGallery({
         original: gallery,
